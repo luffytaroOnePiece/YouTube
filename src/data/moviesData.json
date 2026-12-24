@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-17T02:21:05.546Z",
+  "lastUpdated": "2026-12-24T05:57:02.689Z",
   "movies": {
     "148284": {
       "tmdbId": 148284,
@@ -62,6 +62,89 @@
           "date": "2015-05-12T02:17:40-07:00",
           "resolution": "1080p",
           "viewCount": 20359492
+        }
+      ]
+    },
+    "215248": {
+      "tmdbId": 215248,
+      "title": "Yevadu",
+      "originalTitle": "ఎవడు",
+      "language": "Telugu",
+      "year": 2014,
+      "releaseDate": "2014-01-12",
+      "overview": "Satya is given a different face after he suffers burn-related injuries. After being released from the hospital, he deals with the murderer of his lover Deepti. But his new face has given him new foes.",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "runtime": 166,
+      "voteAverage": 6,
+      "voteCount": 80,
+      "posterPath": "/6uU5jvqmPI5aURjznE5WEJsjNSz.jpg",
+      "backdropPath": "/uTb1cHB9nF6CRPtaq55D5VA5M8z.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6uU5jvqmPI5aURjznE5WEJsjNSz.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/uTb1cHB9nF6CRPtaq55D5VA5M8z.jpg",
+      "youtubePlaylistId": "PLWHHR1UZuafM",
+      "videos": [
+        {
+          "youtubeLinkID": "btVyti69QM0",
+          "title": "Pimple Dimple 8K Video Song | Yevadu | Ram Charan, Shruti Haasan |Devi Sri Prasad |Vamshi Paidipally",
+          "thumbnail": "https://img.youtube.com/vi/btVyti69QM0/maxresdefault.jpg",
+          "duration": "4:19",
+          "durationSec": 259,
+          "date": "2026-12-06T18:28:30-08:00",
+          "resolution": "8K",
+          "viewCount": 290379
+        },
+        {
+          "youtubeLinkID": "tHaF0wpcI78",
+          "title": "Ayyo Paapam 8K Video Song | Yevadu | Ram Charan, Shruti Haasan, Amy Jackson | DSP |Vamshi Paidipally",
+          "thumbnail": "https://img.youtube.com/vi/tHaF0wpcI78/maxresdefault.jpg",
+          "duration": "4:59",
+          "durationSec": 299,
+          "date": "2026-12-09T06:30:26-08:00",
+          "resolution": "8K",
+          "viewCount": 116660
+        },
+        {
+          "youtubeLinkID": "wSkU2mzXqgY",
+          "title": "Cheliya Cheliya 8K Video Song | Yevadu Movie | Ram Charan, Kajal Aggarwal, Shruti Haasan | DSP",
+          "thumbnail": "https://img.youtube.com/vi/wSkU2mzXqgY/maxresdefault.jpg",
+          "duration": "3:54",
+          "durationSec": 234,
+          "date": "2026-12-04T18:51:29-08:00",
+          "resolution": "8K",
+          "viewCount": 217667
+        },
+        {
+          "youtubeLinkID": "jHSc1mJoLb0",
+          "title": "Nee Jathaga 8K Video Song | Yevadu Movie | Ram Charan, Shruti Haasan | DSP | Karthik, Shreya Ghoshal",
+          "thumbnail": "https://img.youtube.com/vi/jHSc1mJoLb0/maxresdefault.jpg",
+          "duration": "4:44",
+          "durationSec": 284,
+          "date": "2026-11-24T04:02:42-08:00",
+          "resolution": "8K",
+          "viewCount": 154619
+        },
+        {
+          "youtubeLinkID": "j7RxFHg209c",
+          "title": "Oye Oye 8K/4K Video | Yevadu | Ram Charan, Amy Jackson | Devi Sri Prasad | Vamshi Paidipally",
+          "thumbnail": "https://img.youtube.com/vi/j7RxFHg209c/maxresdefault.jpg",
+          "duration": "3:40",
+          "durationSec": 220,
+          "date": "2026-12-02T05:30:17-08:00",
+          "resolution": "8K",
+          "viewCount": 145745
+        },
+        {
+          "youtubeLinkID": "c99iLcMOLzo",
+          "title": "Freedom 8K Video Song | Yevadu | Ram Charan, Shruti Haasan, Amy Jackson | DSP | Vamshi Paidipally",
+          "thumbnail": "https://img.youtube.com/vi/c99iLcMOLzo/maxresdefault.jpg",
+          "duration": "4:31",
+          "durationSec": 271,
+          "date": "2026-12-18T07:15:41-08:00",
+          "resolution": "8K",
+          "viewCount": 39903
         }
       ]
     },
@@ -1877,65 +1960,14 @@
         "Romance"
       ],
       "runtime": 156,
-      "voteAverage": 6.167,
-      "voteCount": 6,
+      "voteAverage": 5.727,
+      "voteCount": 11,
       "posterPath": "/rAHQviBq8Fxi20hNtHPGLnr4L0f.jpg",
       "backdropPath": "/5P6jYac8MjxyIh0m9JO4K7MUeUc.jpg",
       "posterUrl": "https://image.tmdb.org/t/p/w500/rAHQviBq8Fxi20hNtHPGLnr4L0f.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/5P6jYac8MjxyIh0m9JO4K7MUeUc.jpg",
-      "youtubePlaylistId": "PLLQM2eVZ57Rw",
-      "videos": [
-        {
-          "youtubeLinkID": "us61eVD7Tps",
-          "title": "Full Video: Yetta Yetta | Lenin | Akhil Akkineni | Bhagyashri Borse | Thaman S | Murali Kishor A",
-          "thumbnail": "https://img.youtube.com/vi/us61eVD7Tps/maxresdefault.jpg",
-          "duration": "3:22",
-          "durationSec": 202,
-          "date": "2026-07-26T22:29:06-07:00",
-          "resolution": "4K",
-          "viewCount": 1643312
-        },
-        {
-          "youtubeLinkID": "EjnJ0T5qqVM",
-          "title": "Full Video: Soul of Lenin | Lenin | Akhil Akkineni | Bhagyashri Borse | Thaman S | Murali Kishor A",
-          "thumbnail": "https://img.youtube.com/vi/EjnJ0T5qqVM/maxresdefault.jpg",
-          "duration": "2:19",
-          "durationSec": 139,
-          "date": "2026-08-01T05:44:06-07:00",
-          "resolution": "4K",
-          "viewCount": 589707
-        },
-        {
-          "youtubeLinkID": "JCnJqPeUEdc",
-          "title": "Full Video: VaareVaa VaareVaa | Lenin | Akhil Akkineni,Bhagyashri B | Thaman S | Murali Kishor A",
-          "thumbnail": "https://img.youtube.com/vi/JCnJqPeUEdc/maxresdefault.jpg",
-          "duration": "3:09",
-          "durationSec": 189,
-          "date": "2026-07-23T05:29:06-07:00",
-          "resolution": "4K",
-          "viewCount": 5194536
-        },
-        {
-          "youtubeLinkID": "8r0QQKuNmDY",
-          "title": "Bangaram Video | Lenin | Akhil Akkineni | Bhagyashri Borse | Thaman S | Murali Kishor Abburu",
-          "thumbnail": "https://img.youtube.com/vi/8r0QQKuNmDY/maxresdefault.jpg",
-          "duration": "1:54",
-          "durationSec": 114,
-          "date": "2026-07-30T05:29:06-07:00",
-          "resolution": "4K",
-          "viewCount": 1084515
-        },
-        {
-          "youtubeLinkID": "qg1DHoFbn0I",
-          "title": "Full Video: Jaya Mangalam | Lenin | Akhil Akkineni | Bhagyashri Borse | Thaman S | Murali Kishor A",
-          "thumbnail": "https://img.youtube.com/vi/qg1DHoFbn0I/maxresdefault.jpg",
-          "duration": "3:23",
-          "durationSec": 203,
-          "date": "2026-07-29T03:29:06-07:00",
-          "resolution": "4K",
-          "viewCount": 3221254
-        }
-      ]
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/5P6jYac8MjxyIh0m9JO4K7MUeUc.jpg",
+      "youtubePlaylistId": "s8fgUm989lR-bhAC",
+      "videos": []
     },
     "1439713": {
       "tmdbId": 1439713,
@@ -2179,122 +2211,6 @@
         }
       ]
     },
-    "811941-devara-part-1": {
-      "tmdbId": 811941,
-      "title": "Devara: Part 1",
-      "originalTitle": "Devara: Part 1",
-      "language": "Telugu",
-      "year": 2024,
-      "releaseDate": "2024-09-26",
-      "overview": "Devara, a fearless man from a coastal region, embarks on a perilous journey into the treacherous world of the sea to safeguard the lives of his people. Unbeknownst to him, his brother Bhaira is plotting a conspiracy against him. As events unfold, Devara passes on his legacy to his mild-mannered and timid son, Varada.",
-      "genres": [
-        "Action",
-        "Drama"
-      ],
-      "runtime": 175,
-      "voteAverage": 6.847,
-      "voteCount": 225,
-      "posterPath": "/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
-      "backdropPath": "/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
-      "youtubePlaylistId": "PLE3PpP0ju53w",
-      "videos": [
-        {
-          "youtubeLinkID": "_0ak7rWPlmU",
-          "title": "Chuttamalle [8K] Video - Devara Part 1 | NTR | Janhvi Kapoor | Anirudh | Shilpa Rao | Koratala Siva",
-          "thumbnail": "https://img.youtube.com/vi/_0ak7rWPlmU/maxresdefault.jpg",
-          "duration": "3:37",
-          "durationSec": 217,
-          "date": "2025-06-12T03:45:06-07:00",
-          "resolution": "8K",
-          "viewCount": 15968283
-        },
-        {
-          "youtubeLinkID": "iST7U0l4BJE",
-          "title": "Ayudha Pooja 8K Video | Devara | NTR | Saif Ali Khan | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/iST7U0l4BJE/maxresdefault.jpg",
-          "duration": "3:06",
-          "durationSec": 186,
-          "date": "2026-03-20T04:30:44-07:00",
-          "resolution": "8K",
-          "viewCount": 687001
-        },
-        {
-          "youtubeLinkID": "2So45J1dAu4",
-          "title": "Full Video: Daavudi [8K] - దావూదీ | Devara | NTR | Janhvi K | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/2So45J1dAu4/maxresdefault.jpg",
-          "duration": "3:06",
-          "durationSec": 186,
-          "date": "2025-06-25T05:30:06-07:00",
-          "resolution": "8K",
-          "viewCount": 4702149
-        },
-        {
-          "youtubeLinkID": "g44VQxMcFH4",
-          "title": "Full Video: Fear Song | Devara | NTR | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/g44VQxMcFH4/maxresdefault.jpg",
-          "duration": "2:46",
-          "durationSec": 166,
-          "date": "2024-10-29T06:29:07-07:00",
-          "resolution": "4K",
-          "viewCount": 34919799
-        }
-      ]
-    },
-    "1112426-2": {
-      "tmdbId": 1112426,
-      "title": "Stree 2",
-      "originalTitle": "स्त्री 2: सरकटे का आतंक",
-      "language": "Hindi",
-      "year": 2024,
-      "releaseDate": "2024-08-15",
-      "overview": "Following the events of 'Stree', the town of Chanderi is being haunted again. This time, women are mysteriously abducted by a terrifying headless entity. Once again, it's up to Vicky and friends to save their town and loved ones.",
-      "genres": [
-        "Horror",
-        "Comedy"
-      ],
-      "runtime": 143,
-      "voteAverage": 6.7,
-      "voteCount": 102,
-      "posterPath": "/nfnhwfUEFuSOxxf4jDdBlY6Lccw.jpg",
-      "backdropPath": "/fVV0A67kDjTTQ4CvUn8LoletRmI.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/nfnhwfUEFuSOxxf4jDdBlY6Lccw.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/fVV0A67kDjTTQ4CvUn8LoletRmI.jpg",
-      "youtubePlaylistId": "PLRnfSOtSyGI4",
-      "videos": [
-        {
-          "youtubeLinkID": "0nrvPVnTWlc",
-          "title": "Aayi Nai - 8K Video | Stree 2 | Shraddha Kapoor, Rajkummar, Sachin-Jigar, Pawan Singh, Simran, Divya",
-          "thumbnail": "https://img.youtube.com/vi/0nrvPVnTWlc/maxresdefault.jpg",
-          "duration": "3:08",
-          "durationSec": 188,
-          "date": "2025-05-30T04:30:01-07:00",
-          "resolution": "8K",
-          "viewCount": 33538316
-        },
-        {
-          "youtubeLinkID": "ri1Ar5nEq4s",
-          "title": "Aaj Ki Raat - 8K Video | Stree 2 | Tamannaah Bhatia, Rajkummar Rao, Sachin-Jigar, Madhubanti B,Divya",
-          "thumbnail": "https://img.youtube.com/vi/ri1Ar5nEq4s/maxresdefault.jpg",
-          "duration": "4:38",
-          "durationSec": 278,
-          "date": "2025-05-18T22:56:10-07:00",
-          "resolution": "8K",
-          "viewCount": 242079306
-        },
-        {
-          "youtubeLinkID": "FTI96c3mGG0",
-          "title": "Khoobsurat - 8K Video | Stree 2 | Varun Dhawan, Shraddha Kapoor, Rajkummar Rao, Sachin-Jigar, Vishal",
-          "thumbnail": "https://img.youtube.com/vi/FTI96c3mGG0/maxresdefault.jpg",
-          "duration": "3:53",
-          "durationSec": 233,
-          "date": "2025-06-16T02:30:07-07:00",
-          "resolution": "8K",
-          "viewCount": 8412235
-        }
-      ]
-    },
     "781732-animal": {
       "tmdbId": 781732,
       "title": "Animal",
@@ -2379,6 +2295,69 @@
         }
       ]
     },
+    "811941-devara-part-1": {
+      "tmdbId": 811941,
+      "title": "Devara: Part 1",
+      "originalTitle": "Devara: Part 1",
+      "language": "Telugu",
+      "year": 2024,
+      "releaseDate": "2024-09-26",
+      "overview": "Devara, a fearless man from a coastal region, embarks on a perilous journey into the treacherous world of the sea to safeguard the lives of his people. Unbeknownst to him, his brother Bhaira is plotting a conspiracy against him. As events unfold, Devara passes on his legacy to his mild-mannered and timid son, Varada.",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "runtime": 175,
+      "voteAverage": 6.847,
+      "voteCount": 225,
+      "posterPath": "/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
+      "backdropPath": "/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
+      "youtubePlaylistId": "PLE3PpP0ju53w",
+      "videos": [
+        {
+          "youtubeLinkID": "_0ak7rWPlmU",
+          "title": "Chuttamalle [8K] Video - Devara Part 1 | NTR | Janhvi Kapoor | Anirudh | Shilpa Rao | Koratala Siva",
+          "thumbnail": "https://img.youtube.com/vi/_0ak7rWPlmU/maxresdefault.jpg",
+          "duration": "3:37",
+          "durationSec": 217,
+          "date": "2025-06-12T03:45:06-07:00",
+          "resolution": "8K",
+          "viewCount": 15968283
+        },
+        {
+          "youtubeLinkID": "iST7U0l4BJE",
+          "title": "Ayudha Pooja 8K Video | Devara | NTR | Saif Ali Khan | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/iST7U0l4BJE/maxresdefault.jpg",
+          "duration": "3:06",
+          "durationSec": 186,
+          "date": "2026-03-20T04:30:44-07:00",
+          "resolution": "8K",
+          "viewCount": 687001
+        },
+        {
+          "youtubeLinkID": "2So45J1dAu4",
+          "title": "Full Video: Daavudi [8K] - దావూదీ | Devara | NTR | Janhvi K | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/2So45J1dAu4/maxresdefault.jpg",
+          "duration": "3:06",
+          "durationSec": 186,
+          "date": "2025-06-25T05:30:06-07:00",
+          "resolution": "8K",
+          "viewCount": 4702149
+        },
+        {
+          "youtubeLinkID": "g44VQxMcFH4",
+          "title": "Full Video: Fear Song | Devara | NTR | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/g44VQxMcFH4/maxresdefault.jpg",
+          "duration": "2:46",
+          "durationSec": 166,
+          "date": "2024-10-29T06:29:07-07:00",
+          "resolution": "4K",
+          "viewCount": 34919799
+        }
+      ]
+    },
     "1290190-chapter-1": {
       "tmdbId": 1290190,
       "title": "Lokah Chapter 1: Chandra",
@@ -2450,6 +2429,123 @@
           "date": "2025-09-05T07:07:48-07:00",
           "resolution": "4K",
           "viewCount": 9327181
+        }
+      ]
+    },
+    "1112426-2": {
+      "tmdbId": 1112426,
+      "title": "Stree 2",
+      "originalTitle": "स्त्री 2: सरकटे का आतंक",
+      "language": "Hindi",
+      "year": 2024,
+      "releaseDate": "2024-08-15",
+      "overview": "Following the events of 'Stree', the town of Chanderi is being haunted again. This time, women are mysteriously abducted by a terrifying headless entity. Once again, it's up to Vicky and friends to save their town and loved ones.",
+      "genres": [
+        "Horror",
+        "Comedy"
+      ],
+      "runtime": 143,
+      "voteAverage": 6.7,
+      "voteCount": 102,
+      "posterPath": "/nfnhwfUEFuSOxxf4jDdBlY6Lccw.jpg",
+      "backdropPath": "/fVV0A67kDjTTQ4CvUn8LoletRmI.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/nfnhwfUEFuSOxxf4jDdBlY6Lccw.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/fVV0A67kDjTTQ4CvUn8LoletRmI.jpg",
+      "youtubePlaylistId": "PLRnfSOtSyGI4",
+      "videos": [
+        {
+          "youtubeLinkID": "0nrvPVnTWlc",
+          "title": "Aayi Nai - 8K Video | Stree 2 | Shraddha Kapoor, Rajkummar, Sachin-Jigar, Pawan Singh, Simran, Divya",
+          "thumbnail": "https://img.youtube.com/vi/0nrvPVnTWlc/maxresdefault.jpg",
+          "duration": "3:08",
+          "durationSec": 188,
+          "date": "2025-05-30T04:30:01-07:00",
+          "resolution": "8K",
+          "viewCount": 33538316
+        },
+        {
+          "youtubeLinkID": "ri1Ar5nEq4s",
+          "title": "Aaj Ki Raat - 8K Video | Stree 2 | Tamannaah Bhatia, Rajkummar Rao, Sachin-Jigar, Madhubanti B,Divya",
+          "thumbnail": "https://img.youtube.com/vi/ri1Ar5nEq4s/maxresdefault.jpg",
+          "duration": "4:38",
+          "durationSec": 278,
+          "date": "2025-05-18T22:56:10-07:00",
+          "resolution": "8K",
+          "viewCount": 242079306
+        },
+        {
+          "youtubeLinkID": "FTI96c3mGG0",
+          "title": "Khoobsurat - 8K Video | Stree 2 | Varun Dhawan, Shraddha Kapoor, Rajkummar Rao, Sachin-Jigar, Vishal",
+          "thumbnail": "https://img.youtube.com/vi/FTI96c3mGG0/maxresdefault.jpg",
+          "duration": "3:53",
+          "durationSec": 233,
+          "date": "2025-06-16T02:30:07-07:00",
+          "resolution": "8K",
+          "viewCount": 8412235
+        }
+      ]
+    },
+    "77715-badrinath": {
+      "tmdbId": 77715,
+      "title": "Badrinath",
+      "originalTitle": "బద్రీనాధ్",
+      "language": "Telugu",
+      "year": 2011,
+      "releaseDate": "2011-06-10",
+      "overview": "Trained by a religious martial arts guru, Badri becomes the protector of Badrinath temple and tries to revive Alakananda's faith in God, unaware of the fact that she has fallen for him.",
+      "genres": [
+        "Romance",
+        "Action",
+        "Drama"
+      ],
+      "runtime": 140,
+      "voteAverage": 3.9,
+      "voteCount": 37,
+      "posterPath": "/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
+      "backdropPath": "/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
+      "youtubePlaylistId": "PLTx4ms3U2FW8",
+      "videos": [
+        {
+          "youtubeLinkID": "o3MdVawcf6g",
+          "title": "Ambadari 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/o3MdVawcf6g/maxresdefault.jpg",
+          "duration": "4:11",
+          "durationSec": 251,
+          "date": "2026-11-23T02:49:57-08:00",
+          "resolution": "8K",
+          "viewCount": 327481
+        },
+        {
+          "youtubeLinkID": "0kSHLMEQm_w",
+          "title": "Chiranjeeva 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | MM Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/0kSHLMEQm_w/maxresdefault.jpg",
+          "duration": "3:24",
+          "durationSec": 204,
+          "date": "2026-12-09T18:30:38-08:00",
+          "resolution": "8K",
+          "viewCount": 191337
+        },
+        {
+          "youtubeLinkID": "bHWE5RrYdrI",
+          "title": "Nadh Nadh Full Video Song | Badrinath | Allu Arjun | Tamannaah | V.V.Vinayak | M.M.Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/bHWE5RrYdrI/maxresdefault.jpg",
+          "duration": "4:55",
+          "durationSec": 295,
+          "date": "2025-03-19T02:30:05-07:00",
+          "resolution": "4K",
+          "viewCount": 7455577
+        },
+        {
+          "youtubeLinkID": "IRSZMyRzswo",
+          "title": "Nachavura Full Video Song | Badrinath | Allu Arjun | Tamannaah | V.V.Vinayak | M.M.Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/IRSZMyRzswo/maxresdefault.jpg",
+          "duration": "3:57",
+          "durationSec": 237,
+          "date": "2025-03-15T05:31:09-07:00",
+          "resolution": "4K",
+          "viewCount": 1595877
         }
       ]
     }
