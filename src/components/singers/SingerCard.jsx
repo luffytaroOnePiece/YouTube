@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback, memo } from 'react';
 import { getPersonDetails, getImageUrl } from '../../services/tmdbApi';
 
 const FALLBACK_POSTER = 'data:image/svg+xml,' + encodeURIComponent(`
@@ -26,12 +26,19 @@ function getCachedProfile(singer) {
   return (numericId && tmdbProfileCache.get(numericId)) || (singer.id && tmdbProfileCache.get(String(singer.id))) || null;
 }
 
-export default function SingerCard({ singer, onClick, onQuickPlay, index }) {
+function SingerCard({ singer, onClick, onQuickPlay, index }) {
   const cardRef = useRef(null);
   const [dynamicImg, setDynamicImg] = useState(() => getCachedProfile(singer));
   const effectiveUrl = singer.customImage || singer.profileUrl || dynamicImg;
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
+
+  // Skip skeleton flash when image is already cached
+  const handleImgRef = useCallback((el) => {
+    if (el?.complete && el.naturalWidth > 0) {
+      setImgLoaded(true);
+    }
+  }, []);
 
   // Lazy render state initialized to true if already have image or IntersectionObserver unsupported
   const [isInViewport, setIsInViewport] = useState(() => {
@@ -76,7 +83,7 @@ export default function SingerCard({ singer, onClick, onQuickPlay, index }) {
       .catch(() => {});
   }, [singer.id, singer.customImage, singer.profileUrl, dynamicImg, isInViewport]);
 
-  const animationDelay = `${Math.min(index * 0.04, 0.6)}s`;
+  const animationDelay = `${Math.min(index * 0.025, 0.25)}s`;
   const normalCount = singer.videos?.length || 0;
   const liveCount = singer.liveVideos?.length || 0;
   const videoCount = normalCount + liveCount;
@@ -116,11 +123,12 @@ export default function SingerCard({ singer, onClick, onQuickPlay, index }) {
         <div className="singer-card__poster-skeleton" />
       )}
       <img
-        key={posterSrc}
+        ref={handleImgRef}
         className="singer-card__poster"
         src={posterSrc}
         alt={singer.name}
         loading="lazy"
+        decoding="async"
         onLoad={() => setImgLoaded(true)}
         onError={() => { setImgError(true); setImgLoaded(true); }}
         style={{ opacity: imgLoaded ? 1 : 0 }}
@@ -173,3 +181,5 @@ export default function SingerCard({ singer, onClick, onQuickPlay, index }) {
     </div>
   );
 }
+
+export default memo(SingerCard);

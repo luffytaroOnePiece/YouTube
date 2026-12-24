@@ -60,15 +60,10 @@ export default function SingerDetail({ singer, allSingers = [], onClose, onVideo
     };
 
     window.addEventListener('followedSingersUpdated', handleUpdate);
-    window.addEventListener('favActorsUpdated', handleUpdate);
-
-    syncFollowedSingersWithApi().then(() => {
-      setIsFollowed(isSingerFollowed(singerKey));
-    });
+    syncFollowedSingersWithApi();
 
     return () => {
       window.removeEventListener('followedSingersUpdated', handleUpdate);
-      window.removeEventListener('favActorsUpdated', handleUpdate);
     };
   }, [singerKey]);
 
@@ -302,9 +297,10 @@ export default function SingerDetail({ singer, allSingers = [], onClose, onVideo
       <div className="singer-detail__video-thumb-wrap">
         <img
           className="singer-detail__video-thumb"
-          src={video.thumbnail || `https://img.youtube.com/vi/${video.youtubeLinkID}/mqdefault.jpg`}
+          src={video.thumbnail ? video.thumbnail.replace('/maxresdefault.jpg', '/hqdefault.jpg') : `https://img.youtube.com/vi/${video.youtubeLinkID}/hqdefault.jpg`}
           alt={video.title}
           loading="lazy"
+          decoding="async"
           onLoad={(e) => handleThumbLoad(e, video.youtubeLinkID)}
           onError={(e) => handleThumbError(e, video.youtubeLinkID)}
         />
@@ -413,6 +409,7 @@ export default function SingerDetail({ singer, allSingers = [], onClose, onVideo
                   src={effectiveProfile}
                   alt=""
                   aria-hidden="true"
+                  decoding="async"
                 />
               </div>
             </>
@@ -481,6 +478,8 @@ export default function SingerDetail({ singer, allSingers = [], onClose, onVideo
                 className="singer-detail__poster"
                 src={effectiveProfile}
                 alt={singer.name}
+                decoding="async"
+                fetchPriority="high"
               />
               <div
                 className="singer-detail__poster-glow"
@@ -738,6 +737,7 @@ export default function SingerDetail({ singer, allSingers = [], onClose, onVideo
                           src={recImg}
                           alt={rec.name}
                           loading="lazy"
+                          decoding="async"
                         />
                       ) : (
                         <div className="singer-detail__rec-poster-fallback">🎤</div>

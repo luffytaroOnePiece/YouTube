@@ -7,6 +7,7 @@ const BASE_URL = "https://api.themoviedb.org/3";
 
 // ─── Cache ───────────────────────────────────────────────────────────────────
 const tmdbCache = new Map(); // key → { data, timestamp }
+const inFlightRequests = new Map(); // key → Promise
 
 const getCached = (key) => {
     const entry = tmdbCache.get(key);
@@ -23,7 +24,10 @@ const setCache = (key, data) => {
 };
 
 /** Manually clear the entire TMDB cache (e.g. after the user logs out). */
-export const clearTmdbCache = () => tmdbCache.clear();
+export const clearTmdbCache = () => {
+    tmdbCache.clear();
+    inFlightRequests.clear();
+};
 // ─────────────────────────────────────────────────────────────────────────────
 
 const getHeaders = () => ({
@@ -42,25 +46,36 @@ const fetchTmdb = async (endpoint, params = {}) => {
         return cached;
     }
 
-    try {
-        const response = await fetch(url.toString(), {
-            method: 'GET',
-            headers: getHeaders()
-        });
-
-        if (!response.ok) {
-            console.error("TMDB API Error:", response.status, response.statusText);
-            return null;
-        }
-
-        const data = await response.json();
-        setCache(cacheKey, data);
-        console.debug(`[TMDB Cache SET] ${cacheKey}`);
-        return data;
-    } catch (error) {
-        console.error("TMDB Request Failed:", error);
-        return null;
+    if (inFlightRequests.has(cacheKey)) {
+        return inFlightRequests.get(cacheKey);
     }
+
+    const requestPromise = (async () => {
+        try {
+            const response = await fetch(url.toString(), {
+                method: 'GET',
+                headers: getHeaders()
+            });
+
+            if (!response.ok) {
+                console.error("TMDB API Error:", response.status, response.statusText);
+                return null;
+            }
+
+            const data = await response.json();
+            setCache(cacheKey, data);
+            console.debug(`[TMDB Cache SET] ${cacheKey}`);
+            return data;
+        } catch (error) {
+            console.error("TMDB Request Failed:", error);
+            return null;
+        } finally {
+            inFlightRequests.delete(cacheKey);
+        }
+    })();
+
+    inFlightRequests.set(cacheKey, requestPromise);
+    return requestPromise;
 };
 
 const postTmdb = async (endpoint, body = {}) => {

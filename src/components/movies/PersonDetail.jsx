@@ -183,11 +183,12 @@ export default function PersonDetail({ personId, onClose, moviesData }) {
                        <div className="person-detail__images-grid">
                            {images.map((img, idx) => (
                                <img 
-                                 key={idx} 
+                                 key={img.file_path || idx} 
                                  className="person-detail__gallery-img" 
-                                 src={getImageUrl(img.file_path, 'original')} 
+                                 src={getImageUrl(img.file_path, 'w342')} 
                                  alt={`${person.name} ${idx}`} 
                                  loading="lazy" 
+                                 decoding="async"
                                />
                            ))}
                        </div>

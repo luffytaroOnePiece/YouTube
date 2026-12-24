@@ -1,7 +1,19 @@
-import React, { useEffect, useCallback, useState, useMemo } from 'react';
+import React, { useEffect, useCallback, useState, useMemo, lazy, Suspense } from 'react';
 import { getImages, getImageUrl, getCredits } from '../../services/tmdbApi';
 import MovieCard from './MovieCard';
-import PersonDetail from './PersonDetail';
+
+const PersonDetail = lazy(() => import('./PersonDetail'));
+
+const KEY_CREW_JOBS = new Set([
+  'Director',
+  'Writer',
+  'Original Music Composer',
+  'Music',
+  'Director of Photography',
+  'Producer',
+  'Story',
+  'Screenplay',
+]);
 
 function formatRuntime(minutes) {
   if (!minutes) return '';
@@ -12,6 +24,15 @@ function formatRuntime(minutes) {
 }
 
 export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSelect, onMovieClick }) {
+  const [activeTab, setActiveTab] = useState('videos');
+  const [galleryImages, setGalleryImages] = useState(null);
+  const [isLoadingGallery, setIsLoadingGallery] = useState(false);
+  const [galleryView, setGalleryView] = useState('horizontal'); // 'horizontal' or 'vertical'
+  const [fullscreenImage, setFullscreenImage] = useState(null);
+  const [castData, setCastData] = useState(null);
+  const [isLoadingCast, setIsLoadingCast] = useState(false);
+  const [selectedPersonId, setSelectedPersonId] = useState(null);
+
   // Lock body scroll
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -29,23 +50,11 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [handleKeyDown]);
 
-  if (!movie) return null;
-
-  const hasBackdrop = !!movie.backdropUrl;
-  const videos = movie.videos || [];
-
-  const [activeTab, setActiveTab] = useState('videos');
-  const [galleryImages, setGalleryImages] = useState(null);
-  const [isLoadingGallery, setIsLoadingGallery] = useState(false);
-  const [galleryView, setGalleryView] = useState('horizontal'); // 'horizontal' or 'vertical'
-  const [fullscreenImage, setFullscreenImage] = useState(null);
-  const [castData, setCastData] = useState(null);
-  const [isLoadingCast, setIsLoadingCast] = useState(false);
-  const [selectedPersonId, setSelectedPersonId] = useState(null);
+  const tmdbId = movie?.tmdbId;
 
   // Compute recommendations based on genre, language, and year
   const recommendations = useMemo(() => {
-    if (!allMovies || allMovies.length <= 1) return [];
+    if (!movie || !allMovies || allMovies.length <= 1) return [];
     const movieGenres = new Set(movie.genres || []);
     const movieYear = movie.year || 0;
     const movieLang = (movie.language || '').toLowerCase();
@@ -79,32 +88,63 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
     return scored;
   }, [movie, allMovies]);
 
-  useEffect(() => {
-    if (activeTab === 'gallery' && !galleryImages && !isLoadingGallery) {
-      setIsLoadingGallery(true);
-      getImages(movie.tmdbId, 'movie').then(data => {
-        setGalleryImages(data);
-        setIsLoadingGallery(false);
-      }).catch(err => {
-        console.error("Failed to fetch gallery images:", err);
-        setIsLoadingGallery(false);
-      });
+  // O(n) memoized crew filtering & deduplication
+  const filteredCrew = useMemo(() => {
+    if (!castData?.crew) return [];
+    const seen = new Set();
+    const result = [];
+    for (const member of castData.crew) {
+      if (!KEY_CREW_JOBS.has(member.job)) continue;
+      const key = `${member.id}-${member.job}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      result.push(member);
+      if (result.length >= 20) break;
     }
-  }, [activeTab, movie.tmdbId, galleryImages, isLoadingGallery]);
+    return result;
+  }, [castData]);
+
+  useEffect(() => {
+    if (!tmdbId || activeTab !== 'gallery' || galleryImages || isLoadingGallery) return;
+    let cancelled = false;
+    setIsLoadingGallery(true);
+    getImages(tmdbId, 'movie').then(data => {
+      if (cancelled) return;
+      setGalleryImages(data);
+      setIsLoadingGallery(false);
+    }).catch(err => {
+      if (cancelled) return;
+      console.error("Failed to fetch gallery images:", err);
+      setIsLoadingGallery(false);
+    });
+    return () => { cancelled = true; };
+  }, [activeTab, tmdbId, galleryImages, isLoadingGallery]);
 
   // On-demand cast/crew fetching
   useEffect(() => {
-    if ((activeTab === 'cast' || activeTab === 'crew') && !castData && !isLoadingCast) {
-      setIsLoadingCast(true);
-      getCredits(movie.tmdbId, 'movie').then(data => {
-        setCastData(data);
-        setIsLoadingCast(false);
-      }).catch(err => {
-        console.error("Failed to fetch cast:", err);
-        setIsLoadingCast(false);
-      });
-    }
-  }, [activeTab, movie.tmdbId, castData, isLoadingCast]);
+    if (!tmdbId || (activeTab !== 'cast' && activeTab !== 'crew') || castData || isLoadingCast) return;
+    let cancelled = false;
+    setIsLoadingCast(true);
+    getCredits(tmdbId, 'movie').then(data => {
+      if (cancelled) return;
+      setCastData(data);
+      setIsLoadingCast(false);
+    }).catch(err => {
+      if (cancelled) return;
+      console.error("Failed to fetch cast:", err);
+      setIsLoadingCast(false);
+    });
+    return () => { cancelled = true; };
+  }, [activeTab, tmdbId, castData, isLoadingCast]);
+
+  if (!movie) return null;
+
+  // Use w1280 for hero backdrop instead of multi-MB original
+  const backdropSrc = movie.backdropUrl
+    ? movie.backdropUrl.replace('/t/p/original/', '/t/p/w1280/')
+    : null;
+  const hasBackdrop = !!backdropSrc;
+  const videos = movie.videos || [];
 
   return (
     <div
@@ -121,8 +161,10 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
           {hasBackdrop && (
             <img
               className="movie-detail__backdrop"
-              src={movie.backdropUrl}
+              src={backdropSrc}
               alt=""
+              decoding="async"
+              fetchPriority="high"
             />
           )}
           <div className="movie-detail__hero-gradient" />
@@ -135,6 +177,8 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
               className="movie-detail__poster"
               src={movie.posterUrl}
               alt={movie.title}
+              decoding="async"
+              fetchPriority="high"
             />
           )}
           <div className="movie-detail__metadata">
@@ -246,9 +290,10 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
                   <div className="movie-detail__video-thumb-wrap">
                     <img
                       className="movie-detail__video-thumb"
-                      src={video.thumbnail || `https://img.youtube.com/vi/${video.youtubeLinkID}/mqdefault.jpg`}
+                      src={video.thumbnail ? video.thumbnail.replace('/maxresdefault.jpg', '/hqdefault.jpg') : `https://img.youtube.com/vi/${video.youtubeLinkID}/hqdefault.jpg`}
                       alt={video.title}
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className="movie-detail__video-play">
                       <div className="movie-detail__video-play-icon">
@@ -295,12 +340,12 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
                   <div className="movie-detail__gallery-grid">
                     {(galleryImages.backdrops || []).map((img, i) => (
                       <div 
-                        key={i} 
+                        key={img.file_path || i} 
                         className="movie-detail__gallery-item"
                         onClick={() => setFullscreenImage(img.file_path)}
                         style={{ cursor: 'pointer' }}
                       >
-                        <img src={getImageUrl(img.file_path, 'original')} alt="" loading="lazy" />
+                        <img src={getImageUrl(img.file_path, 'w780')} alt="" loading="lazy" decoding="async" />
                       </div>
                     ))}
                   </div>
@@ -310,12 +355,12 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
                   <div className="movie-detail__gallery-grid movie-detail__gallery-grid--vertical">
                     {(galleryImages.posters || []).map((img, i) => (
                       <div 
-                        key={i} 
+                        key={img.file_path || i} 
                         className="movie-detail__gallery-item"
                         onClick={() => setFullscreenImage(img.file_path)}
                         style={{ cursor: 'pointer' }}
                       >
-                        <img src={getImageUrl(img.file_path, 'original')} alt="" loading="lazy" />
+                        <img src={getImageUrl(img.file_path, 'w342')} alt="" loading="lazy" decoding="async" />
                       </div>
                     ))}
                   </div>
@@ -346,9 +391,10 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
                       {actor.profile_path ? (
                         <img
                           className="movie-detail__cast-img"
-                          src={getImageUrl(actor.profile_path, 'h632')}
+                          src={getImageUrl(actor.profile_path, 'w185')}
                           alt={actor.name}
                           loading="lazy"
+                          decoding="async"
                         />
                       ) : (
                         <div className="movie-detail__cast-placeholder">
@@ -378,21 +424,18 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
             {isLoadingCast && (
               <div className="movie-detail__loader">Loading crew...</div>
             )}
-            {!isLoadingCast && castData && castData.crew && castData.crew.length > 0 && (
+            {!isLoadingCast && filteredCrew.length > 0 && (
               <div className="movie-detail__cast-grid">
-                {castData.crew
-                  .filter(c => ['Director', 'Writer', 'Original Music Composer', 'Music', 'Director of Photography', 'Producer', 'Story', 'Screenplay'].includes(c.job))
-                  .reduce((unique, item) => unique.find(x => x.id === item.id && x.job === item.job) ? unique : [...unique, item], [])
-                  .slice(0, 20)
-                  .map((crewMember, idx) => (
-                    <div key={`${crewMember.id}-${idx}`} className="movie-detail__cast-card movie-detail__cast-card--clickable" onClick={() => setSelectedPersonId(crewMember.id)}>
+                {filteredCrew.map((crewMember) => (
+                    <div key={`${crewMember.id}-${crewMember.job}`} className="movie-detail__cast-card movie-detail__cast-card--clickable" onClick={() => setSelectedPersonId(crewMember.id)}>
                       <div className="movie-detail__cast-img-wrap">
                         {crewMember.profile_path ? (
                           <img
                             className="movie-detail__cast-img"
-                            src={getImageUrl(crewMember.profile_path, 'h632')}
+                            src={getImageUrl(crewMember.profile_path, 'w185')}
                             alt={crewMember.name}
                             loading="lazy"
+                            decoding="async"
                           />
                         ) : (
                           <div className="movie-detail__cast-placeholder">
@@ -408,7 +451,7 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
                 ))}
               </div>
             )}
-            {!isLoadingCast && castData && (!castData.crew || castData.crew.length === 0) && (
+            {!isLoadingCast && castData && filteredCrew.length === 0 && (
               <div className="movie-detail__empty">No crew information found.</div>
             )}
           </div>
@@ -457,11 +500,13 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
       )}
 
       {selectedPersonId && (
-        <PersonDetail
-          personId={selectedPersonId}
-          onClose={() => setSelectedPersonId(null)}
-          moviesData={{ movies: allMovies }}
-        />
+        <Suspense fallback={null}>
+          <PersonDetail
+            personId={selectedPersonId}
+            onClose={() => setSelectedPersonId(null)}
+            moviesData={{ movies: allMovies }}
+          />
+        </Suspense>
       )}
     </div>
   );

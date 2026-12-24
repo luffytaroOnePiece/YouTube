@@ -7,6 +7,10 @@ const SINGER_EVENT_NAME = 'followedSingersUpdated';
 // In-memory caches initialized directly from JSON files
 let followedActorIds = Array.isArray(favActorsData) ? favActorsData.map(String) : [];
 let followedSingerIds = Array.isArray(favSingersData) ? favSingersData.map(String) : [];
+let actorsSyncPromise = null;
+let singersSyncPromise = null;
+let actorsSyncedOnce = false;
+let singersSyncedOnce = false;
 
 const isLocalHost = () => {
   if (typeof window === 'undefined') return false;
@@ -78,25 +82,34 @@ export function toggleFollowActor(personId) {
 /**
  * Synchronize followed actor IDs with backend API / JSON storage.
  */
-export async function syncFollowedActorsWithApi() {
+export async function syncFollowedActorsWithApi(force = false) {
   if (!isLocalHost()) return [...followedActorIds];
+  if (actorsSyncedOnce && !force) return [...followedActorIds];
+  if (actorsSyncPromise) return actorsSyncPromise;
 
-  try {
-    const res = await fetch('http://localhost:3001/api/favActors');
-    if (res.ok) {
-      const serverIds = await res.json();
-      if (Array.isArray(serverIds)) {
-        followedActorIds = serverIds.map(String);
-        if (typeof window !== 'undefined') {
-          window.dispatchEvent(new CustomEvent(ACTOR_EVENT_NAME, { detail: [...followedActorIds] }));
+  actorsSyncPromise = (async () => {
+    try {
+      const res = await fetch('http://localhost:3001/api/favActors');
+      if (res.ok) {
+        const serverIds = await res.json();
+        if (Array.isArray(serverIds)) {
+          followedActorIds = serverIds.map(String);
+          actorsSyncedOnce = true;
+          if (typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent(ACTOR_EVENT_NAME, { detail: [...followedActorIds] }));
+          }
+          return [...followedActorIds];
         }
-        return [...followedActorIds];
       }
+    } catch {
+      // API server not running, fall back to JSON import data
+    } finally {
+      actorsSyncPromise = null;
     }
-  } catch {
-    // API server not running, fall back to JSON import data
-  }
-  return [...followedActorIds];
+    return [...followedActorIds];
+  })();
+
+  return actorsSyncPromise;
 }
 
 /**
@@ -133,10 +146,9 @@ export function toggleFollowSinger(singerId) {
     followedSingerIds = followedSingerIds.filter((id) => id.toLowerCase().trim() !== sidLower);
   }
 
-  // Dispatch events for instant UI update
+  // Dispatch event for instant UI update
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent(SINGER_EVENT_NAME, { detail: [...followedSingerIds] }));
-    window.dispatchEvent(new CustomEvent(ACTOR_EVENT_NAME, { detail: [...followedActorIds] }));
   }
 
   // Sync to backend JSON file
@@ -152,7 +164,6 @@ export function toggleFollowSinger(singerId) {
           followedSingerIds = data.map(String);
           if (typeof window !== 'undefined') {
             window.dispatchEvent(new CustomEvent(SINGER_EVENT_NAME, { detail: [...followedSingerIds] }));
-            window.dispatchEvent(new CustomEvent(ACTOR_EVENT_NAME, { detail: [...followedActorIds] }));
           }
         }
       })
@@ -167,26 +178,34 @@ export function toggleFollowSinger(singerId) {
 /**
  * Synchronize followed singer IDs with backend API / JSON storage.
  */
-export async function syncFollowedSingersWithApi() {
+export async function syncFollowedSingersWithApi(force = false) {
   if (!isLocalHost()) return [...followedSingerIds];
+  if (singersSyncedOnce && !force) return [...followedSingerIds];
+  if (singersSyncPromise) return singersSyncPromise;
 
-  try {
-    const res = await fetch('http://localhost:3001/api/favSingers');
-    if (res.ok) {
-      const serverIds = await res.json();
-      if (Array.isArray(serverIds)) {
-        followedSingerIds = serverIds.map(String);
-        if (typeof window !== 'undefined') {
-          window.dispatchEvent(new CustomEvent(SINGER_EVENT_NAME, { detail: [...followedSingerIds] }));
-          window.dispatchEvent(new CustomEvent(ACTOR_EVENT_NAME, { detail: [...followedActorIds] }));
+  singersSyncPromise = (async () => {
+    try {
+      const res = await fetch('http://localhost:3001/api/favSingers');
+      if (res.ok) {
+        const serverIds = await res.json();
+        if (Array.isArray(serverIds)) {
+          followedSingerIds = serverIds.map(String);
+          singersSyncedOnce = true;
+          if (typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent(SINGER_EVENT_NAME, { detail: [...followedSingerIds] }));
+          }
+          return [...followedSingerIds];
         }
-        return [...followedSingerIds];
       }
+    } catch {
+      // API server not running, fall back to JSON import data
+    } finally {
+      singersSyncPromise = null;
     }
-  } catch {
-    // API server not running, fall back to JSON import data
-  }
-  return [...followedSingerIds];
+    return [...followedSingerIds];
+  })();
+
+  return singersSyncPromise;
 }
 
 // Perform initial sync on startup if running in browser

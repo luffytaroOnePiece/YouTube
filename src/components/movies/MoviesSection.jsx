@@ -1,8 +1,27 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback, lazy, Suspense } from 'react';
 import MovieCard from './MovieCard';
-import MovieDetail from './MovieDetail';
 import VideoGrid from '../VideoGrid';
 import Dropdown from '../Dropdown';
+
+const MovieDetail = lazy(() => import('./MovieDetail'));
+
+const SORT_OPTIONS = [
+  { value: 'Date (Newest)', label: 'Date (Newest)' },
+  { value: 'Date (Oldest)', label: 'Date (Oldest)' },
+  { value: 'Rating (Highest)', label: 'Rating (Highest)' },
+  { value: 'Rating (Lowest)', label: 'Rating (Lowest)' }
+];
+
+const VIEW_OPTIONS = [
+  { value: 'Albums', label: 'Albums' },
+  { value: 'Flat', label: 'Flat' }
+];
+
+const RESOLUTION_OPTIONS = [
+  { value: 'All Quality', label: 'All Quality' },
+  { value: '8K', label: '8K Ultra' },
+  { value: '4K', label: '4K' }
+];
 
 export default function MoviesSection({ moviesData, onVideoSelect, searchQuery = '' }) {
   const [activeLanguage, setActiveLanguage] = useState('All');
@@ -43,8 +62,8 @@ export default function MoviesSection({ moviesData, onVideoSelect, searchQuery =
       result = result.filter((m) => (m.language || 'Other') === activeLanguage);
     }
 
-    // Sort
-    result.sort((a, b) => {
+    // Sort a shallow copy so allMovies is never mutated in place
+    return [...result].sort((a, b) => {
       if (activeSort.startsWith('Date')) {
         const dateA = a.releaseDate || `${a.year || '1970'}-01-01`;
         const dateB = b.releaseDate || `${b.year || '1970'}-01-01`;
@@ -63,8 +82,6 @@ export default function MoviesSection({ moviesData, onVideoSelect, searchQuery =
         }
       }
     });
-
-    return result;
   }, [allMovies, activeLanguage, searchQuery, activeSort]);
 
   const flattenedVideos = useMemo(() => {
@@ -93,13 +110,15 @@ export default function MoviesSection({ moviesData, onVideoSelect, searchQuery =
     return videos;
   }, [filteredMovies, viewMode, activeResolution]);
 
-  if (allMovies.length === 0) return null;
-
-  const handleMovieClick = (movie) => {
+  const handleMovieClick = useCallback((movie) => {
     setSelectedMovie(movie);
-  };
+  }, []);
 
-  const handleVideoSelect = (video) => {
+  const handleCloseDetail = useCallback(() => {
+    setSelectedMovie(null);
+  }, []);
+
+  const handleVideoSelect = useCallback((video) => {
     if (!selectedMovie) return;
 
     // Enrich video with movie context for player display
@@ -115,38 +134,22 @@ export default function MoviesSection({ moviesData, onVideoSelect, searchQuery =
     
     setSelectedMovie(null);
     onVideoSelect(enrichedVideo, enrichedAlbum);
-  };
+  }, [selectedMovie, onVideoSelect]);
 
-  const handleFlatVideoSelect = (video) => {
+  const handleFlatVideoSelect = useCallback((video) => {
     onVideoSelect(video, flattenedVideos);
-  };
+  }, [onVideoSelect, flattenedVideos]);
 
-  const languageOptions = [
+  const languageOptions = useMemo(() => [
     { value: 'All', label: 'All Languages', count: allMovies.length },
     ...languages.map(([lang, count]) => ({
       value: lang,
       label: lang,
       count
     }))
-  ];
+  ], [allMovies.length, languages]);
 
-  const sortOptions = [
-    { value: 'Date (Newest)', label: 'Date (Newest)' },
-    { value: 'Date (Oldest)', label: 'Date (Oldest)' },
-    { value: 'Rating (Highest)', label: 'Rating (Highest)' },
-    { value: 'Rating (Lowest)', label: 'Rating (Lowest)' }
-  ];
-
-  const viewOptions = [
-    { value: 'Albums', label: 'Albums' },
-    { value: 'Flat', label: 'Flat' }
-  ];
-
-  const resolutionOptions = [
-    { value: 'All Quality', label: 'All Quality' },
-    { value: '8K', label: '8K Ultra' },
-    { value: '4K', label: '4K' }
-  ];
+  if (allMovies.length === 0) return null;
 
   return (
     <section className="movies-section">
@@ -181,7 +184,7 @@ export default function MoviesSection({ moviesData, onVideoSelect, searchQuery =
               <Dropdown
                 id="res-select"
                 value={activeResolution}
-                options={resolutionOptions}
+                options={RESOLUTION_OPTIONS}
                 onChange={setActiveResolution}
                 placeholder="All Quality"
               />
@@ -193,7 +196,7 @@ export default function MoviesSection({ moviesData, onVideoSelect, searchQuery =
             <Dropdown
               id="sort-select"
               value={activeSort}
-              options={sortOptions}
+              options={SORT_OPTIONS}
               onChange={setActiveSort}
               placeholder="Sort by"
             />
@@ -205,7 +208,7 @@ export default function MoviesSection({ moviesData, onVideoSelect, searchQuery =
             <Dropdown
               id="view-select"
               value={viewMode}
-              options={viewOptions}
+              options={VIEW_OPTIONS}
               onChange={setViewMode}
               placeholder="View Mode"
             />
@@ -241,13 +244,16 @@ export default function MoviesSection({ moviesData, onVideoSelect, searchQuery =
 
       {/* Movie Detail Modal */}
       {selectedMovie && (
-        <MovieDetail
-          movie={selectedMovie}
-          allMovies={allMovies}
-          onClose={() => setSelectedMovie(null)}
-          onVideoSelect={handleVideoSelect}
-          onMovieClick={handleMovieClick}
-        />
+        <Suspense fallback={null}>
+          <MovieDetail
+            key={selectedMovie.tmdbId}
+            movie={selectedMovie}
+            allMovies={allMovies}
+            onClose={handleCloseDetail}
+            onVideoSelect={handleVideoSelect}
+            onMovieClick={handleMovieClick}
+          />
+        </Suspense>
       )}
     </section>
   );

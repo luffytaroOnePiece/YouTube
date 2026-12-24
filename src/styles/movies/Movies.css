@@ -151,8 +151,10 @@
   box-shadow: var(--shadow-card);
   transition: transform var(--transition-smooth),
               box-shadow var(--transition-smooth);
-  animation: movieCardFadeIn 0.5s ease-out both;
+  animation: movieCardFadeIn 0.4s ease-out both;
   outline: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 278px;
 }
 
 .movie-card:hover {
@@ -214,10 +216,8 @@
   z-index: 3;
   padding: 3px 10px;
   border-radius: 100px;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 0.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.78);
+  border: 0.5px solid rgba(255, 255, 255, 0.16);
   color: var(--text-primary);
   font-size: 0.65rem;
   font-weight: 600;
@@ -235,10 +235,8 @@
   gap: 3px;
   padding: 4px 9px;
   border-radius: 100px;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 0.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.78);
+  border: 0.5px solid rgba(255, 255, 255, 0.16);
   font-size: 0.7rem;
   font-weight: 700;
   color: #fbbf24;
@@ -307,9 +305,7 @@
   gap: 4px;
   padding: 3px 9px;
   border-radius: 100px;
-  background: rgba(255, 0, 51, 0.8);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 0, 51, 0.9);
   font-size: 0.6rem;
   font-weight: 700;
   color: #fff;
@@ -1046,8 +1042,7 @@
   width: 100vw;
   height: 100vh;
   z-index: 2000;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(20px);
+  background: rgba(0, 0, 0, 0.9);
   display: flex;
   justify-content: center;
   align-items: flex-start;

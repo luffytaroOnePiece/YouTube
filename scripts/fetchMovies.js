@@ -246,7 +246,7 @@ async function fetchMovies() {
         ? `https://image.tmdb.org/t/p/w500${details.poster_path}`
         : null;
       const backdropUrl = details.backdrop_path
-        ? `https://image.tmdb.org/t/p/original${details.backdrop_path}`
+        ? `https://image.tmdb.org/t/p/w1280${details.backdrop_path}`
         : null;
 
       // ── Fetch YouTube playlist videos ────────────────────────

@@ -1,15 +1,28 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, lazy, Suspense } from 'react';
 import SingerCard from './SingerCard';
-import SingerDetail from './SingerDetail';
 import VideoGrid from '../VideoGrid';
 import Dropdown from '../Dropdown';
 import rawSingersData from '../../data/singers.json';
 import {
   getFollowedSingerIds,
-  isSingerFollowed,
   toggleFollowSinger,
   syncFollowedSingersWithApi,
 } from '../../services/favActors';
+
+const SingerDetail = lazy(() => import('./SingerDetail'));
+
+const VIEW_OPTIONS = [
+  { value: 'Albums', label: 'Albums' },
+  { value: 'Flat', label: 'Flat' }
+];
+
+const RESOLUTION_OPTIONS = [
+  { value: 'All Quality', label: 'All Quality' },
+  { value: '8K', label: '8K Ultra' },
+  { value: '4K', label: '4K' }
+];
+
+const FLAT_ONLY_SORTS = ['Most Views', 'Newest First', 'Oldest First'];
 
 function formatCompactNumber(count) {
   if (!count) return '0';
@@ -51,17 +64,13 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
   const [followedIds, setFollowedIds] = useState(() => getFollowedSingerIds());
 
   useEffect(() => {
-    const handleUpdate = () => {
-      setFollowedIds(getFollowedSingerIds());
+    const handleUpdate = (e) => {
+      setFollowedIds(Array.isArray(e?.detail) ? e.detail : getFollowedSingerIds());
     };
     window.addEventListener('followedSingersUpdated', handleUpdate);
-    window.addEventListener('favActorsUpdated', handleUpdate);
-    syncFollowedSingersWithApi().then(() => {
-      setFollowedIds(getFollowedSingerIds());
-    });
+    syncFollowedSingersWithApi();
     return () => {
       window.removeEventListener('followedSingersUpdated', handleUpdate);
-      window.removeEventListener('favActorsUpdated', handleUpdate);
     };
   }, []);
 
@@ -74,13 +83,12 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
     toggleFollowSinger(key);
   }, []);
 
-  const flatOnlySorts = ['Most Views', 'Newest First', 'Oldest First'];
-  const handleViewModeChange = (mode) => {
+  const handleViewModeChange = useCallback((mode) => {
     setViewMode(mode);
-    if (mode !== 'Flat' && flatOnlySorts.includes(activeSort)) {
-      setActiveSort('Name (A-Z)');
+    if (mode !== 'Flat') {
+      setActiveSort((prev) => (FLAT_ONLY_SORTS.includes(prev) ? 'Name (A-Z)' : prev));
     }
-  };
+  }, []);
   const [activeResolution, setActiveResolution] = useState('All Quality');
   const [activeSongType, setActiveSongType] = useState('All'); // 'All', 'Normal', 'Live'
   const [selectedSinger, setSelectedSinger] = useState(null);
@@ -186,19 +194,26 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
     return Object.entries(genreMap).sort((a, b) => b[1] - a[1]);
   }, [allSingers]);
 
-  // Stats overview
+  // Stats overview (single pass without intermediate merged arrays)
   const stats = useMemo(() => {
     let totalSongs = 0;
     let totalLive = 0;
     let totalViews = 0;
     let totalDurationSec = 0;
-    allSingers.forEach(s => {
-      totalSongs += (s.videos?.length || 0);
-      totalLive += (s.liveVideos?.length || 0);
-      const all = [...(s.videos || []), ...(s.liveVideos || [])];
-      totalViews += all.reduce((acc, v) => acc + (Number(v.viewCount) || 0), 0);
-      totalDurationSec += all.reduce((acc, v) => acc + (v.durationSec || 0), 0);
-    });
+    for (const s of allSingers) {
+      const vids = s.videos || [];
+      const liveVids = s.liveVideos || [];
+      totalSongs += vids.length;
+      totalLive += liveVids.length;
+      for (const v of vids) {
+        totalViews += Number(v.viewCount) || 0;
+        totalDurationSec += v.durationSec || 0;
+      }
+      for (const v of liveVids) {
+        totalViews += Number(v.viewCount) || 0;
+        totalDurationSec += v.durationSec || 0;
+      }
+    }
     const hours = Math.floor(totalDurationSec / 3600);
     const mins = Math.floor((totalDurationSec % 3600) / 60);
     const duration = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
@@ -394,16 +409,11 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
     ] : []),
   ], [viewMode]);
 
-  const viewOptions = [
-    { value: 'Albums', label: 'Albums' },
-    { value: 'Flat', label: 'Flat' }
-  ];
-
-  const resolutionOptions = [
-    { value: 'All Quality', label: 'All Quality' },
-    { value: '8K', label: '8K Ultra' },
-    { value: '4K', label: '4K' }
-  ];
+  const isFeaturedFollowed = useMemo(() => {
+    if (!featuredArtist) return false;
+    const key = String(featuredArtist.id || featuredArtist.name || '').toLowerCase().trim();
+    return followedSet.has(key);
+  }, [featuredArtist, followedSet]);
 
   const followedCount = useMemo(() => {
     return allSingers.filter(s => {
@@ -413,21 +423,30 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
     }).length;
   }, [allSingers, followedSet]);
 
-  const handleSingerClick = (singer) => {
-    setSelectedSinger(singer);
-  };
+  const resolvedSelectedSinger = useMemo(() => {
+    if (!selectedSinger) return null;
+    return allSingers.find(s => (s.id && s.id === selectedSinger.id) || s.name === selectedSinger.name) || selectedSinger;
+  }, [selectedSinger, allSingers]);
 
-  const handleVideoSelect = (video, album) => {
+  const handleSingerClick = useCallback((singer) => {
+    setSelectedSinger(singer);
+  }, []);
+
+  const handleCloseDetail = useCallback(() => {
+    setSelectedSinger(null);
+  }, []);
+
+  const handleVideoSelect = useCallback((video, album) => {
     setSelectedSinger(null);
     onVideoSelect(video, album);
-  };
+  }, [onVideoSelect]);
 
-  const handleFlatVideoSelect = (video) => {
+  const handleFlatVideoSelect = useCallback((video) => {
     onVideoSelect(video, flattenedVideos);
-  };
+  }, [onVideoSelect, flattenedVideos]);
 
   // Quick play from card — plays first song without opening detail
-  const handleQuickPlay = (singer, video) => {
+  const handleQuickPlay = useCallback((singer, video) => {
     const enrich = (v) => ({
       ...v,
       group: 'Singers',
@@ -436,7 +455,7 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
     });
     const allVideos = [...(singer.videos || []), ...(singer.liveVideos || [])];
     onVideoSelect(enrich(video), allVideos.map(enrich));
-  };
+  }, [onVideoSelect]);
 
   if (allSingers.length === 0) return null;
 
@@ -502,6 +521,8 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
                   src={featuredArtist.customImage || featuredArtist.profileUrl}
                   alt={featuredArtist.name}
                   loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
                 />
               </div>
             </div>
@@ -538,10 +559,10 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
                   View Profile
                 </button>
                 <button
-                  className={`singers-spotlight__btn singers-spotlight__btn--follow ${isSingerFollowed(featuredArtist.id || featuredArtist.name) ? 'singers-spotlight__btn--following' : ''}`}
+                  className={`singers-spotlight__btn singers-spotlight__btn--follow ${isFeaturedFollowed ? 'singers-spotlight__btn--following' : ''}`}
                   onClick={() => handleToggleFollow(featuredArtist)}
                 >
-                  {isSingerFollowed(featuredArtist.id || featuredArtist.name) ? 'Following' : '+ Follow'}
+                  {isFeaturedFollowed ? 'Following' : '+ Follow'}
                 </button>
               </div>
             </div>
@@ -766,7 +787,7 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
               <Dropdown
                 id="singer-res-select"
                 value={activeResolution}
-                options={resolutionOptions}
+                options={RESOLUTION_OPTIONS}
                 onChange={setActiveResolution}
                 placeholder="All Quality"
               />
@@ -791,7 +812,7 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
             <Dropdown
               id="singer-view-select"
               value={viewMode}
-              options={viewOptions}
+              options={VIEW_OPTIONS}
               onChange={handleViewModeChange}
               placeholder="View Mode"
             />
@@ -861,15 +882,17 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
       )}
 
       {/* Singer Detail Modal */}
-      {selectedSinger && (
-        <SingerDetail
-          key={selectedSinger.id || selectedSinger.name}
-          singer={allSingers.find(s => (s.id && s.id === selectedSinger.id) || s.name === selectedSinger.name) || selectedSinger}
-          allSingers={allSingers}
-          onClose={() => setSelectedSinger(null)}
-          onVideoSelect={handleVideoSelect}
-          onSingerClick={handleSingerClick}
-        />
+      {resolvedSelectedSinger && (
+        <Suspense fallback={null}>
+          <SingerDetail
+            key={resolvedSelectedSinger.id || resolvedSelectedSinger.name}
+            singer={resolvedSelectedSinger}
+            allSingers={allSingers}
+            onClose={handleCloseDetail}
+            onVideoSelect={handleVideoSelect}
+            onSingerClick={handleSingerClick}
+          />
+        </Suspense>
       )}
     </section>
   );

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback, memo } from 'react';
 
 const FALLBACK_POSTER = 'data:image/svg+xml,' + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450">
@@ -7,13 +7,19 @@ const FALLBACK_POSTER = 'data:image/svg+xml,' + encodeURIComponent(`
   <text x="150" y="260" text-anchor="middle" fill="#555" font-family="sans-serif" font-size="12">No Poster</text>
 </svg>`);
 
-export default function MovieCard({ movie, onClick, index }) {
+function MovieCard({ movie, onClick, index }) {
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
 
+  // Skip skeleton flash when poster is already cached
+  const handleImgRef = useCallback((el) => {
+    if (el?.complete && el.naturalWidth > 0) {
+      setImgLoaded(true);
+    }
+  }, []);
+
   const posterSrc = imgError || !movie.posterUrl ? FALLBACK_POSTER : movie.posterUrl;
-  const animationDelay = `${Math.min(index * 0.05, 0.8)}s`;
-  const videoCount = movie.videos?.length || 0;
+  const animationDelay = `${Math.min(index * 0.025, 0.25)}s`;
   const ratingDisplay = movie.voteAverage ? movie.voteAverage.toFixed(1) : null;
 
   return (
@@ -35,10 +41,12 @@ export default function MovieCard({ movie, onClick, index }) {
         <div className="movie-card__poster-skeleton" />
       )}
       <img
+        ref={handleImgRef}
         className="movie-card__poster"
         src={posterSrc}
         alt={movie.title}
         loading="lazy"
+        decoding="async"
         onLoad={() => setImgLoaded(true)}
         onError={() => { setImgError(true); setImgLoaded(true); }}
         style={{ opacity: imgLoaded ? 1 : 0 }}
@@ -81,3 +89,5 @@ export default function MovieCard({ movie, onClick, index }) {
     </div>
   );
 }
+
+export default memo(MovieCard);

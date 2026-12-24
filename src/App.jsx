@@ -1,12 +1,6 @@
-import React, { useState, useMemo, useCallback, useEffect } from "react";
+import React, { useState, useMemo, useCallback, useEffect, lazy, Suspense } from "react";
 import FilterBar from "./components/FilterBar";
 import VideoGrid from "./components/VideoGrid";
-import Player from "./components/Player";
-import ScriptsPage from "./components/ScriptsPage";
-import AnalyticsDashboard from "./components/AnalyticsDashboard";
-import AdvancedSearchPanel from "./components/AdvancedSearchPanel";
-import MoviesSection from "./components/movies/MoviesSection";
-import SingersSection from "./components/singers/SingersSection";
 import { useUrlFilters } from "./hooks/useUrlFilters";
 import videosData from "./data/videos.json";
 import favData from "./data/fav.json";
@@ -17,6 +11,14 @@ import singersData from "./data/singersData.json";
 import "./styles/App.css";
 import "./styles/movies/Movies.css";
 import "./styles/singers/Singers.css";
+
+const Player = lazy(() => import("./components/Player"));
+const ScriptsPage = lazy(() => import("./components/ScriptsPage"));
+const AnalyticsDashboard = lazy(() => import("./components/AnalyticsDashboard"));
+const AdvancedSearchPanel = lazy(() => import("./components/AdvancedSearchPanel"));
+const MoviesSection = lazy(() => import("./components/movies/MoviesSection"));
+const SingersSection = lazy(() => import("./components/singers/SingersSection"));
+const ActorsSection = lazy(() => import("./components/movies/ActorsSection"));
 
 const INITIAL_FILTERS = {
   group: "All",
@@ -35,8 +37,6 @@ function pseudoRandom(seed) {
     return value / 233280;
   };
 }
-
-import ActorsSection from "./components/movies/ActorsSection";
 
 const ENABLE_ACTORS_FEATURE = true;
 
@@ -1055,48 +1055,58 @@ function App() {
 
       {/* Home View: Movies Section */}
       {isHomeView && !showMovies && !showActors && !showSingers && (
-        <MoviesSection
-          moviesData={moviesData}
-          onVideoSelect={handleVideoSelect}
-          searchQuery={searchQuery}
-        />
+        <Suspense fallback={null}>
+          <MoviesSection
+            moviesData={moviesData}
+            onVideoSelect={handleVideoSelect}
+            searchQuery={searchQuery}
+          />
+        </Suspense>
       )}
 
       {/* Home View: Singers Section */}
       {isHomeView && !showMovies && !showActors && !showSingers && (
-        <SingersSection
-          singersData={singersData}
-          onVideoSelect={handleVideoSelect}
-          searchQuery={searchQuery}
-        />
+        <Suspense fallback={null}>
+          <SingersSection
+            singersData={singersData}
+            onVideoSelect={handleVideoSelect}
+            searchQuery={searchQuery}
+          />
+        </Suspense>
       )}
 
       {/* Dedicated Movies View */}
       {showMovies && !showActors && !showSingers && (
-        <MoviesSection
-          moviesData={moviesData}
-          onVideoSelect={handleVideoSelect}
-          searchQuery={searchQuery}
-        />
+        <Suspense fallback={<div className="movie-detail__loader">Loading movies...</div>}>
+          <MoviesSection
+            moviesData={moviesData}
+            onVideoSelect={handleVideoSelect}
+            searchQuery={searchQuery}
+          />
+        </Suspense>
       )}
 
       {/* Followed Artists & Actors View */}
       {showActors && ENABLE_ACTORS_FEATURE && (
-        <ActorsSection
-          moviesData={moviesData}
-          singersData={singersData}
-          searchQuery={searchQuery}
-          onVideoSelect={handleVideoSelect}
-        />
+        <Suspense fallback={<div className="movie-detail__loader">Loading artists...</div>}>
+          <ActorsSection
+            moviesData={moviesData}
+            singersData={singersData}
+            searchQuery={searchQuery}
+            onVideoSelect={handleVideoSelect}
+          />
+        </Suspense>
       )}
 
       {/* Dedicated Singers View */}
       {showSingers && (
-        <SingersSection
-          singersData={singersData}
-          onVideoSelect={handleVideoSelect}
-          searchQuery={searchQuery}
-        />
+        <Suspense fallback={<div className="movie-detail__loader">Loading singers...</div>}>
+          <SingersSection
+            singersData={singersData}
+            onVideoSelect={handleVideoSelect}
+            searchQuery={searchQuery}
+          />
+        </Suspense>
       )}
 
       {/* Filtered View */}
@@ -1117,61 +1127,73 @@ function App() {
 
       {/* Player Modal */}
       {selectedVideo && (
-        <Player
-          video={selectedVideo}
-          allVideos={allVideos}
-          onVideoSelect={handleVideoSelect}
-          onClose={handleClosePlayer}
-          isMiniPlayer={isMiniPlayer}
-          onToggleMini={() => setIsMiniPlayer((prev) => !prev)}
-          queue={queue}
-          autoplay={autoplay}
-          onAdvance={handleAdvance}
-          onQueueReorder={handleQueueReorder}
-          onQueueRemove={handleQueueRemove}
-          onToggleAutoplay={handleToggleAutoplay}
-        />
+        <Suspense fallback={null}>
+          <Player
+            video={selectedVideo}
+            allVideos={allVideos}
+            onVideoSelect={handleVideoSelect}
+            onClose={handleClosePlayer}
+            isMiniPlayer={isMiniPlayer}
+            onToggleMini={() => setIsMiniPlayer((prev) => !prev)}
+            queue={queue}
+            autoplay={autoplay}
+            onAdvance={handleAdvance}
+            onQueueReorder={handleQueueReorder}
+            onQueueRemove={handleQueueRemove}
+            onToggleAutoplay={handleToggleAutoplay}
+          />
+        </Suspense>
       )}
       {/* Scripts Modal */}
-      {showScripts && <ScriptsPage onClose={() => setShowScripts(false)} />}
+      {showScripts && (
+        <Suspense fallback={null}>
+          <ScriptsPage onClose={() => setShowScripts(false)} />
+        </Suspense>
+      )}
 
       {/* Analytics Modal */}
       {showAnalytics && (
-        <AnalyticsDashboard
-          onClose={() => setShowAnalytics(false)}
-          videos={filteredVideos}
-          allVideos={allVideos}
-          favorites={favorites}
-          isMonitorSize={isMonitorSize}
-          onFilterUpdate={(type, value) => {
-            if (type === "group")
-              setFilters({ group: value, category: "All", playlist: "All" });
-            else if (type === "category")
-              setFilters({ category: value, playlist: "All" });
-            else if (type === "resolution") setFilters({ resolution: value });
-            else if (type === "type") {
-              const q = searchQuery.replace(/type:\S+/g, "").trim();
-              const typeVal = value.split(" ")[0].toLowerCase();
-              setFilters({ search: (q ? q + " " : "") + `type:${typeVal}` });
-            }
-          }}
-          hasActiveFilters={hasActiveFilters}
-          onResetFilters={handleReset}
-        />
+        <Suspense fallback={null}>
+          <AnalyticsDashboard
+            onClose={() => setShowAnalytics(false)}
+            videos={filteredVideos}
+            allVideos={allVideos}
+            favorites={favorites}
+            isMonitorSize={isMonitorSize}
+            onFilterUpdate={(type, value) => {
+              if (type === "group")
+                setFilters({ group: value, category: "All", playlist: "All" });
+              else if (type === "category")
+                setFilters({ category: value, playlist: "All" });
+              else if (type === "resolution") setFilters({ resolution: value });
+              else if (type === "type") {
+                const q = searchQuery.replace(/type:\S+/g, "").trim();
+                const typeVal = value.split(" ")[0].toLowerCase();
+                setFilters({ search: (q ? q + " " : "") + `type:${typeVal}` });
+              }
+            }}
+            hasActiveFilters={hasActiveFilters}
+            onResetFilters={handleReset}
+          />
+        </Suspense>
       )}
 
-      <AdvancedSearchPanel
-        isOpen={showAdvancedSearch}
-        onClose={() => setShowAdvancedSearch(false)}
-        searchQuery={searchQuery}
-        onSearchChange={(search) => setFilters({ search })}
-        availableResolutions={availableResolutions}
-        allVideos={allVideos}
-        tags={tags}
-        activeTag={activeTag}
-        onTagChange={setActiveTag}
-        availableRatings={availableRatings}
-      />
+      {showAdvancedSearch && (
+        <Suspense fallback={null}>
+          <AdvancedSearchPanel
+            isOpen={showAdvancedSearch}
+            onClose={() => setShowAdvancedSearch(false)}
+            searchQuery={searchQuery}
+            onSearchChange={(search) => setFilters({ search })}
+            availableResolutions={availableResolutions}
+            allVideos={allVideos}
+            tags={tags}
+            activeTag={activeTag}
+            onTagChange={setActiveTag}
+            availableRatings={availableRatings}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 
 const FALLBACK_THUMBNAIL = 'data:image/svg+xml,' + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
@@ -47,9 +47,25 @@ function formatAbsoluteDate(dateStr) {
   }
 }
 
-export default function VideoCard({ video, onClick, index, isLocal, isFav, onToggleFav, tags, onToggleTag, rating, onSetRating }) {
+function getOptimizedThumbnail(thumbnail, youtubeLinkID) {
+  if (thumbnail) {
+    // Use hqdefault (480x360, cropped to exact 16:9 via object-fit: cover) instead of
+    // maxresdefault (1280x720) to save bandwidth and avoid 120x90 placeholder cascades.
+    return thumbnail.replace('/maxresdefault.jpg', '/hqdefault.jpg');
+  }
+  return `https://img.youtube.com/vi/${youtubeLinkID}/hqdefault.jpg`;
+}
+
+function VideoCard({ video, onClick, index, isLocal, isFav, onToggleFav, tags, onToggleTag, rating, onSetRating }) {
   const [imgError, setImgError] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
+
+  // Skip skeleton flash when image is already cached
+  const handleImgRef = useCallback((el) => {
+    if (el?.complete && el.naturalWidth > 0) {
+      setImgLoaded(true);
+    }
+  }, []);
 
   // Hover Preview State
   const [showIframe, setShowIframe] = useState(false);
@@ -64,11 +80,11 @@ export default function VideoCard({ video, onClick, index, isLocal, isFav, onTog
   const [showRatingPopover, setShowRatingPopover] = useState(false);
   const ratingPopoverRef = useRef(null);
 
-  const animationDelay = `${Math.min(index * 0.03, 0.5)}s`;
+  const animationDelay = `${Math.min(index * 0.02, 0.25)}s`;
 
   const thumbnailSrc = imgError
     ? FALLBACK_THUMBNAIL
-    : (video.thumbnail || `https://img.youtube.com/vi/${video.youtubeLinkID}/maxresdefault.jpg`);
+    : getOptimizedThumbnail(video.thumbnail, video.youtubeLinkID);
 
   const handleMouseEnter = () => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
@@ -88,8 +104,9 @@ export default function VideoCard({ video, onClick, index, isLocal, isFav, onTog
     };
   }, []);
 
-  // Close popovers on outside click
+  // Close popovers on outside click (only attach listener when a popover is open)
   useEffect(() => {
+    if (!showTagPopover && !showRatingPopover) return;
     const handleClickOutside = (e) => {
       if (showTagPopover && tagPopoverRef.current && !tagPopoverRef.current.contains(e.target)) {
         setShowTagPopover(false);
@@ -138,10 +155,12 @@ export default function VideoCard({ video, onClick, index, isLocal, isFav, onTog
           <div className="video-card__thumbnail-skeleton" />
         )}
         <img
+          ref={handleImgRef}
           className={`video-card__thumbnail ${imgLoaded ? 'video-card__thumbnail--loaded' : ''}`}
           src={thumbnailSrc}
           alt={video.title}
           loading="lazy"
+          decoding="async"
           onLoad={(e) => {
             // YouTube returns a tiny 120x90 gray placeholder when maxresdefault doesn't exist
             if (e.target.naturalWidth <= 120 && e.target.src.includes('maxresdefault')) {
@@ -342,3 +361,5 @@ export default function VideoCard({ video, onClick, index, isLocal, isFav, onTog
     </div>
   );
 }
+
+export default memo(VideoCard);

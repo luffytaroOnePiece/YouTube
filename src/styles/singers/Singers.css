@@ -112,8 +112,10 @@
   box-shadow: var(--shadow-card);
   transition: transform var(--transition-smooth),
               box-shadow var(--transition-smooth);
-  animation: singerCardFadeIn 0.5s ease-out both;
+  animation: singerCardFadeIn 0.4s ease-out both;
   outline: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 278px;
 }
 
 .singer-card:hover {
@@ -174,10 +176,8 @@
   z-index: 3;
   padding: 3px 10px;
   border-radius: 100px;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 0.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.78);
+  border: 0.5px solid rgba(255, 255, 255, 0.16);
   color: var(--text-primary);
   font-size: 0.65rem;
   font-weight: 600;
@@ -195,10 +195,8 @@
   gap: 3px;
   padding: 4px 9px;
   border-radius: 100px;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 0.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.78);
+  border: 0.5px solid rgba(255, 255, 255, 0.16);
   font-size: 0.65rem;
   font-weight: 700;
   color: #a78bfa;
@@ -338,12 +336,12 @@
 /* Vibrant Ambient Glow Backdrop */
 .singer-detail__hero-ambient {
   position: absolute;
-  inset: -60px;
+  inset: -40px;
   background-size: cover;
   background-position: center;
-  filter: blur(70px) saturate(2.4) brightness(0.38);
+  filter: blur(36px) saturate(2) brightness(0.38);
   opacity: 0.85;
-  transform: scale(1.2);
+  transform: scale(1.12);
   pointer-events: none;
   z-index: 1;
 }
@@ -488,7 +486,7 @@
   background-size: cover;
   background-position: center;
   border-radius: var(--radius-xl);
-  filter: blur(28px) saturate(2.2);
+  filter: blur(18px) saturate(2);
   opacity: 0.55;
   z-index: 1;
   pointer-events: none;
@@ -1134,10 +1132,9 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background: rgba(255, 45, 85, 0.85);
+  background: rgba(255, 45, 85, 0.9);
   color: #fff;
   border-radius: 6px;
-  backdrop-filter: blur(4px);
 }
 
 .singer-detail__rec-count-badge {
@@ -1147,10 +1144,9 @@
   padding: 2px 8px;
   font-size: 0.6rem;
   font-weight: 700;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.78);
   color: rgba(255, 255, 255, 0.9);
   border-radius: 6px;
-  backdrop-filter: blur(4px);
 }
 
 .singer-detail__rec-bottom {
@@ -1298,9 +1294,7 @@
   gap: 5px;
   padding: 3px 8px 3px 6px;
   border-radius: 100px;
-  background: rgba(239, 68, 68, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(239, 68, 68, 0.92);
   color: #fff;
   font-size: 0.55rem;
   font-weight: 800;
@@ -1662,8 +1656,9 @@
   inset: -20px;
   background-size: cover;
   background-position: center top;
-  filter: blur(50px) saturate(2) brightness(0.3);
+  filter: blur(32px) saturate(1.8) brightness(0.3);
   opacity: 0.75;
+  transform: translateZ(0);
   pointer-events: none;
   z-index: 1;
 }
@@ -1697,16 +1692,17 @@
   background-size: cover;
   background-position: center top;
   border-radius: 18px;
-  filter: blur(22px) saturate(2.2);
+  filter: blur(18px) saturate(2);
   opacity: 0.55;
   z-index: 1;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  will-change: opacity, transform;
 }
 
 .singers-spotlight__avatar-container:hover .singers-spotlight__avatar-glow {
-  opacity: 0.8;
-  filter: blur(26px) saturate(2.4);
+  opacity: 0.85;
+  transform: scale(1.06);
 }
 
 .singers-spotlight__avatar-wrap {

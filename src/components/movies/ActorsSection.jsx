@@ -1,6 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import PersonDetail from './PersonDetail';
-import SingerDetail from '../singers/SingerDetail';
+import React, { useState, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
 import Dropdown from '../Dropdown';
 import { getPersonDetails, getImageUrl } from '../../services/tmdbApi';
 import {
@@ -11,6 +9,9 @@ import {
 } from '../../services/favActors';
 import defaultSingersData from '../../data/singersData.json';
 import rawSingersData from '../../data/singers.json';
+
+const PersonDetail = lazy(() => import('./PersonDetail'));
+const SingerDetail = lazy(() => import('../singers/SingerDetail'));
 
 export default function ActorsSection({ moviesData, singersData, searchQuery = '', onVideoSelect }) {
   const [favActorIds, setFavActorIds] = useState(() => getFollowedActorIds());
@@ -152,7 +153,7 @@ export default function ActorsSection({ moviesData, singersData, searchQuery = '
       id: a.id,
       name: a.name,
       type: 'actor',
-      profilePath: a.profile_path ? getImageUrl(a.profile_path, 'h632') : null,
+      profilePath: a.profile_path ? getImageUrl(a.profile_path, 'w342') : null,
       birthday: a.birthday,
       gender: a.gender, // 1 = female, 2 = male
       raw: a,
@@ -366,19 +367,23 @@ export default function ActorsSection({ moviesData, singersData, searchQuery = '
       )}
 
       {selectedPersonId && (
-        <PersonDetail
-          personId={selectedPersonId}
-          onClose={() => setSelectedPersonId(null)}
-          moviesData={moviesData}
-        />
+        <Suspense fallback={null}>
+          <PersonDetail
+            personId={selectedPersonId}
+            onClose={() => setSelectedPersonId(null)}
+            moviesData={moviesData}
+          />
+        </Suspense>
       )}
 
       {selectedSinger && (
-        <SingerDetail
-          singer={selectedSinger}
-          onClose={() => setSelectedSinger(null)}
-          onVideoSelect={onVideoSelect}
-        />
+        <Suspense fallback={null}>
+          <SingerDetail
+            singer={selectedSinger}
+            onClose={() => setSelectedSinger(null)}
+            onVideoSelect={onVideoSelect}
+          />
+        </Suspense>
       )}
     </section>
   );
