@@ -25,12 +25,10 @@ function formatRuntime(minutes) {
 
 export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSelect, onMovieClick }) {
   const [activeTab, setActiveTab] = useState('videos');
-  const [galleryImages, setGalleryImages] = useState(null);
-  const [isLoadingGallery, setIsLoadingGallery] = useState(false);
+  const [galleryImages, setGalleryImages] = useState(undefined);
   const [galleryView, setGalleryView] = useState('horizontal'); // 'horizontal' or 'vertical'
   const [fullscreenImage, setFullscreenImage] = useState(null);
-  const [castData, setCastData] = useState(null);
-  const [isLoadingCast, setIsLoadingCast] = useState(false);
+  const [castData, setCastData] = useState(undefined);
   const [selectedPersonId, setSelectedPersonId] = useState(null);
 
   // Lock body scroll
@@ -104,38 +102,37 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
     return result;
   }, [castData]);
 
+  const isLoadingGallery = Boolean(tmdbId) && activeTab === 'gallery' && galleryImages === undefined;
+  const isLoadingCast = Boolean(tmdbId) && (activeTab === 'cast' || activeTab === 'crew') && castData === undefined;
+
   useEffect(() => {
-    if (!tmdbId || activeTab !== 'gallery' || galleryImages || isLoadingGallery) return;
+    if (!tmdbId || activeTab !== 'gallery' || galleryImages !== undefined) return;
     let cancelled = false;
-    setIsLoadingGallery(true);
     getImages(tmdbId, 'movie').then(data => {
       if (cancelled) return;
-      setGalleryImages(data);
-      setIsLoadingGallery(false);
+      setGalleryImages(data ?? null);
     }).catch(err => {
       if (cancelled) return;
       console.error("Failed to fetch gallery images:", err);
-      setIsLoadingGallery(false);
+      setGalleryImages(null);
     });
     return () => { cancelled = true; };
-  }, [activeTab, tmdbId, galleryImages, isLoadingGallery]);
+  }, [activeTab, tmdbId, galleryImages]);
 
   // On-demand cast/crew fetching
   useEffect(() => {
-    if (!tmdbId || (activeTab !== 'cast' && activeTab !== 'crew') || castData || isLoadingCast) return;
+    if (!tmdbId || (activeTab !== 'cast' && activeTab !== 'crew') || castData !== undefined) return;
     let cancelled = false;
-    setIsLoadingCast(true);
     getCredits(tmdbId, 'movie').then(data => {
       if (cancelled) return;
-      setCastData(data);
-      setIsLoadingCast(false);
+      setCastData(data ?? null);
     }).catch(err => {
       if (cancelled) return;
       console.error("Failed to fetch cast:", err);
-      setIsLoadingCast(false);
+      setCastData(null);
     });
     return () => { cancelled = true; };
-  }, [activeTab, tmdbId, castData, isLoadingCast]);
+  }, [activeTab, tmdbId, castData]);
 
   if (!movie) return null;
 
@@ -374,6 +371,9 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
                 )}
               </>
             )}
+            {!isLoadingGallery && !galleryImages && (
+              <div className="movie-detail__empty">Failed to load gallery images.</div>
+            )}
           </div>
         )}
 
@@ -412,7 +412,7 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
                 ))}
               </div>
             )}
-            {!isLoadingCast && castData && (!castData.cast || castData.cast.length === 0) && (
+            {!isLoadingCast && (!castData || !castData.cast || castData.cast.length === 0) && (
               <div className="movie-detail__empty">No cast information found.</div>
             )}
           </div>
@@ -451,7 +451,7 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
                 ))}
               </div>
             )}
-            {!isLoadingCast && castData && filteredCrew.length === 0 && (
+            {!isLoadingCast && filteredCrew.length === 0 && (
               <div className="movie-detail__empty">No crew information found.</div>
             )}
           </div>
