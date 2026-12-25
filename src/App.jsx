@@ -14,11 +14,9 @@ import "./styles/singers/Singers.css";
 
 const Player = lazy(() => import("./components/Player"));
 const ScriptsPage = lazy(() => import("./components/ScriptsPage"));
-const AnalyticsDashboard = lazy(() => import("./components/AnalyticsDashboard"));
 const AdvancedSearchPanel = lazy(() => import("./components/AdvancedSearchPanel"));
 const MoviesSection = lazy(() => import("./components/movies/MoviesSection"));
 const SingersSection = lazy(() => import("./components/singers/SingersSection"));
-const ActorsSection = lazy(() => import("./components/movies/ActorsSection"));
 
 const INITIAL_FILTERS = {
   group: "All",
@@ -37,8 +35,6 @@ function pseudoRandom(seed) {
     return value / 233280;
   };
 }
-
-const ENABLE_ACTORS_FEATURE = true;
 
 function App() {
   const [filters, setFilters] = useUrlFilters(INITIAL_FILTERS);
@@ -170,9 +166,7 @@ function App() {
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [gridColumns, setGridColumns] = useState(3);
   const [showScripts, setShowScripts] = useState(false);
-  const [showAnalytics, setShowAnalytics] = useState(false);
   const [showMovies, setShowMovies] = useState(false);
-  const [showActors, setShowActors] = useState(false);
   const [showSingers, setShowSingers] = useState(false);
   const [playerMode, setPlayerMode] = useState("normal");
   const [isMonitorSize, setIsMonitorSize] = useState(false);
@@ -835,32 +829,9 @@ function App() {
             <div className="header__right">
               <button
                 className="header__analytics-btn"
-                onClick={() => setShowAnalytics(true)}
-                title="View Analytics"
-              >
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="18" y="3" width="4" height="18"></rect>
-                  <rect x="10" y="8" width="4" height="13"></rect>
-                  <rect x="2" y="13" width="4" height="8"></rect>
-                </svg>
-                <span>Analytics</span>
-              </button>
-              <button
-                className="header__analytics-btn"
                 onClick={() => {
                   setShowMovies((prev) => !prev);
-                  setShowActors(false);
                   setShowSingers(false);
-                  setShowAnalytics(false);
                   setShowScripts(false);
                 }}
                 title="Movies"
@@ -888,35 +859,11 @@ function App() {
                 <span>Movies</span>
               </button>
 
-              {ENABLE_ACTORS_FEATURE && (
-                <button
-                  className="header__analytics-btn"
-                  onClick={() => {
-                    setShowActors((prev) => !prev);
-                    setShowMovies(false);
-                    setShowSingers(false);
-                    setShowAnalytics(false);
-                    setShowScripts(false);
-                  }}
-                  title="Following (Artists & Actors)"
-                  style={showActors ? { background: 'var(--accent-soft)', color: 'var(--accent)' } : {}}
-                >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="8.5" cy="7" r="4"></circle>
-                    <polyline points="17 11 19 13 23 9"></polyline>
-                  </svg>
-                  <span>Following</span>
-                </button>
-              )}
-
               <button
                 className="header__analytics-btn"
                 onClick={() => {
                   setShowSingers((prev) => !prev);
                   setShowMovies(false);
-                  setShowActors(false);
-                  setShowAnalytics(false);
                   setShowScripts(false);
                 }}
                 title="Singers"
@@ -995,7 +942,7 @@ function App() {
         </header>
 
         {/* Filter Bar */}
-        {!showMovies && !showActors && !showSingers && (
+        {!showMovies && !showSingers && (
           <FilterBar
             groups={groups}
             groupMeta={groupMeta}
@@ -1032,7 +979,7 @@ function App() {
       </div>
 
       {/* Home View: Latest Videos */}
-      {isHomeView && !showMovies && !showActors && !showSingers && latestVideos.length > 0 && (
+      {isHomeView && !showMovies && !showSingers && latestVideos.length > 0 && (
         <section className="home-section">
           <div className="home-section__header">
             <span className="home-section__title">Recently Added</span>
@@ -1054,7 +1001,7 @@ function App() {
       )}
 
       {/* Home View: Movies Section */}
-      {isHomeView && !showMovies && !showActors && !showSingers && (
+      {isHomeView && !showMovies && !showSingers && (
         <Suspense fallback={null}>
           <MoviesSection
             moviesData={moviesData}
@@ -1065,7 +1012,7 @@ function App() {
       )}
 
       {/* Home View: Singers Section */}
-      {isHomeView && !showMovies && !showActors && !showSingers && (
+      {isHomeView && !showMovies && !showSingers && (
         <Suspense fallback={null}>
           <SingersSection
             singersData={singersData}
@@ -1076,24 +1023,12 @@ function App() {
       )}
 
       {/* Dedicated Movies View */}
-      {showMovies && !showActors && !showSingers && (
+      {showMovies && !showSingers && (
         <Suspense fallback={<div className="movie-detail__loader">Loading movies...</div>}>
           <MoviesSection
             moviesData={moviesData}
             onVideoSelect={handleVideoSelect}
             searchQuery={searchQuery}
-          />
-        </Suspense>
-      )}
-
-      {/* Followed Artists & Actors View */}
-      {showActors && ENABLE_ACTORS_FEATURE && (
-        <Suspense fallback={<div className="movie-detail__loader">Loading artists...</div>}>
-          <ActorsSection
-            moviesData={moviesData}
-            singersData={singersData}
-            searchQuery={searchQuery}
-            onVideoSelect={handleVideoSelect}
           />
         </Suspense>
       )}
@@ -1110,7 +1045,7 @@ function App() {
       )}
 
       {/* Filtered View */}
-      {!isHomeView && !showMovies && !showActors && !showSingers && (
+      {!isHomeView && !showMovies && !showSingers && (
         <VideoGrid
           videos={filteredVideos}
           onVideoSelect={handleVideoSelect}
@@ -1148,33 +1083,6 @@ function App() {
       {showScripts && (
         <Suspense fallback={null}>
           <ScriptsPage onClose={() => setShowScripts(false)} />
-        </Suspense>
-      )}
-
-      {/* Analytics Modal */}
-      {showAnalytics && (
-        <Suspense fallback={null}>
-          <AnalyticsDashboard
-            onClose={() => setShowAnalytics(false)}
-            videos={filteredVideos}
-            allVideos={allVideos}
-            favorites={favorites}
-            isMonitorSize={isMonitorSize}
-            onFilterUpdate={(type, value) => {
-              if (type === "group")
-                setFilters({ group: value, category: "All", playlist: "All" });
-              else if (type === "category")
-                setFilters({ category: value, playlist: "All" });
-              else if (type === "resolution") setFilters({ resolution: value });
-              else if (type === "type") {
-                const q = searchQuery.replace(/type:\S+/g, "").trim();
-                const typeVal = value.split(" ")[0].toLowerCase();
-                setFilters({ search: (q ? q + " " : "") + `type:${typeVal}` });
-              }
-            }}
-            hasActiveFilters={hasActiveFilters}
-            onResetFilters={handleReset}
-          />
         </Suspense>
       )}
 
