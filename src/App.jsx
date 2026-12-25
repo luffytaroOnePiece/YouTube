@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useCallback, useEffect, lazy, Suspense } from "react";
 import FilterBar from "./components/FilterBar";
 import VideoGrid from "./components/VideoGrid";
+import HomePage from "./components/home/HomePage";
 import { useUrlFilters } from "./hooks/useUrlFilters";
 import videosData from "./data/videos.json";
 import favData from "./data/fav.json";
@@ -9,6 +10,7 @@ import ratingsData from "./data/ratings.json";
 import moviesData from "./data/moviesData.json";
 import singersData from "./data/singersData.json";
 import "./styles/App.css";
+import "./styles/home/Home.css";
 import "./styles/movies/Movies.css";
 import "./styles/singers/Singers.css";
 
@@ -168,6 +170,7 @@ function App() {
   const [showScripts, setShowScripts] = useState(false);
   const [showMovies, setShowMovies] = useState(false);
   const [showSingers, setShowSingers] = useState(false);
+  const [showAllVideos, setShowAllVideos] = useState(false);
   const [playerMode, setPlayerMode] = useState("normal");
   const [isMonitorSize, setIsMonitorSize] = useState(false);
   const [isMiniPlayer, setIsMiniPlayer] = useState(false);
@@ -219,17 +222,6 @@ function App() {
 
     return { allVideos: all, groups: grps, groupMeta: meta };
   }, []);
-
-  // Latest videos — sorted by date, top 20
-  const latestVideos = useMemo(() => {
-    let vids = [...allVideos].filter((v) => v.date);
-    if (activeResolution !== "All") {
-      vids = vids.filter((v) => v.resolution === activeResolution);
-    }
-    return vids
-      .sort((a, b) => new Date(b.date) - new Date(a.date))
-      .slice(0, 300);
-  }, [allVideos, activeResolution]);
 
   // Available resolutions
   const availableResolutions = useMemo(() => {
@@ -450,20 +442,27 @@ function App() {
     ratings,
   ]);
 
-  // Is home view (no filters active, no search)
+  // Is home view (no filters active, no search, not browsing full grid)
   const isHomeView =
+    !showAllVideos &&
     activeGroup === "All" &&
+    activeResolution === "All" &&
+    activeSort === "Newest First" &&
     !searchQuery.trim() &&
     !isFavoritesMode &&
-    !activeTag;
+    !activeTag &&
+    !shuffleActive;
 
   // Check if any filter is active
   const hasActiveFilters =
+    showAllVideos ||
     activeGroup !== "All" ||
     activeResolution !== "All" ||
+    activeSort !== "Newest First" ||
     searchQuery.trim() ||
     isFavoritesMode ||
-    activeTag !== null;
+    activeTag !== null ||
+    shuffleActive;
 
   const handleGroupChange = useCallback(
     (group) => {
@@ -484,7 +483,51 @@ function App() {
     setShuffleActive(false);
     setIsFavoritesMode(false);
     setActiveTag(null);
+    setShowAllVideos(false);
+    setShowMovies(false);
+    setShowSingers(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, [setFilters]);
+
+  const handleOpenMovies = useCallback(() => {
+    setShowMovies(true);
+    setShowSingers(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  const handleOpenSingers = useCallback(() => {
+    setShowSingers(true);
+    setShowMovies(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  const handleQuickAccessHome = useCallback(
+    (group, category, resolution) => {
+      setFilters({ group, category, playlist: "All", resolution });
+      setShowAllVideos(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    [setFilters],
+  );
+
+  const handleResolutionSelectHome = useCallback(
+    (resolution) => {
+      setFilters({ resolution });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    [setFilters],
+  );
+
+  const handleTagSelectHome = useCallback((tag) => {
+    setActiveTag(tag);
+    setShowAllVideos(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  const handleBrowseAllHome = useCallback(() => {
+    setShowAllVideos(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   const handleToggleShuffle = useCallback(() => {
     setShuffleActive((prev) => {
@@ -941,8 +984,8 @@ function App() {
           </div>
         </header>
 
-        {/* Filter Bar */}
-        {!showMovies && !showSingers && (
+        {/* Filter Bar (shown on browse/filtered views only) */}
+        {!isHomeView && !showMovies && !showSingers && (
           <FilterBar
             groups={groups}
             groupMeta={groupMeta}
@@ -974,52 +1017,32 @@ function App() {
           isLocal={isLocal}
             isFavoritesMode={isFavoritesMode}
             onToggleFavoritesMode={() => setIsFavoritesMode((prev) => !prev)}
+            showSortControl
           />
         )}
       </div>
 
-      {/* Home View: Latest Videos */}
-      {isHomeView && !showMovies && !showSingers && latestVideos.length > 0 && (
-        <section className="home-section">
-          <div className="home-section__header">
-            <span className="home-section__title">Recently Added</span>
-            <div className="home-section__line" />
-          </div>
-          <VideoGrid
-            videos={latestVideos}
-            onVideoSelect={handleVideoSelect}
-            gridColumns={gridColumns}
-            isLocal={isLocal}
-            favorites={favorites}
-            onToggleFav={handleToggleFav}
-            tags={tags}
-            onToggleTag={handleToggleTag}
-            ratings={ratings}
-            onSetRating={handleSetRating}
-          />
-        </section>
-      )}
-
-      {/* Home View: Movies Section */}
+      {/* Home View: Curated Discovery Hub */}
       {isHomeView && !showMovies && !showSingers && (
-        <Suspense fallback={null}>
-          <MoviesSection
-            moviesData={moviesData}
-            onVideoSelect={handleVideoSelect}
-            searchQuery={searchQuery}
-          />
-        </Suspense>
-      )}
-
-      {/* Home View: Singers Section */}
-      {isHomeView && !showMovies && !showSingers && (
-        <Suspense fallback={null}>
-          <SingersSection
-            singersData={singersData}
-            onVideoSelect={handleVideoSelect}
-            searchQuery={searchQuery}
-          />
-        </Suspense>
+        <HomePage
+          allVideos={allVideos}
+          moviesData={moviesData}
+          singersData={singersData}
+          favorites={favorites}
+          ratings={ratings}
+          tags={tags}
+          isLocal={isLocal}
+          onVideoSelect={handleVideoSelect}
+          onToggleFav={handleToggleFav}
+          onToggleTag={handleToggleTag}
+          onSetRating={handleSetRating}
+          onOpenMovies={handleOpenMovies}
+          onOpenSingers={handleOpenSingers}
+          onQuickAccess={handleQuickAccessHome}
+          onResolutionSelect={handleResolutionSelectHome}
+          onTagSelect={handleTagSelectHome}
+          onBrowseAll={handleBrowseAllHome}
+        />
       )}
 
       {/* Dedicated Movies View */}
@@ -1044,20 +1067,56 @@ function App() {
         </Suspense>
       )}
 
-      {/* Filtered View */}
+      {/* Filtered / Browse All View */}
       {!isHomeView && !showMovies && !showSingers && (
-        <VideoGrid
-          videos={filteredVideos}
-          onVideoSelect={handleVideoSelect}
-          gridColumns={gridColumns}
-          isLocal={isLocal}
-          favorites={favorites}
-          onToggleFav={handleToggleFav}
-          tags={tags}
-          onToggleTag={handleToggleTag}
-          ratings={ratings}
-          onSetRating={handleSetRating}
-        />
+        <section className="browse-section">
+          <div className="browse-section__bar">
+            <button
+              type="button"
+              className="browse-section__back"
+              onClick={handleReset}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+              Home
+            </button>
+            <div className="browse-section__title-wrap">
+              <h2 className="browse-section__title">
+                {activeTag
+                  ? `Tag: ${activeTag}`
+                  : isFavoritesMode
+                    ? "Favorites"
+                    : searchQuery.trim()
+                      ? `Search: "${searchQuery.trim()}"`
+                      : activeGroup !== "All"
+                        ? `${activeGroup}${activeCategory !== "All" ? ` › ${activeCategory}` : ""}${activePlaylist !== "All" ? ` › ${activePlaylist}` : ""}`
+                        : activeResolution !== "All"
+                          ? `${activeResolution} Videos`
+                          : activeSort === "Highest Rated"
+                            ? "Highest Rated"
+                            : shuffleActive
+                              ? "Shuffled Library"
+                              : "All Videos"}
+              </h2>
+              <span className="browse-section__count">
+                {filteredVideos.length} {filteredVideos.length === 1 ? "video" : "videos"}
+              </span>
+            </div>
+          </div>
+          <VideoGrid
+            videos={filteredVideos}
+            onVideoSelect={handleVideoSelect}
+            gridColumns={gridColumns}
+            isLocal={isLocal}
+            favorites={favorites}
+            onToggleFav={handleToggleFav}
+            tags={tags}
+            onToggleTag={handleToggleTag}
+            ratings={ratings}
+            onSetRating={handleSetRating}
+          />
+        </section>
       )}
 
       {/* Player Modal */}

@@ -31,6 +31,7 @@ export default function FilterBar({
   isLocal,
   isFavoritesMode,
   onToggleFavoritesMode,
+  showSortControl = false,
 }) {
   // Build group options
   const groupOptions = [
@@ -105,7 +106,7 @@ export default function FilterBar({
             />
           )}
 
-          {activeGroup !== 'All' && (
+          {(activeGroup !== 'All' || showSortControl) && (
             <Dropdown
               id="sort-select"
               value={activeSort}

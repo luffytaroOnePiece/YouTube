@@ -56,7 +56,20 @@ function getOptimizedThumbnail(thumbnail, youtubeLinkID) {
   return `https://img.youtube.com/vi/${youtubeLinkID}/hqdefault.jpg`;
 }
 
-function VideoCard({ video, onClick, index, isLocal, isFav, onToggleFav, tags, onToggleTag, rating, onSetRating }) {
+function VideoCard({
+  video,
+  onClick,
+  index,
+  isLocal,
+  isFav,
+  onToggleFav,
+  tags,
+  videoTags: videoTagsProp,
+  allTagNames: allTagNamesProp,
+  onToggleTag,
+  rating,
+  onSetRating,
+}) {
   const [imgError, setImgError] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
 
@@ -120,9 +133,14 @@ function VideoCard({ video, onClick, index, isLocal, isFav, onToggleFav, tags, o
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [showTagPopover, showRatingPopover]);
 
-  // Get tags for this video
-  const videoTags = tags ? Object.entries(tags).filter(([, ids]) => ids.includes(video.youtubeLinkID)).map(([name]) => name) : [];
-  const allTagNames = tags ? Object.keys(tags).sort() : [];
+  // Use precomputed tags from parent when available to avoid per-card Object.entries/sort
+  const videoTags = videoTagsProp
+    ?? (tags
+      ? Object.entries(tags)
+        .filter(([, ids]) => ids.includes(video.youtubeLinkID))
+        .map(([name]) => name)
+      : []);
+  const allTagNames = allTagNamesProp ?? (tags ? Object.keys(tags).sort() : []);
 
   const handleCreateTag = (e) => {
     e.preventDefault();
