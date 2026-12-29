@@ -23,7 +23,7 @@ const RESOLUTION_OPTIONS = [
   { value: '4K', label: '4K' }
 ];
 
-export default function MoviesSection({ moviesData, onVideoSelect, searchQuery = '' }) {
+export default function MoviesSection({ moviesData, onVideoSelect, onOpenMovie, searchQuery = '' }) {
   const [activeLanguage, setActiveLanguage] = useState('All');
   const [activeSort, setActiveSort] = useState('Date (Newest)');
   const [viewMode, setViewMode] = useState('Albums');
@@ -111,8 +111,12 @@ export default function MoviesSection({ moviesData, onVideoSelect, searchQuery =
   }, [filteredMovies, viewMode, activeResolution]);
 
   const handleMovieClick = useCallback((movie) => {
-    setSelectedMovie(movie);
-  }, []);
+    if (onOpenMovie) {
+      onOpenMovie(movie);
+    } else {
+      setSelectedMovie(movie);
+    }
+  }, [onOpenMovie]);
 
   const handleCloseDetail = useCallback(() => {
     setSelectedMovie(null);

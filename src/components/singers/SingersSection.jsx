@@ -71,7 +71,7 @@ function cssUrl(url) {
   return `url("${String(url).replace(/"/g, '\\"')}")`;
 }
 
-export default function SingersSection({ singersData, onVideoSelect, searchQuery = '' }) {
+export default function SingersSection({ singersData, onVideoSelect, onOpenSinger, searchQuery = '' }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [activeGenre, setActiveGenre] = useState('All');
   const [activeSort, setActiveSort] = useState('Name (A-Z)');
@@ -405,8 +405,12 @@ export default function SingersSection({ singersData, onVideoSelect, searchQuery
   }, [selectedSinger, allSingers]);
 
   const handleSingerClick = useCallback((singer) => {
-    setSelectedSinger(singer);
-  }, []);
+    if (onOpenSinger) {
+      onOpenSinger(singer);
+    } else {
+      setSelectedSinger(singer);
+    }
+  }, [onOpenSinger]);
 
   const handleCloseDetail = useCallback(() => {
     setSelectedSinger(null);

@@ -1,11 +1,8 @@
-import React, { useState, useMemo, useEffect, useRef, useCallback, lazy, Suspense, memo } from 'react';
+import React, { useState, useMemo, useEffect, useRef, useCallback, memo } from 'react';
 import VideoCard from '../VideoCard';
 import MovieCard from '../movies/MovieCard';
 import SingerCard from '../singers/SingerCard';
 import rawSingersData from '../../data/singers.json';
-
-const MovieDetail = lazy(() => import('../movies/MovieDetail'));
-const SingerDetail = lazy(() => import('../singers/SingerDetail'));
 
 const HERO_AUTO_MS = 8000;
 const EMPTY_ARRAY = [];
@@ -464,14 +461,14 @@ function HomePage({
   onSetRating,
   onOpenMovies,
   onOpenSingers,
+  onOpenMovie,
+  onOpenSinger,
   onQuickAccess,
   onResolutionSelect,
   onTagSelect,
   onBrowseAll,
 }) {
   const [heroSeed] = useState(() => Math.random());
-  const [selectedMovie, setSelectedMovie] = useState(null);
-  const [selectedSinger, setSelectedSinger] = useState(null);
 
   const favoritesSet = useMemo(() => new Set(favorites || []), [favorites]);
 
@@ -849,24 +846,6 @@ function HomePage({
     onVideoSelect(chosen, pool);
   }, [allVideos, onVideoSelect]);
 
-  const handleMovieVideoSelect = useCallback((video) => {
-    if (!selectedMovie) return;
-    const enrich = (v) => ({
-      ...v,
-      group: 'Movies',
-      category: selectedMovie.language || '',
-      type: selectedMovie.title || '',
-    });
-    const album = (selectedMovie.videos || []).map(enrich);
-    setSelectedMovie(null);
-    onVideoSelect(enrich(video), album);
-  }, [selectedMovie, onVideoSelect]);
-
-  const handleSingerVideoSelect = useCallback((video, album) => {
-    setSelectedSinger(null);
-    onVideoSelect(video, album);
-  }, [onVideoSelect]);
-
   const handleSingerQuickPlay = useCallback((singer, video) => {
     const enrich = (v) => ({
       ...v,
@@ -890,8 +869,8 @@ function HomePage({
         allVideos={allVideos}
         onVideoSelect={onVideoSelect}
         onPlayRandom={handlePlayRandom}
-        onOpenMovie={setSelectedMovie}
-        onOpenSinger={setSelectedSinger}
+        onOpenMovie={onOpenMovie}
+        onOpenSinger={onOpenSinger}
       />
 
       {/* ── Recently Added Rail ────────────────────────────────── */}
@@ -1009,7 +988,7 @@ function HomePage({
             <div key={movie.tmdbId} className="home-rail__item home-rail__item--poster">
               <MovieCard
                 movie={movie}
-                onClick={setSelectedMovie}
+                onClick={onOpenMovie}
                 index={index}
               />
             </div>
@@ -1031,7 +1010,7 @@ function HomePage({
             <div key={singer.id || singer.name} className="home-rail__item home-rail__item--poster">
               <SingerCard
                 singer={singer}
-                onClick={setSelectedSinger}
+                onClick={onOpenSinger}
                 onQuickPlay={handleSingerQuickPlay}
                 index={index}
               />
@@ -1139,33 +1118,6 @@ function HomePage({
           </button>
         </div>
       </footer>
-
-      {/* ── Detail Modals opened from Home rails ───────────────── */}
-      {selectedMovie && (
-        <Suspense fallback={null}>
-          <MovieDetail
-            key={selectedMovie.tmdbId}
-            movie={selectedMovie}
-            allMovies={allMovies}
-            onClose={() => setSelectedMovie(null)}
-            onVideoSelect={handleMovieVideoSelect}
-            onMovieClick={setSelectedMovie}
-          />
-        </Suspense>
-      )}
-
-      {selectedSinger && (
-        <Suspense fallback={null}>
-          <SingerDetail
-            key={selectedSinger.id || selectedSinger.name}
-            singer={selectedSinger}
-            allSingers={allSingers}
-            onClose={() => setSelectedSinger(null)}
-            onVideoSelect={handleSingerVideoSelect}
-            onSingerClick={setSelectedSinger}
-          />
-        </Suspense>
-      )}
     </main>
   );
 }

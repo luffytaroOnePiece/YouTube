@@ -23,7 +23,7 @@ function formatRuntime(minutes) {
   return m > 0 ? `${h}h ${m}m` : `${h}h`;
 }
 
-export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSelect, onMovieClick }) {
+export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSelect, onMovieClick, onPersonSelect }) {
   const [activeTab, setActiveTab] = useState('videos');
   const [galleryImages, setGalleryImages] = useState(undefined);
   const [galleryView, setGalleryView] = useState('horizontal'); // 'horizontal' or 'vertical'
@@ -386,7 +386,11 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
             {!isLoadingCast && castData && castData.cast && castData.cast.length > 0 && (
               <div className="movie-detail__cast-grid">
                 {castData.cast.slice(0, 20).map((actor) => (
-                  <div key={actor.id} className="movie-detail__cast-card movie-detail__cast-card--clickable" onClick={() => setSelectedPersonId(actor.id)}>
+                  <div
+                    key={actor.id}
+                    className="movie-detail__cast-card movie-detail__cast-card--clickable"
+                    onClick={() => (onPersonSelect ? onPersonSelect(actor.id) : setSelectedPersonId(actor.id))}
+                  >
                     <div className="movie-detail__cast-img-wrap">
                       {actor.profile_path ? (
                         <img
@@ -427,7 +431,11 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
             {!isLoadingCast && filteredCrew.length > 0 && (
               <div className="movie-detail__cast-grid">
                 {filteredCrew.map((crewMember) => (
-                    <div key={`${crewMember.id}-${crewMember.job}`} className="movie-detail__cast-card movie-detail__cast-card--clickable" onClick={() => setSelectedPersonId(crewMember.id)}>
+                    <div
+                      key={`${crewMember.id}-${crewMember.job}`}
+                      className="movie-detail__cast-card movie-detail__cast-card--clickable"
+                      onClick={() => (onPersonSelect ? onPersonSelect(crewMember.id) : setSelectedPersonId(crewMember.id))}
+                    >
                       <div className="movie-detail__cast-img-wrap">
                         {crewMember.profile_path ? (
                           <img

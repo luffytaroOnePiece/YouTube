@@ -1,4 +1,5 @@
 import React, { useEffect, useCallback, useState, useMemo, useRef } from 'react';
+import { buildAppUrl, getSingerSlug } from '../../utils/slugs';
 
 function formatCompactNumber(count) {
   if (!count) return null;
@@ -155,15 +156,13 @@ export default function SingerDetail({ singer, allSingers = [], onClose, onVideo
     );
   }, [activeTab, videos, liveVideos, singer, onVideoSelect, enrichVideo]);
 
-  // Share artist link (preserves GitHub Pages subpath like /YouTube/)
+  // Share canonical artist URL (preserves GitHub Pages subpath like /YouTube/)
   const handleShare = useCallback(() => {
     if (!singer) return;
     if (navigator.clipboard) {
-      const url = new URL(window.location.href);
-      url.search = '';
-      url.searchParams.set('group', 'Singers');
-      url.searchParams.set('search', singer.name);
-      navigator.clipboard.writeText(url.toString()).catch(() => {});
+      const slug = getSingerSlug(singer);
+      const shareUrl = buildAppUrl(`/singers/${encodeURIComponent(slug)}`);
+      navigator.clipboard.writeText(shareUrl).catch(() => {});
     }
     setCopied(true);
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
