@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T05:58:22.202Z",
+  "lastUpdated": "2026-12-29T03:40:12.403Z",
   "movies": {
     "148284": {
       "tmdbId": 148284,
@@ -424,19 +424,29 @@
       "overview": "After growing up enduring criticism from his father, a young man finds his world shaken upon learning he was switched at birth with a millionaire's son.",
       "genres": [
         "Action",
+        "Family",
         "Comedy",
-        "Drama",
-        "Family"
+        "Drama"
       ],
       "runtime": 165,
-      "voteAverage": 6.6,
-      "voteCount": 117,
+      "voteAverage": 6.616,
+      "voteCount": 125,
       "posterPath": "/2rzORJaegE2bbKNVkQXbZCeV0BP.jpg",
       "backdropPath": "/5SDMPORslLXaYPx7S1kRqsBJYI3.jpg",
       "posterUrl": "https://image.tmdb.org/t/p/w500/2rzORJaegE2bbKNVkQXbZCeV0BP.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/5SDMPORslLXaYPx7S1kRqsBJYI3.jpg",
-      "youtubePlaylistId": "PLS8zl6Nc8AI8",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/5SDMPORslLXaYPx7S1kRqsBJYI3.jpg",
+      "youtubePlaylistId": "PLdr8u13W0wXo",
       "videos": [
+        {
+          "youtubeLinkID": "3oMZeuGz7og",
+          "title": "Ramuloo Ramulaa 8K Video Song | Ala Vaikunthapurramuloo | Allu Arjun | Pooja Hedge | Thaman S",
+          "thumbnail": "https://img.youtube.com/vi/3oMZeuGz7og/maxresdefault.jpg",
+          "duration": "4:54",
+          "durationSec": 294,
+          "date": "2026-10-15T07:30:18-07:00",
+          "resolution": "8K",
+          "viewCount": 9807223
+        },
         {
           "youtubeLinkID": "rOirJKJoE0o",
           "title": "Butta Bomma Video Song 8K | Ala Vaikunthapurramuloo | Allu Arjun, Pooja Hegde | Thaman S | Trivikram",
@@ -445,57 +455,37 @@
           "durationSec": 214,
           "date": "2026-09-14T07:30:02-07:00",
           "resolution": "8K",
-          "viewCount": 1001886
+          "viewCount": 14008161
         },
         {
-          "youtubeLinkID": "yWG5bYvKARE",
-          "title": "Sittharala Sirapadu Full Video Song | AlaVaikunthapurramuloo | Allu Arjun || Trivikram | Thaman S",
-          "thumbnail": "https://img.youtube.com/vi/yWG5bYvKARE/maxresdefault.jpg",
+          "youtubeLinkID": "ZUXPP3Z_iTA",
+          "title": "Samajavaragamana 8K Video Song | Ala Vaikunthapurramuloo | Allu Arjun,PoojaHegde |Thaman |Sid Sriram",
+          "thumbnail": "https://img.youtube.com/vi/ZUXPP3Z_iTA/maxresdefault.jpg",
+          "duration": "4:10",
+          "durationSec": 250,
+          "date": "2026-10-08T07:30:12-07:00",
+          "resolution": "8K",
+          "viewCount": 1567538
+        },
+        {
+          "youtubeLinkID": "S2Kl3D_T0yY",
+          "title": "Ala Vaikunthapurramuloo (Title Song) 8K Video | Allu Arjun,  Pooja Hegde | Trivikram | Thaman S",
+          "thumbnail": "https://img.youtube.com/vi/S2Kl3D_T0yY/maxresdefault.jpg",
+          "duration": "2:31",
+          "durationSec": 151,
+          "date": "2026-12-21T23:41:14-08:00",
+          "resolution": "8K",
+          "viewCount": 110934
+        },
+        {
+          "youtubeLinkID": "WqLvTPhHwic",
+          "title": "Sittharala Sirapadu 8K Video Song | Ala Vaikunthapurramuloo | Allu Arjun | Trivikram | Thaman S",
+          "thumbnail": "https://img.youtube.com/vi/WqLvTPhHwic/maxresdefault.jpg",
           "duration": "3:44",
           "durationSec": 224,
-          "date": "2024-11-25T07:01:06-08:00",
-          "resolution": "4K",
-          "viewCount": 23945744
-        },
-        {
-          "youtubeLinkID": "gdt-yIgm2zc",
-          "title": "OMG Daddy Full Video Song (4K) | AlaVaikunthapurramuloo | Allu Arjun | Trivikram | Thaman S |#AA19",
-          "thumbnail": "https://img.youtube.com/vi/gdt-yIgm2zc/maxresdefault.jpg",
-          "duration": "3:52",
-          "durationSec": 232,
-          "date": "2020-02-23T04:26:46-08:00",
-          "resolution": "4K",
-          "viewCount": 61163489
-        },
-        {
-          "youtubeLinkID": "_nly3TM01AU",
-          "title": "#AlaVaikunthapurramloo (Title Song) Telugu Video Song | Allu Arjun | Trivikram | Thaman S | #AA19",
-          "thumbnail": "https://img.youtube.com/vi/_nly3TM01AU/maxresdefault.jpg",
-          "duration": "2:11",
-          "durationSec": 131,
-          "date": "2020-02-27T02:35:03-08:00",
-          "resolution": "4K",
-          "viewCount": 46530865
-        },
-        {
-          "youtubeLinkID": "OCg6BWlAXSw",
-          "title": "Samajavaragamana Video Song (4K) (Telugu) | AlaVaikunthapurramuloo | Allu Arjun | Trivikram | Thaman",
-          "thumbnail": "https://img.youtube.com/vi/OCg6BWlAXSw/maxresdefault.jpg",
-          "duration": "3:49",
-          "durationSec": 229,
-          "date": "2020-02-16T02:35:42-08:00",
-          "resolution": "4K",
-          "viewCount": 254143914
-        },
-        {
-          "youtubeLinkID": "Bg8Yb9zGYyA",
-          "title": "Ramuloo Ramulaa Full Video | Allu Arjun, Pooja Hegde | Ala Vaikunthapurramuloo | Trivikram | Thaman",
-          "thumbnail": "https://img.youtube.com/vi/Bg8Yb9zGYyA/maxresdefault.jpg",
-          "duration": "4:34",
-          "durationSec": 274,
-          "date": "2020-03-03T02:35:01-08:00",
-          "resolution": "4K",
-          "viewCount": 796978226
+          "date": "2026-11-04T03:30:34-08:00",
+          "resolution": "8K",
+          "viewCount": 896513
         }
       ]
     },
@@ -2399,6 +2389,80 @@
         }
       ]
     },
+    "1290190-chapter-1": {
+      "tmdbId": 1290190,
+      "title": "Lokah Chapter 1: Chandra",
+      "originalTitle": "ലോകഃ Chapter 1: ചന്ദ്ര",
+      "language": "Malayalam",
+      "year": 2025,
+      "releaseDate": "2025-08-28",
+      "overview": "The story follows Chandra, a mysterious, goth-influenced woman who has just moved to Bangalore and begins working night shifts at a café. Across the road from her apartment live Sunny and Venu, two aimless bachelors. Sunny becomes infatuated with Chandra, observing her odd routines, strange visitors, and reclusive nature. Their dynamic changes when Sunny gets a glimpse of Chandra in her act.",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": 151,
+      "voteAverage": 7.291,
+      "voteCount": 67,
+      "posterPath": "/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
+      "backdropPath": "/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
+      "youtubePlaylistId": "PLTn8b0kpAgS0",
+      "videos": [
+        {
+          "youtubeLinkID": "dR9B_gPxjkk",
+          "title": "Kiliye Kiliye - Video Song | Lokah Chapter 1: Chandra | Kalyani Priyadarshan | Naslen | Dominic Arun",
+          "thumbnail": "https://img.youtube.com/vi/dR9B_gPxjkk/maxresdefault.jpg",
+          "duration": "2:05",
+          "durationSec": 125,
+          "date": "2025-11-04T02:58:07-08:00",
+          "resolution": "4K",
+          "viewCount": 67273432
+        },
+        {
+          "youtubeLinkID": "DXm6diugHCc",
+          "title": "Queen of the Night | Lokah Movie Song | Kalyani | Naslen | Jakes Bejoy | Dominic Arun | Nimish Ravi",
+          "thumbnail": "https://img.youtube.com/vi/DXm6diugHCc/maxresdefault.jpg",
+          "duration": "3:22",
+          "durationSec": 202,
+          "date": "2025-09-17T06:30:06-07:00",
+          "resolution": "4K",
+          "viewCount": 7709379
+        },
+        {
+          "youtubeLinkID": "Y23dN3JZrcE",
+          "title": "Neeye Punchiri |  | Lokah | Hanan Sha | Reyan | Jakes Bejoy | Kalyani | Naslen | Dominic | Nimish ",
+          "thumbnail": "https://img.youtube.com/vi/Y23dN3JZrcE/maxresdefault.jpg",
+          "duration": "4:01",
+          "durationSec": 241,
+          "date": "2025-10-19T05:18:09-07:00",
+          "resolution": "4K",
+          "viewCount": 25940609
+        },
+        {
+          "youtubeLinkID": "bL1fxyAvPGc",
+          "title": "Paranje Paranje Song | Lokah  | Jakes Bejoy | Anuradha Sriram | Kalyani | Naslen | Dominic | Nimish",
+          "thumbnail": "https://img.youtube.com/vi/bL1fxyAvPGc/maxresdefault.jpg",
+          "duration": "3:35",
+          "durationSec": 215,
+          "date": "2025-10-05T05:35:06-07:00",
+          "resolution": "4K",
+          "viewCount": 3496039
+        },
+        {
+          "youtubeLinkID": "q025lNfr9aU",
+          "title": "Shoka Mookam | Lokah Movie Song 4K | Kalyani |  Naslen | Dominic Arun | Nimish Ravi | JK",
+          "thumbnail": "https://img.youtube.com/vi/q025lNfr9aU/maxresdefault.jpg",
+          "duration": "2:51",
+          "durationSec": 171,
+          "date": "2025-09-05T07:07:48-07:00",
+          "resolution": "4K",
+          "viewCount": 9327181
+        }
+      ]
+    },
     "77715-badrinath": {
       "tmdbId": 77715,
       "title": "Badrinath",
@@ -2513,80 +2577,6 @@
           "date": "2025-06-16T02:30:07-07:00",
           "resolution": "8K",
           "viewCount": 8412235
-        }
-      ]
-    },
-    "1290190-chapter-1": {
-      "tmdbId": 1290190,
-      "title": "Lokah Chapter 1: Chandra",
-      "originalTitle": "ലോകഃ Chapter 1: ചന്ദ്ര",
-      "language": "Malayalam",
-      "year": 2025,
-      "releaseDate": "2025-08-28",
-      "overview": "The story follows Chandra, a mysterious, goth-influenced woman who has just moved to Bangalore and begins working night shifts at a café. Across the road from her apartment live Sunny and Venu, two aimless bachelors. Sunny becomes infatuated with Chandra, observing her odd routines, strange visitors, and reclusive nature. Their dynamic changes when Sunny gets a glimpse of Chandra in her act.",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "runtime": 151,
-      "voteAverage": 7.291,
-      "voteCount": 67,
-      "posterPath": "/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
-      "backdropPath": "/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
-      "youtubePlaylistId": "PLTn8b0kpAgS0",
-      "videos": [
-        {
-          "youtubeLinkID": "dR9B_gPxjkk",
-          "title": "Kiliye Kiliye - Video Song | Lokah Chapter 1: Chandra | Kalyani Priyadarshan | Naslen | Dominic Arun",
-          "thumbnail": "https://img.youtube.com/vi/dR9B_gPxjkk/maxresdefault.jpg",
-          "duration": "2:05",
-          "durationSec": 125,
-          "date": "2025-11-04T02:58:07-08:00",
-          "resolution": "4K",
-          "viewCount": 67273432
-        },
-        {
-          "youtubeLinkID": "DXm6diugHCc",
-          "title": "Queen of the Night | Lokah Movie Song | Kalyani | Naslen | Jakes Bejoy | Dominic Arun | Nimish Ravi",
-          "thumbnail": "https://img.youtube.com/vi/DXm6diugHCc/maxresdefault.jpg",
-          "duration": "3:22",
-          "durationSec": 202,
-          "date": "2025-09-17T06:30:06-07:00",
-          "resolution": "4K",
-          "viewCount": 7709379
-        },
-        {
-          "youtubeLinkID": "Y23dN3JZrcE",
-          "title": "Neeye Punchiri |  | Lokah | Hanan Sha | Reyan | Jakes Bejoy | Kalyani | Naslen | Dominic | Nimish ",
-          "thumbnail": "https://img.youtube.com/vi/Y23dN3JZrcE/maxresdefault.jpg",
-          "duration": "4:01",
-          "durationSec": 241,
-          "date": "2025-10-19T05:18:09-07:00",
-          "resolution": "4K",
-          "viewCount": 25940609
-        },
-        {
-          "youtubeLinkID": "bL1fxyAvPGc",
-          "title": "Paranje Paranje Song | Lokah  | Jakes Bejoy | Anuradha Sriram | Kalyani | Naslen | Dominic | Nimish",
-          "thumbnail": "https://img.youtube.com/vi/bL1fxyAvPGc/maxresdefault.jpg",
-          "duration": "3:35",
-          "durationSec": 215,
-          "date": "2025-10-05T05:35:06-07:00",
-          "resolution": "4K",
-          "viewCount": 3496039
-        },
-        {
-          "youtubeLinkID": "q025lNfr9aU",
-          "title": "Shoka Mookam | Lokah Movie Song 4K | Kalyani |  Naslen | Dominic Arun | Nimish Ravi | JK",
-          "thumbnail": "https://img.youtube.com/vi/q025lNfr9aU/maxresdefault.jpg",
-          "duration": "2:51",
-          "durationSec": 171,
-          "date": "2025-09-05T07:07:48-07:00",
-          "resolution": "4K",
-          "viewCount": 9327181
         }
       ]
     }
