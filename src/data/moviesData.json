@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T03:40:12.403Z",
+  "lastUpdated": "2026-12-29T10:10:54.992Z",
   "movies": {
     "148284": {
       "tmdbId": 148284,
@@ -2242,69 +2242,6 @@
         }
       ]
     },
-    "811941-devara-part-1": {
-      "tmdbId": 811941,
-      "title": "Devara: Part 1",
-      "originalTitle": "Devara: Part 1",
-      "language": "Telugu",
-      "year": 2024,
-      "releaseDate": "2024-09-26",
-      "overview": "Devara, a fearless man from a coastal region, embarks on a perilous journey into the treacherous world of the sea to safeguard the lives of his people. Unbeknownst to him, his brother Bhaira is plotting a conspiracy against him. As events unfold, Devara passes on his legacy to his mild-mannered and timid son, Varada.",
-      "genres": [
-        "Action",
-        "Drama"
-      ],
-      "runtime": 175,
-      "voteAverage": 6.847,
-      "voteCount": 225,
-      "posterPath": "/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
-      "backdropPath": "/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
-      "youtubePlaylistId": "PLE3PpP0ju53w",
-      "videos": [
-        {
-          "youtubeLinkID": "_0ak7rWPlmU",
-          "title": "Chuttamalle [8K] Video - Devara Part 1 | NTR | Janhvi Kapoor | Anirudh | Shilpa Rao | Koratala Siva",
-          "thumbnail": "https://img.youtube.com/vi/_0ak7rWPlmU/maxresdefault.jpg",
-          "duration": "3:37",
-          "durationSec": 217,
-          "date": "2025-06-12T03:45:06-07:00",
-          "resolution": "8K",
-          "viewCount": 15968283
-        },
-        {
-          "youtubeLinkID": "iST7U0l4BJE",
-          "title": "Ayudha Pooja 8K Video | Devara | NTR | Saif Ali Khan | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/iST7U0l4BJE/maxresdefault.jpg",
-          "duration": "3:06",
-          "durationSec": 186,
-          "date": "2026-03-20T04:30:44-07:00",
-          "resolution": "8K",
-          "viewCount": 687001
-        },
-        {
-          "youtubeLinkID": "2So45J1dAu4",
-          "title": "Full Video: Daavudi [8K] - దావూదీ | Devara | NTR | Janhvi K | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/2So45J1dAu4/maxresdefault.jpg",
-          "duration": "3:06",
-          "durationSec": 186,
-          "date": "2025-06-25T05:30:06-07:00",
-          "resolution": "8K",
-          "viewCount": 4702149
-        },
-        {
-          "youtubeLinkID": "g44VQxMcFH4",
-          "title": "Full Video: Fear Song | Devara | NTR | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/g44VQxMcFH4/maxresdefault.jpg",
-          "duration": "2:46",
-          "durationSec": 166,
-          "date": "2024-10-29T06:29:07-07:00",
-          "resolution": "4K",
-          "viewCount": 34919799
-        }
-      ]
-    },
     "781732-animal": {
       "tmdbId": 781732,
       "title": "Animal",
@@ -2389,77 +2326,66 @@
         }
       ]
     },
-    "1290190-chapter-1": {
-      "tmdbId": 1290190,
-      "title": "Lokah Chapter 1: Chandra",
-      "originalTitle": "ലോകഃ Chapter 1: ചന്ദ്ര",
-      "language": "Malayalam",
-      "year": 2025,
-      "releaseDate": "2025-08-28",
-      "overview": "The story follows Chandra, a mysterious, goth-influenced woman who has just moved to Bangalore and begins working night shifts at a café. Across the road from her apartment live Sunny and Venu, two aimless bachelors. Sunny becomes infatuated with Chandra, observing her odd routines, strange visitors, and reclusive nature. Their dynamic changes when Sunny gets a glimpse of Chandra in her act.",
+    "811941-devara-part-1": {
+      "tmdbId": 811941,
+      "title": "Devara: Part 1",
+      "originalTitle": "Devara: Part 1",
+      "language": "Telugu",
+      "year": 2024,
+      "releaseDate": "2024-09-26",
+      "overview": "Devara, a fearless man from a coastal region, embarks on a perilous journey into the treacherous world of the sea to safeguard the lives of his people. Unbeknownst to him, his brother Bhaira is plotting a conspiracy against him. As events unfold, Devara passes on his legacy to his mild-mannered and timid son, Varada.",
       "genres": [
         "Action",
-        "Adventure",
-        "Fantasy"
+        "Drama"
       ],
-      "runtime": 151,
-      "voteAverage": 7.291,
-      "voteCount": 67,
-      "posterPath": "/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
-      "backdropPath": "/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
-      "youtubePlaylistId": "PLTn8b0kpAgS0",
+      "runtime": 175,
+      "voteAverage": 6.847,
+      "voteCount": 225,
+      "posterPath": "/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
+      "backdropPath": "/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
+      "youtubePlaylistId": "PLE3PpP0ju53w",
       "videos": [
         {
-          "youtubeLinkID": "dR9B_gPxjkk",
-          "title": "Kiliye Kiliye - Video Song | Lokah Chapter 1: Chandra | Kalyani Priyadarshan | Naslen | Dominic Arun",
-          "thumbnail": "https://img.youtube.com/vi/dR9B_gPxjkk/maxresdefault.jpg",
-          "duration": "2:05",
-          "durationSec": 125,
-          "date": "2025-11-04T02:58:07-08:00",
-          "resolution": "4K",
-          "viewCount": 67273432
+          "youtubeLinkID": "_0ak7rWPlmU",
+          "title": "Chuttamalle [8K] Video - Devara Part 1 | NTR | Janhvi Kapoor | Anirudh | Shilpa Rao | Koratala Siva",
+          "thumbnail": "https://img.youtube.com/vi/_0ak7rWPlmU/maxresdefault.jpg",
+          "duration": "3:37",
+          "durationSec": 217,
+          "date": "2025-06-12T03:45:06-07:00",
+          "resolution": "8K",
+          "viewCount": 15968283
         },
         {
-          "youtubeLinkID": "DXm6diugHCc",
-          "title": "Queen of the Night | Lokah Movie Song | Kalyani | Naslen | Jakes Bejoy | Dominic Arun | Nimish Ravi",
-          "thumbnail": "https://img.youtube.com/vi/DXm6diugHCc/maxresdefault.jpg",
-          "duration": "3:22",
-          "durationSec": 202,
-          "date": "2025-09-17T06:30:06-07:00",
-          "resolution": "4K",
-          "viewCount": 7709379
+          "youtubeLinkID": "iST7U0l4BJE",
+          "title": "Ayudha Pooja 8K Video | Devara | NTR | Saif Ali Khan | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/iST7U0l4BJE/maxresdefault.jpg",
+          "duration": "3:06",
+          "durationSec": 186,
+          "date": "2026-03-20T04:30:44-07:00",
+          "resolution": "8K",
+          "viewCount": 687001
         },
         {
-          "youtubeLinkID": "Y23dN3JZrcE",
-          "title": "Neeye Punchiri |  | Lokah | Hanan Sha | Reyan | Jakes Bejoy | Kalyani | Naslen | Dominic | Nimish ",
-          "thumbnail": "https://img.youtube.com/vi/Y23dN3JZrcE/maxresdefault.jpg",
-          "duration": "4:01",
-          "durationSec": 241,
-          "date": "2025-10-19T05:18:09-07:00",
-          "resolution": "4K",
-          "viewCount": 25940609
+          "youtubeLinkID": "2So45J1dAu4",
+          "title": "Full Video: Daavudi [8K] - దావూదీ | Devara | NTR | Janhvi K | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/2So45J1dAu4/maxresdefault.jpg",
+          "duration": "3:06",
+          "durationSec": 186,
+          "date": "2025-06-25T05:30:06-07:00",
+          "resolution": "8K",
+          "viewCount": 4702149
         },
         {
-          "youtubeLinkID": "bL1fxyAvPGc",
-          "title": "Paranje Paranje Song | Lokah  | Jakes Bejoy | Anuradha Sriram | Kalyani | Naslen | Dominic | Nimish",
-          "thumbnail": "https://img.youtube.com/vi/bL1fxyAvPGc/maxresdefault.jpg",
-          "duration": "3:35",
-          "durationSec": 215,
-          "date": "2025-10-05T05:35:06-07:00",
+          "youtubeLinkID": "g44VQxMcFH4",
+          "title": "Full Video: Fear Song | Devara | NTR | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/g44VQxMcFH4/maxresdefault.jpg",
+          "duration": "2:46",
+          "durationSec": 166,
+          "date": "2024-10-29T06:29:07-07:00",
           "resolution": "4K",
-          "viewCount": 3496039
-        },
-        {
-          "youtubeLinkID": "q025lNfr9aU",
-          "title": "Shoka Mookam | Lokah Movie Song 4K | Kalyani |  Naslen | Dominic Arun | Nimish Ravi | JK",
-          "thumbnail": "https://img.youtube.com/vi/q025lNfr9aU/maxresdefault.jpg",
-          "duration": "2:51",
-          "durationSec": 171,
-          "date": "2025-09-05T07:07:48-07:00",
-          "resolution": "4K",
-          "viewCount": 9327181
+          "viewCount": 34919799
         }
       ]
     },
@@ -2577,6 +2503,143 @@
           "date": "2025-06-16T02:30:07-07:00",
           "resolution": "8K",
           "viewCount": 8412235
+        }
+      ]
+    },
+    "1290190-chapter-1": {
+      "tmdbId": 1290190,
+      "title": "Lokah Chapter 1: Chandra",
+      "originalTitle": "ലോകഃ Chapter 1: ചന്ദ്ര",
+      "language": "Malayalam",
+      "year": 2025,
+      "releaseDate": "2025-08-28",
+      "overview": "The story follows Chandra, a mysterious, goth-influenced woman who has just moved to Bangalore and begins working night shifts at a café. Across the road from her apartment live Sunny and Venu, two aimless bachelors. Sunny becomes infatuated with Chandra, observing her odd routines, strange visitors, and reclusive nature. Their dynamic changes when Sunny gets a glimpse of Chandra in her act.",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy"
+      ],
+      "runtime": 151,
+      "voteAverage": 7.291,
+      "voteCount": 67,
+      "posterPath": "/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
+      "backdropPath": "/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
+      "youtubePlaylistId": "PLTn8b0kpAgS0",
+      "videos": [
+        {
+          "youtubeLinkID": "dR9B_gPxjkk",
+          "title": "Kiliye Kiliye - Video Song | Lokah Chapter 1: Chandra | Kalyani Priyadarshan | Naslen | Dominic Arun",
+          "thumbnail": "https://img.youtube.com/vi/dR9B_gPxjkk/maxresdefault.jpg",
+          "duration": "2:05",
+          "durationSec": 125,
+          "date": "2025-11-04T02:58:07-08:00",
+          "resolution": "4K",
+          "viewCount": 67273432
+        },
+        {
+          "youtubeLinkID": "DXm6diugHCc",
+          "title": "Queen of the Night | Lokah Movie Song | Kalyani | Naslen | Jakes Bejoy | Dominic Arun | Nimish Ravi",
+          "thumbnail": "https://img.youtube.com/vi/DXm6diugHCc/maxresdefault.jpg",
+          "duration": "3:22",
+          "durationSec": 202,
+          "date": "2025-09-17T06:30:06-07:00",
+          "resolution": "4K",
+          "viewCount": 7709379
+        },
+        {
+          "youtubeLinkID": "Y23dN3JZrcE",
+          "title": "Neeye Punchiri |  | Lokah | Hanan Sha | Reyan | Jakes Bejoy | Kalyani | Naslen | Dominic | Nimish ",
+          "thumbnail": "https://img.youtube.com/vi/Y23dN3JZrcE/maxresdefault.jpg",
+          "duration": "4:01",
+          "durationSec": 241,
+          "date": "2025-10-19T05:18:09-07:00",
+          "resolution": "4K",
+          "viewCount": 25940609
+        },
+        {
+          "youtubeLinkID": "bL1fxyAvPGc",
+          "title": "Paranje Paranje Song | Lokah  | Jakes Bejoy | Anuradha Sriram | Kalyani | Naslen | Dominic | Nimish",
+          "thumbnail": "https://img.youtube.com/vi/bL1fxyAvPGc/maxresdefault.jpg",
+          "duration": "3:35",
+          "durationSec": 215,
+          "date": "2025-10-05T05:35:06-07:00",
+          "resolution": "4K",
+          "viewCount": 3496039
+        },
+        {
+          "youtubeLinkID": "q025lNfr9aU",
+          "title": "Shoka Mookam | Lokah Movie Song 4K | Kalyani |  Naslen | Dominic Arun | Nimish Ravi | JK",
+          "thumbnail": "https://img.youtube.com/vi/q025lNfr9aU/maxresdefault.jpg",
+          "duration": "2:51",
+          "durationSec": 171,
+          "date": "2025-09-05T07:07:48-07:00",
+          "resolution": "4K",
+          "viewCount": 9327181
+        }
+      ]
+    },
+    "500527-tholi-prema": {
+      "tmdbId": 500527,
+      "title": "Tholi Prema",
+      "originalTitle": "తొలిప్రేమ",
+      "language": "Telugu",
+      "year": 2018,
+      "releaseDate": "2018-02-09",
+      "overview": "Aaditya  is an impulsive individual who takes decisions spontaneously and is unafraid to speak his mind. The love of his life Varsha is his extreme opposite — she chooses not to let her emotions control her actions or words. Will these two differing individuals ever make their relationship work?",
+      "genres": [
+        "Comedy",
+        "Romance"
+      ],
+      "runtime": 146,
+      "voteAverage": 7.018,
+      "voteCount": 28,
+      "posterPath": "/txF7kvjr9lAbGCsykvsqhkvD6LI.jpg",
+      "backdropPath": "/yueGj3Clb6Ngk8R50ox2k6MJEYl.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/txF7kvjr9lAbGCsykvsqhkvD6LI.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/yueGj3Clb6Ngk8R50ox2k6MJEYl.jpg",
+      "youtubePlaylistId": "PLXgC3-vOyftg",
+      "videos": [
+        {
+          "youtubeLinkID": "tzBcSzVpe0w",
+          "title": "Ninnila Ninnila Video Song 8K | Tholi Prema | Varuj Tej, Raashii Khanna | Thaman S | Armaan Malik",
+          "thumbnail": "https://img.youtube.com/vi/tzBcSzVpe0w/maxresdefault.jpg",
+          "duration": "4:17",
+          "durationSec": 257,
+          "date": "2026-11-10T06:30:10-08:00",
+          "resolution": "8K",
+          "viewCount": 180428
+        },
+        {
+          "youtubeLinkID": "wDTImP3RmE8",
+          "title": "Vinnane Vinnane 8K Video Song | Tholi Prema | Varun Tej, Raashii Khanna | Armaan Malik | Thaman S",
+          "thumbnail": "https://img.youtube.com/vi/wDTImP3RmE8/maxresdefault.jpg",
+          "duration": "3:57",
+          "durationSec": 237,
+          "date": "2026-12-15T22:19:22-08:00",
+          "resolution": "8K",
+          "viewCount": 62869
+        },
+        {
+          "youtubeLinkID": "n-GGjvqXNMQ",
+          "title": "Tholiprema Video Song 8K | Varuj Tej, Raashii Khanna | Thaman S | Kaala Bhairava | Venky Atluri",
+          "thumbnail": "https://img.youtube.com/vi/n-GGjvqXNMQ/maxresdefault.jpg",
+          "duration": "4:15",
+          "durationSec": 255,
+          "date": "2026-12-19T18:35:40-08:00",
+          "resolution": "8K",
+          "viewCount": 27631
+        },
+        {
+          "youtubeLinkID": "6insW_yMbGo",
+          "title": "Allasani Vaari 8K Video Song | Tholi Prema | Varuj Tej, Raashii Khanna | Thaman S | Shreya Ghosal",
+          "thumbnail": "https://img.youtube.com/vi/6insW_yMbGo/maxresdefault.jpg",
+          "duration": "4:48",
+          "durationSec": 288,
+          "date": "2026-11-21T18:50:04-08:00",
+          "resolution": "8K",
+          "viewCount": 115975
         }
       ]
     }
