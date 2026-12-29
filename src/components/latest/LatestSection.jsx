@@ -20,6 +20,15 @@ const CHANNELS_STORAGE_KEY = 'yt_tracked_channels_v1';
 const API_CHANNELS_URL = 'http://localhost:3001/api/channels';
 const PAGE_SIZE = 24;
 
+// Seeded PRNG for stable shuffling across re-renders
+function pseudoRandom(seed) {
+  let value = seed;
+  return function next() {
+    value = (value * 9301 + 49297) % 233280;
+    return value / 233280;
+  };
+}
+
 function formatRelativeSync(timestamp) {
   if (!timestamp) return '';
   const diffSec = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
@@ -106,6 +115,8 @@ export default function LatestSection({
   const [quality, setQuality] = useState('ALL');
   const [timeframe, setTimeframe] = useState('30d');
   const [sortBy, setSortBy] = useState('date');
+  const [shuffleActive, setShuffleActive] = useState(false);
+  const [shuffleSeed, setShuffleSeed] = useState(1);
   const [gridColumns, setGridColumns] = useState(3);
   const [filterText, setFilterText] = useState(initialSearch);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -127,7 +138,7 @@ export default function LatestSection({
   // Reset pagination when filters change so switching feels snappy
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [activeChannelId, quality, timeframe, sortBy, filterText]);
+  }, [activeChannelId, quality, timeframe, sortBy, filterText, shuffleActive, shuffleSeed]);
 
   useEffect(() => {
     if (!isLocal) return;
@@ -343,6 +354,16 @@ export default function LatestSection({
       );
     }
 
+    if (shuffleActive) {
+      const rng = pseudoRandom(shuffleSeed);
+      const shuffled = [...list];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
     const sorted = [...list];
     if (sortBy === 'viewCount') {
       sorted.sort((a, b) => (b.viewCount || 0) - (a.viewCount || 0));
@@ -352,7 +373,21 @@ export default function LatestSection({
       sorted.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
     }
     return sorted;
-  }, [channelFilteredVideos, quality, filterText, sortBy]);
+  }, [channelFilteredVideos, quality, filterText, sortBy, shuffleActive, shuffleSeed]);
+
+  const handleToggleShuffle = useCallback(() => {
+    setShuffleActive((prev) => {
+      if (!prev) {
+        setShuffleSeed(Date.now());
+      }
+      return !prev;
+    });
+  }, []);
+
+  const handleSortChange = useCallback((nextSort) => {
+    setShuffleActive(false);
+    setSortBy(nextSort);
+  }, []);
 
   // Featured release for the spotlight hero (hidden while filtering by text)
   const featuredVideo = !filterText.trim() && visibleVideos.length > 0 ? visibleVideos[0] : null;
@@ -389,7 +424,11 @@ export default function LatestSection({
               <div className="latest-hero__eyebrow-row">
                 <span className="latest-hero__eyebrow">
                   <span className="latest-hero__live-dot" />
-                  {sortBy === 'viewCount' ? 'TOP TRENDING' : 'LATEST RELEASE'}
+                  {shuffleActive
+                    ? 'SHUFFLED PICK'
+                    : sortBy === 'viewCount'
+                      ? 'TOP TRENDING'
+                      : 'LATEST RELEASE'}
                 </span>
                 <span
                   className={`latest-hero__quality ${featuredIs8K ? 'latest-hero__quality--8k' : 'latest-hero__quality--4k'}`}
@@ -617,9 +656,36 @@ export default function LatestSection({
               id="latest-sort-select"
               value={sortBy}
               options={SORT_OPTIONS}
-              onChange={setSortBy}
+              onChange={handleSortChange}
               placeholder="Newest First"
             />
+
+            <button
+              type="button"
+              className={`latest-icon-btn latest-icon-btn--labeled ${shuffleActive ? 'latest-icon-btn--active' : ''}`}
+              onClick={handleToggleShuffle}
+              title={shuffleActive ? 'Turn off shuffle' : 'Shuffle videos'}
+              aria-label={shuffleActive ? 'Turn off shuffle' : 'Shuffle videos'}
+              aria-pressed={shuffleActive}
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="16 3 21 3 21 8" />
+                <line x1="4" y1="20" x2="21" y2="3" />
+                <polyline points="21 16 21 21 16 21" />
+                <line x1="15" y1="15" x2="21" y2="21" />
+                <line x1="4" y1="4" x2="9" y2="9" />
+              </svg>
+              <span>Shuffle</span>
+            </button>
 
             <div className="latest-grid-switch" role="group" aria-label="Grid columns">
               {[2, 3, 4].map((cols) => (
