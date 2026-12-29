@@ -3,9 +3,15 @@ const BASE_URL = 'https://www.googleapis.com/youtube/v3';
 
 export const LATEST_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
 const CHANNEL_META_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
-const MAX_PAGES_PER_CHANNEL = 3; // Up to 150 latest uploads per channel
 
-const STORAGE_PREFIX = 'yt_latest_cache_v2:';
+const MAX_PAGES_BY_TIMEFRAME = {
+  '7d': 3,    // up to 150 videos
+  '30d': 5,   // up to 250 videos
+  '90d': 8,   // up to 400 videos
+  '180d': 12, // up to 600 videos
+};
+
+const STORAGE_PREFIX = 'yt_latest_cache_v4:';
 const CHANNEL_CACHE_PREFIX = 'yt_channel_meta_v1:';
 const memoryCache = new Map();
 const channelMemoryCache = new Map();
@@ -15,8 +21,7 @@ export const TIMEFRAME_OPTIONS = [
   { value: '7d', label: 'Last 7 days', days: 7 },
   { value: '30d', label: 'Last 30 days', days: 30 },
   { value: '90d', label: 'Last 3 months', days: 90 },
-  { value: '365d', label: 'Last year', days: 365 },
-  { value: 'all', label: 'All fetched', days: 0 },
+  { value: '180d', label: 'Last 6 months', days: 180 },
 ];
 
 export const QUALITY_OPTIONS = [
@@ -239,7 +244,10 @@ async function ytGet(endpoint, params) {
   }
 
   if (!response.ok) {
-    throw new Error(buildApiErrorMessage(response.status, data));
+    const err = new Error(buildApiErrorMessage(response.status, data));
+    err.status = response.status;
+    err.reason = data?.error?.errors?.[0]?.reason || '';
+    throw err;
   }
   return data;
 }
@@ -320,14 +328,15 @@ export async function resolveChannel(entry) {
   return meta;
 }
 
-async function fetchChannelUploadIds(channelMeta, publishedAfterMs) {
+async function fetchPlaylistUploadIds(playlistId, publishedAfterMs, maxPages) {
   const ids = [];
   let pageToken = '';
+  let oldestPubMs = 0;
 
-  for (let page = 0; page < MAX_PAGES_PER_CHANNEL; page++) {
+  for (let page = 0; page < maxPages; page++) {
     const res = await ytGet('playlistItems', {
       part: 'contentDetails',
-      playlistId: channelMeta.uploadsPlaylistId,
+      playlistId,
       maxResults: 50,
       pageToken,
     });
@@ -335,25 +344,64 @@ async function fetchChannelUploadIds(channelMeta, publishedAfterMs) {
     const items = res?.items || [];
     if (items.length === 0) break;
 
-    let reachedOlder = false;
+    let olderCountOnPage = 0;
+    let datedCountOnPage = 0;
+
     for (const item of items) {
       const videoId = item?.contentDetails?.videoId;
       if (!videoId) continue;
+
       const pubMs = item?.contentDetails?.videoPublishedAt
         ? new Date(item.contentDetails.videoPublishedAt).getTime()
         : 0;
-      if (publishedAfterMs > 0 && pubMs > 0 && pubMs < publishedAfterMs) {
-        reachedOlder = true;
-        continue;
+
+      if (pubMs > 0) {
+        datedCountOnPage += 1;
+        if (oldestPubMs === 0 || pubMs < oldestPubMs) {
+          oldestPubMs = pubMs;
+        }
+        if (publishedAfterMs > 0 && pubMs < publishedAfterMs) {
+          olderCountOnPage += 1;
+          continue;
+        }
       }
+
       ids.push(videoId);
     }
 
     pageToken = res?.nextPageToken || '';
-    if (!pageToken || reachedOlder) break;
+    // Stop early only when an entire page of dated uploads is older than the cutoff.
+    // This avoids stopping prematurely on a single out-of-order premiere/re-release.
+    const entirePageIsOlder =
+      publishedAfterMs > 0 && datedCountOnPage > 0 && olderCountOnPage === datedCountOnPage;
+    if (!pageToken || entirePageIsOlder) break;
   }
 
-  return ids;
+  return { ids, oldestPubMs };
+}
+
+async function fetchChannelUploadIds(channelMeta, publishedAfterMs, maxPages) {
+  // Prefer YouTube's long-form Videos playlist (`UULF...`) so Shorts & live clips
+  // don't consume pages/quota when scanning 3–12 months back.
+  const longFormPlaylistId =
+    channelMeta.channelId?.startsWith('UC')
+      ? `UULF${channelMeta.channelId.slice(2)}`
+      : '';
+
+  if (longFormPlaylistId) {
+    try {
+      const result = await fetchPlaylistUploadIds(longFormPlaylistId, publishedAfterMs, maxPages);
+      if (result.ids.length > 0 || result.oldestPubMs > 0) {
+        return result;
+      }
+    } catch (err) {
+      // Fall back to standard uploads playlist only if UULF is unavailable (404/not found)
+      const isNotFound = err?.status === 404 || err?.reason === 'playlistNotFound';
+      if (!isNotFound) throw err;
+    }
+  }
+
+  return fetchPlaylistUploadIds(channelMeta.uploadsPlaylistId, publishedAfterMs, maxPages);
 }
 
 /**
@@ -429,15 +477,20 @@ export async function fetchLatestFromChannels({
         throw new Error(firstErr);
       }
 
-      // Fetch recent upload IDs from each channel's uploads playlist
-      const uploadLists = await Promise.all(
-        resolvedChannels.map((ch) => fetchChannelUploadIds(ch, publishedAfterMs)),
+      // Fetch recent upload IDs from each channel (preferring UULF long-form playlist)
+      const maxPages = MAX_PAGES_BY_TIMEFRAME[timeframe] || 5;
+      const uploadResults = await Promise.all(
+        resolvedChannels.map((ch) => fetchChannelUploadIds(ch, publishedAfterMs, maxPages)),
       );
 
       const uniqueIds = [];
       const seenVideoIds = new Set();
-      for (const list of uploadLists) {
-        for (const id of list) {
+      let oldestScannedMs = 0;
+      for (const result of uploadResults) {
+        if (result.oldestPubMs > 0 && (oldestScannedMs === 0 || result.oldestPubMs < oldestScannedMs)) {
+          oldestScannedMs = result.oldestPubMs;
+        }
+        for (const id of result.ids) {
           if (!seenVideoIds.has(id)) {
             seenVideoIds.add(id);
             uniqueIds.push(id);
@@ -451,26 +504,32 @@ export async function fetchLatestFromChannels({
           channels: resolvedChannels,
           failedChannels,
           scannedCount: 0,
+          oldestScannedDate: oldestScannedMs ? new Date(oldestScannedMs).toISOString() : '',
           fetchedAt: Date.now(),
         };
         writeJsonCache(STORAGE_PREFIX, memoryCache, cacheKey, emptyPayload);
         return { ...emptyPayload, fromCache: false };
       }
 
-      // Batch-fetch video details (50 IDs per 1 quota unit call)
+      // Batch-fetch video details (50 IDs per 1 quota unit call, max 5 concurrent)
       const chunks = [];
       for (let i = 0; i < uniqueIds.length; i += 50) {
         chunks.push(uniqueIds.slice(i, i + 50));
       }
 
-      const detailResponses = await Promise.all(
-        chunks.map((ids) =>
-          ytGet('videos', {
-            part: 'snippet,contentDetails,statistics',
-            id: ids.join(','),
-          }),
-        ),
-      );
+      const detailResponses = [];
+      for (let i = 0; i < chunks.length; i += 5) {
+        const batch = chunks.slice(i, i + 5);
+        const batchRes = await Promise.all(
+          batch.map((ids) =>
+            ytGet('videos', {
+              part: 'snippet,contentDetails,statistics',
+              id: ids.join(','),
+            }),
+          ),
+        );
+        detailResponses.push(...batchRes);
+      }
 
       const videos = [];
       for (const res of detailResponses) {
@@ -522,6 +581,7 @@ export async function fetchLatestFromChannels({
         channels: resolvedChannels,
         failedChannels,
         scannedCount: uniqueIds.length,
+        oldestScannedDate: oldestScannedMs ? new Date(oldestScannedMs).toISOString() : '',
         fetchedAt: Date.now(),
       };
       writeJsonCache(STORAGE_PREFIX, memoryCache, cacheKey, payload);
