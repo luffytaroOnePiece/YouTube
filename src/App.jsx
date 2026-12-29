@@ -9,6 +9,7 @@ import MovieDetailRoute from './pages/MovieDetailRoute';
 import PersonDetailRoute from './pages/PersonDetailRoute';
 import SingersPage from './pages/SingersPage';
 import SingerDetailRoute from './pages/SingerDetailRoute';
+import LatestPage from './pages/LatestPage';
 import ScriptsRoute from './pages/ScriptsRoute';
 import WatchRoute from './pages/WatchRoute';
 import NotFoundPage from './pages/NotFoundPage';
@@ -16,6 +17,7 @@ import './styles/App.css';
 import './styles/home/Home.css';
 import './styles/movies/Movies.css';
 import './styles/singers/Singers.css';
+import './styles/latest/Latest.css';
 
 const ROUTER_BASENAME = (import.meta.env.BASE_URL || '/').replace(/\/$/, '') || '/';
 
@@ -38,6 +40,7 @@ function App() {
             <Route path="singers" element={<SingersPage />}>
               <Route path=":singerId" element={<SingerDetailRoute />} />
             </Route>
+            <Route path="latest" element={<LatestPage />} />
             <Route path="scripts" element={<ScriptsRoute />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

@@ -65,7 +65,8 @@ export default function AppLayout() {
     location.pathname.startsWith('/favorites') ||
     location.pathname.startsWith('/tags') ||
     location.pathname.startsWith('/movies') ||
-    location.pathname.startsWith('/singers');
+    location.pathname.startsWith('/singers') ||
+    location.pathname.startsWith('/latest');
 
   const updateSearch = useCallback(
     (nextValue) => {
@@ -408,6 +409,28 @@ export default function AppLayout() {
                   <circle cx="18" cy="16" r="3"></circle>
                 </svg>
                 <span>Singers</span>
+              </NavLink>
+
+              <NavLink
+                to="/latest"
+                className={({ isActive }) =>
+                  `header__analytics-btn${isActive ? ' header__analytics-btn--active' : ''}`
+                }
+                title="Latest 8K & 4K Releases"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span>Latest</span>
               </NavLink>
 
               <button

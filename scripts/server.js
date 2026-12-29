@@ -202,6 +202,51 @@ app.post('/api/ratings', (req, res) => {
   }
 });
 
+// GET /api/channels — get tracked YouTube channels for Latest 8K/4K tab
+app.get('/api/channels', (req, res) => {
+  try {
+    const channelsFile = path.join(__dirname, '../src/data/channels.json');
+    if (!fs.existsSync(channelsFile)) return res.json([]);
+    const data = JSON.parse(fs.readFileSync(channelsFile, 'utf-8'));
+    res.json(Array.isArray(data) ? data : []);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// POST /api/channels — replace or add/remove tracked channels
+app.post('/api/channels', (req, res) => {
+  try {
+    const channelsFile = path.join(__dirname, '../src/data/channels.json');
+    let data = [];
+    if (fs.existsSync(channelsFile)) {
+      const parsed = JSON.parse(fs.readFileSync(channelsFile, 'utf-8'));
+      data = Array.isArray(parsed) ? parsed : [];
+    }
+
+    const { action, channel, channels } = req.body || {};
+    if (Array.isArray(channels)) {
+      data = channels.map((c) => String(c || '').trim()).filter(Boolean);
+    } else if (action === 'add' && channel) {
+      const clean = String(channel).trim();
+      const lower = clean.toLowerCase();
+      if (clean && !data.some((c) => String(c).toLowerCase() === lower)) {
+        data.push(clean);
+      }
+    } else if (action === 'remove' && channel) {
+      const target = String(channel).trim().toLowerCase();
+      data = data.filter((c) => String(c).trim().toLowerCase() !== target);
+    } else {
+      return res.status(400).json({ error: 'Provide channels[] or { action: "add"|"remove", channel }' });
+    }
+
+    fs.writeFileSync(channelsFile, JSON.stringify(data, null, 2), 'utf-8');
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`\n🚀 YouTube Library API running at http://localhost:${PORT}`);
@@ -213,5 +258,6 @@ app.listen(PORT, () => {
   console.log(`   GET/POST /api/fav    — Manage favorites`);
   console.log(`   POST /api/tags       — Create/toggle tags`);
   console.log(`   POST /api/tags/delete — Delete a tag`);
-  console.log(`   POST /api/ratings    — Set rating for a video\n`);
+  console.log(`   POST /api/ratings    — Set rating for a video`);
+  console.log(`   GET/POST /api/channels — Manage tracked channels\n`);
 });
