@@ -29,7 +29,8 @@ const RESOLUTION_OPTIONS = [
 const UPGRADE_TIMEFRAME_OPTIONS = [
   { value: '30d', label: '30d' },
   { value: '90d', label: '90d' },
-  { value: '180d', label: '180d' }
+  { value: '180d', label: '180d' },
+  { value: '360d', label: '360d' }
 ];
 
 function formatRelativeChecked(timestamp) {

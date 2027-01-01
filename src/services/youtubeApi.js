@@ -9,6 +9,7 @@ const MAX_PAGES_BY_TIMEFRAME = {
   '30d': 5,   // up to 250 videos
   '90d': 8,   // up to 400 videos
   '180d': 12, // up to 600 videos
+  '360d': 20, // up to 1000 videos
 };
 
 const STORAGE_PREFIX = 'yt_latest_cache_v4:';
@@ -22,6 +23,7 @@ export const TIMEFRAME_OPTIONS = [
   { value: '30d', label: 'Last 30 days', days: 30 },
   { value: '90d', label: 'Last 3 months', days: 90 },
   { value: '180d', label: 'Last 6 months', days: 180 },
+  { value: '360d', label: 'Last 360 days', days: 360 },
 ];
 
 export const QUALITY_OPTIONS = [

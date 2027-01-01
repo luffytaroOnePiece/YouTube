@@ -952,17 +952,17 @@ export default function LatestSection({
           <div className="latest-state__icon">🎬</div>
           <h2 className="latest-state__title">No new 8K or 4K releases</h2>
           <p className="latest-state__subtitle">
-            {timeframe !== '180d'
-              ? 'Try widening the timeframe (e.g. Last 3 or 6 months) or switching quality.'
-              : 'All 8K/4K uploads from the last 6 months are already in your library.'}
+            {timeframe !== '360d'
+              ? 'Try widening the timeframe (e.g. Last 6 months or 360 days) or switching quality.'
+              : 'All 8K/4K uploads from the last 360 days are already in your library.'}
           </p>
-          {timeframe !== '180d' && (
+          {timeframe !== '360d' && (
             <button
               type="button"
               className="latest-state__btn"
-              onClick={() => setTimeframe('180d')}
+              onClick={() => setTimeframe('360d')}
             >
-              Show Last 6 Months
+              Show Last 360 Days
             </button>
           )}
         </div>
