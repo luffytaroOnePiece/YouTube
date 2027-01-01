@@ -1,12 +1,12 @@
 import React, { useCallback, lazy, Suspense } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useLibrary } from '../context/LibraryContext';
+import { usePlayerActions } from '../context/LibraryContext';
 import HomeRoute from './HomeRoute';
 
 const ScriptsPage = lazy(() => import('../components/ScriptsPage'));
 
 export default function ScriptsRoute() {
-  const { handleVideoSelect } = useLibrary();
+  const { handleVideoSelect } = usePlayerActions();
   const navigate = useNavigate();
   const location = useLocation();
   const backTo = location.state?.backTo || '/';

@@ -835,13 +835,6 @@
   transform: scale(1.05);
 }
 
-.movie-detail__loader, .movie-detail__empty {
-  text-align: center;
-  color: var(--text-muted);
-  padding: 40px;
-  font-size: 0.9rem;
-}
-
 /* ── Gallery Lightbox ──────────────────────────────────────── */
 .movie-detail__lightbox {
   position: fixed;

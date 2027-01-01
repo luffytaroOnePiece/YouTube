@@ -4,6 +4,8 @@ import React, {
   useState,
   useMemo,
   useCallback,
+  useRef,
+  useEffect,
 } from 'react';
 import videosData from '../data/videos.json';
 import favData from '../data/fav.json';
@@ -14,12 +16,197 @@ import singersData from '../data/singersData.json';
 import rawSingersData from '../data/singers.json';
 import { mergeSingersData } from '../utils/slugs';
 
-const LibraryContext = createContext(null);
+const LibraryDataContext = createContext(null);
+const UserLibraryContext = createContext(null);
+const PlayerStateContext = createContext(null);
+const PlayerActionsContext = createContext(null);
 
-export function LibraryProvider({ children }) {
+function buildQueue(video, videos) {
+  if (!video || !videos) return [];
+  const idx = videos.findIndex((v) => v.youtubeLinkID === video.youtubeLinkID);
+  if (idx >= 0) {
+    return [...videos.slice(idx + 1), ...videos.slice(0, idx)];
+  }
+  return videos.filter((v) => v.youtubeLinkID !== video.youtubeLinkID);
+}
+
+function LibraryDataProvider({ children }) {
   const isLocal =
     window.location.hostname === 'localhost' ||
     window.location.hostname === '127.0.0.1';
+
+  // Parse grouped video data once
+  const { allVideos, groups, groupMeta, videoCounts, availableResolutions } = useMemo(() => {
+    const grps = Object.keys(videosData.groups || {});
+    const meta = {};
+    const all = [];
+    const resSet = new Set();
+    const counts = {
+      total: 0,
+      groups: {},
+      categories: {},
+      playlists: {},
+    };
+
+    grps.forEach((groupName) => {
+      const group = videosData.groups[groupName];
+      const catNames = Object.keys(group.categories || {});
+      const catMeta = {};
+      let groupTotal = 0;
+
+      catNames.forEach((catName) => {
+        const catPlaylists = group.categories[catName] || {};
+        const playlists = Object.keys(catPlaylists);
+        catMeta[catName] = { playlists };
+        let catTotal = 0;
+
+        playlists.forEach((plName) => {
+          const vids = catPlaylists[plName] || [];
+          counts.playlists[`${groupName}::${catName}::${plName}`] = vids.length;
+          catTotal += vids.length;
+          vids.forEach((v) => {
+            all.push(v);
+            if (v.resolution) resSet.add(v.resolution);
+          });
+        });
+
+        counts.categories[`${groupName}::${catName}`] = catTotal;
+        groupTotal += catTotal;
+      });
+
+      counts.groups[groupName] = groupTotal;
+      meta[groupName] = {
+        icon: group.icon || '',
+        categories: catNames,
+        catMeta,
+      };
+    });
+
+    counts.total = all.length;
+    const order = ['8K', '4K', '2K', '1080p', '720p', '480p', '360p'];
+    const resolutions = order.filter((r) => resSet.has(r));
+
+    return {
+      allVideos: all,
+      groups: grps,
+      groupMeta: meta,
+      videoCounts: counts,
+      availableResolutions: resolutions,
+    };
+  }, []);
+
+  const allMovies = useMemo(() => {
+    if (!moviesData?.movies) return [];
+    return Object.values(moviesData.movies);
+  }, []);
+
+  const allSingers = useMemo(
+    () => mergeSingersData(singersData, rawSingersData),
+    [],
+  );
+
+  // O(1) lookup index across library, movies, and singers
+  const videoIndex = useMemo(() => {
+    const map = new Map();
+
+    for (const v of allVideos) {
+      if (v?.youtubeLinkID && !map.has(v.youtubeLinkID)) {
+        map.set(v.youtubeLinkID, { video: v, pool: allVideos });
+      }
+    }
+
+    for (const movie of allMovies) {
+      const movieVideos = movie.videos || [];
+      if (movieVideos.length === 0) continue;
+      let enrichedPool = null;
+      for (const v of movieVideos) {
+        if (!v?.youtubeLinkID || map.has(v.youtubeLinkID)) continue;
+        if (!enrichedPool) {
+          enrichedPool = movieVideos.map((mv) => ({
+            ...mv,
+            group: 'Movies',
+            category: movie.language || '',
+            type: movie.title || '',
+          }));
+        }
+        const match = enrichedPool.find((mv) => mv.youtubeLinkID === v.youtubeLinkID);
+        if (match) {
+          map.set(v.youtubeLinkID, { video: match, pool: enrichedPool });
+        }
+      }
+    }
+
+    for (const singer of allSingers) {
+      const normal = (singer.videos || []).map((v) => ({ ...v, isLive: false }));
+      const live = (singer.liveVideos || []).map((v) => ({ ...v, isLive: true }));
+      const combined = [...normal, ...live];
+      if (combined.length === 0) continue;
+      let enrichedPool = null;
+      for (const v of combined) {
+        if (!v?.youtubeLinkID || map.has(v.youtubeLinkID)) continue;
+        if (!enrichedPool) {
+          enrichedPool = combined.map((sv) => ({
+            ...sv,
+            group: 'Singers',
+            category: singer.category || '',
+            type: sv.isLive ? `${singer.name} (Live)` : singer.name || '',
+          }));
+        }
+        const match = enrichedPool.find((sv) => sv.youtubeLinkID === v.youtubeLinkID);
+        if (match) {
+          map.set(v.youtubeLinkID, { video: match, pool: enrichedPool });
+        }
+      }
+    }
+
+    return map;
+  }, [allVideos, allMovies, allSingers]);
+
+  const findVideoById = useCallback(
+    (videoId) => {
+      if (!videoId) return null;
+      return videoIndex.get(videoId) || null;
+    },
+    [videoIndex],
+  );
+
+  const value = useMemo(
+    () => ({
+      videosData,
+      allVideos,
+      groups,
+      groupMeta,
+      availableResolutions,
+      videoCounts,
+      moviesData,
+      allMovies,
+      singersData,
+      allSingers,
+      findVideoById,
+      isLocal,
+    }),
+    [
+      allVideos,
+      groups,
+      groupMeta,
+      availableResolutions,
+      videoCounts,
+      allMovies,
+      allSingers,
+      findVideoById,
+      isLocal,
+    ],
+  );
+
+  return (
+    <LibraryDataContext.Provider value={value}>
+      {children}
+    </LibraryDataContext.Provider>
+  );
+}
+
+function UserLibraryProvider({ children }) {
+  const { isLocal } = useLibraryData();
 
   const [favorites, setFavorites] = useState(
     Array.isArray(favData) ? favData : [],
@@ -39,111 +226,6 @@ export function LibraryProvider({ children }) {
       : {},
   );
 
-  // Player / Queue state — lives above routes so mini-player persists during navigation
-  const [selectedVideo, setSelectedVideo] = useState(null);
-  const [isMiniPlayer, setIsMiniPlayer] = useState(false);
-  const [queue, setQueue] = useState([]);
-  const [autoplay, setAutoplay] = useState(true);
-  const [currentPool, setCurrentPool] = useState(null);
-  const [showAdvancedSearch, setShowAdvancedSearch] = useState(false);
-
-  // Parse grouped video data
-  const { allVideos, groups, groupMeta } = useMemo(() => {
-    const grps = Object.keys(videosData.groups || {});
-    const meta = {};
-    const all = [];
-
-    grps.forEach((groupName) => {
-      const group = videosData.groups[groupName];
-      const catNames = Object.keys(group.categories || {});
-      const catMeta = {};
-
-      catNames.forEach((catName) => {
-        const playlists = Object.keys(group.categories[catName] || {});
-        catMeta[catName] = { playlists };
-
-        playlists.forEach((plName) => {
-          const vids = group.categories[catName][plName] || [];
-          vids.forEach((v) => all.push(v));
-        });
-      });
-
-      meta[groupName] = {
-        icon: group.icon || '',
-        categories: catNames,
-        catMeta,
-      };
-    });
-
-    return { allVideos: all, groups: grps, groupMeta: meta };
-  }, []);
-
-  const allMovies = useMemo(() => {
-    if (!moviesData?.movies) return [];
-    return Object.values(moviesData.movies);
-  }, []);
-
-  const allSingers = useMemo(
-    () => mergeSingersData(singersData, rawSingersData),
-    [],
-  );
-
-  // Lookup any video by YouTube ID across library, movies, and singers
-  const findVideoById = useCallback(
-    (videoId) => {
-      if (!videoId) return null;
-      const libraryMatch = allVideos.find((v) => v.youtubeLinkID === videoId);
-      if (libraryMatch) return { video: libraryMatch, pool: allVideos };
-
-      for (const movie of allMovies) {
-        const match = (movie.videos || []).find((v) => v.youtubeLinkID === videoId);
-        if (match) {
-          const enrich = (v) => ({
-            ...v,
-            group: 'Movies',
-            category: movie.language || '',
-            type: movie.title || '',
-          });
-          return {
-            video: enrich(match),
-            pool: (movie.videos || []).map(enrich),
-          };
-        }
-      }
-
-      for (const singer of allSingers) {
-        const normal = (singer.videos || []).map((v) => ({ ...v, isLive: false }));
-        const live = (singer.liveVideos || []).map((v) => ({ ...v, isLive: true }));
-        const combined = [...normal, ...live];
-        const match = combined.find((v) => v.youtubeLinkID === videoId);
-        if (match) {
-          const enrich = (v) => ({
-            ...v,
-            group: 'Singers',
-            category: singer.category || '',
-            type: v.isLive ? `${singer.name} (Live)` : singer.name || '',
-          });
-          return {
-            video: enrich(match),
-            pool: combined.map(enrich),
-          };
-        }
-      }
-
-      return null;
-    },
-    [allVideos, allMovies, allSingers],
-  );
-
-  const availableResolutions = useMemo(() => {
-    const resSet = new Set();
-    allVideos.forEach((v) => {
-      if (v.resolution) resSet.add(v.resolution);
-    });
-    const order = ['8K', '4K', '2K', '1080p', '720p', '480p', '360p'];
-    return order.filter((r) => resSet.has(r));
-  }, [allVideos]);
-
   const availableRatings = useMemo(() => {
     const rSet = new Set();
     Object.values(ratings).forEach((r) => {
@@ -151,36 +233,6 @@ export function LibraryProvider({ children }) {
     });
     return Array.from(rSet).sort((a, b) => b - a);
   }, [ratings]);
-
-  const videoCounts = useMemo(() => {
-    const counts = {
-      total: allVideos.length,
-      groups: {},
-      categories: {},
-      playlists: {},
-    };
-
-    groups.forEach((groupName) => {
-      let groupTotal = 0;
-      const group = videosData.groups[groupName];
-
-      Object.entries(group.categories || {}).forEach(([catName, catPlaylists]) => {
-        let catTotal = 0;
-
-        Object.entries(catPlaylists || {}).forEach(([plName, vids]) => {
-          counts.playlists[`${groupName}::${catName}::${plName}`] = vids.length;
-          catTotal += vids.length;
-        });
-
-        counts.categories[`${groupName}::${catName}`] = catTotal;
-        groupTotal += catTotal;
-      });
-
-      counts.groups[groupName] = groupTotal;
-    });
-
-    return counts;
-  }, [allVideos, groups]);
 
   const handleToggleFav = useCallback(
     (video) => {
@@ -266,45 +318,81 @@ export function LibraryProvider({ children }) {
     [isLocal],
   );
 
-  const buildQueue = useCallback((video, videos) => {
-    if (!video || !videos) return [];
-    const idx = videos.findIndex((v) => v.youtubeLinkID === video.youtubeLinkID);
-    if (idx >= 0) {
-      return [...videos.slice(idx + 1), ...videos.slice(0, idx)];
-    }
-    return videos.filter((v) => v.youtubeLinkID !== video.youtubeLinkID);
-  }, []);
+  const value = useMemo(
+    () => ({
+      favorites,
+      handleToggleFav,
+      tags,
+      handleToggleTag,
+      ratings,
+      handleSetRating,
+      availableRatings,
+    }),
+    [
+      favorites,
+      handleToggleFav,
+      tags,
+      handleToggleTag,
+      ratings,
+      handleSetRating,
+      availableRatings,
+    ],
+  );
+
+  return (
+    <UserLibraryContext.Provider value={value}>
+      {children}
+    </UserLibraryContext.Provider>
+  );
+}
+
+function PlayerProvider({ children }) {
+  const { allVideos } = useLibraryData();
+
+  const [selectedVideo, setSelectedVideo] = useState(null);
+  const [isMiniPlayer, setIsMiniPlayer] = useState(false);
+  const [queue, setQueue] = useState([]);
+  const [autoplay, setAutoplay] = useState(true);
+  const [showAdvancedSearch, setShowAdvancedSearch] = useState(false);
+
+  const currentPoolRef = useRef(null);
+  const queueRef = useRef(queue);
+  useEffect(() => {
+    queueRef.current = queue;
+  }, [queue]);
 
   const handleVideoSelect = useCallback(
     (video, customPool) => {
       setSelectedVideo(video);
       let nextPool = customPool;
-      if (!customPool && currentPool) {
-        const isFromCurrentPool = currentPool.some(
+      const existingPool = currentPoolRef.current;
+      if (!customPool && existingPool) {
+        const isFromCurrentPool = existingPool.some(
           (v) => v.youtubeLinkID === video.youtubeLinkID,
         );
-        nextPool = isFromCurrentPool ? currentPool : null;
+        nextPool = isFromCurrentPool ? existingPool : null;
       } else if (!customPool) {
         nextPool = null;
       }
-      setCurrentPool(nextPool);
+      currentPoolRef.current = nextPool;
       setQueue(buildQueue(video, nextPool || allVideos));
     },
-    [allVideos, buildQueue, currentPool],
+    [allVideos],
   );
 
   const handleClosePlayer = useCallback(() => {
     setSelectedVideo(null);
-    setCurrentPool(null);
+    currentPoolRef.current = null;
     setIsMiniPlayer(false);
     setQueue([]);
   }, []);
 
   const handleAdvance = useCallback(() => {
-    if (queue.length === 0) return;
-    const nextVideo = queue[0];
-    const remainingQueue = queue.slice(1);
-    const poolToUse = currentPool || allVideos;
+    const currentQueue = queueRef.current;
+    if (currentQueue.length === 0) return;
+    const nextVideo = currentQueue[0];
+    const remainingQueue = currentQueue.slice(1);
+    const poolToUse = currentPoolRef.current || allVideos;
     const usedIds = new Set([
       nextVideo.youtubeLinkID,
       ...remainingQueue.map((q) => q.youtubeLinkID),
@@ -314,7 +402,7 @@ export function LibraryProvider({ children }) {
       .slice(0, 5);
     setSelectedVideo(nextVideo);
     setQueue([...remainingQueue, ...newRelated].slice(0, 15));
-  }, [queue, currentPool, allVideos]);
+  }, [allVideos]);
 
   const handleQueueReorder = useCallback((newQueue) => {
     setQueue(newQueue);
@@ -328,82 +416,103 @@ export function LibraryProvider({ children }) {
     setAutoplay((prev) => !prev);
   }, []);
 
-  const value = useMemo(
+  const actionsValue = useMemo(
     () => ({
-      videosData,
-      allVideos,
-      groups,
-      groupMeta,
-      availableResolutions,
-      availableRatings,
-      videoCounts,
-      moviesData,
-      allMovies,
-      singersData,
-      allSingers,
-      findVideoById,
-      isLocal,
-      favorites,
-      handleToggleFav,
-      tags,
-      handleToggleTag,
-      ratings,
-      handleSetRating,
-      selectedVideo,
-      isMiniPlayer,
       setIsMiniPlayer,
-      queue,
-      autoplay,
       handleVideoSelect,
       handleClosePlayer,
       handleAdvance,
       handleQueueReorder,
       handleQueueRemove,
       handleToggleAutoplay,
-      showAdvancedSearch,
       setShowAdvancedSearch,
     }),
     [
-      allVideos,
-      groups,
-      groupMeta,
-      availableResolutions,
-      availableRatings,
-      videoCounts,
-      allMovies,
-      allSingers,
-      findVideoById,
-      isLocal,
-      favorites,
-      handleToggleFav,
-      tags,
-      handleToggleTag,
-      ratings,
-      handleSetRating,
-      selectedVideo,
-      isMiniPlayer,
-      queue,
-      autoplay,
       handleVideoSelect,
       handleClosePlayer,
       handleAdvance,
       handleQueueReorder,
       handleQueueRemove,
       handleToggleAutoplay,
-      showAdvancedSearch,
     ],
   );
 
+  const stateValue = useMemo(
+    () => ({
+      selectedVideo,
+      isMiniPlayer,
+      queue,
+      autoplay,
+      showAdvancedSearch,
+    }),
+    [selectedVideo, isMiniPlayer, queue, autoplay, showAdvancedSearch],
+  );
+
   return (
-    <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>
+    <PlayerActionsContext.Provider value={actionsValue}>
+      <PlayerStateContext.Provider value={stateValue}>
+        {children}
+      </PlayerStateContext.Provider>
+    </PlayerActionsContext.Provider>
+  );
+}
+
+export function LibraryProvider({ children }) {
+  return (
+    <LibraryDataProvider>
+      <UserLibraryProvider>
+        <PlayerProvider>{children}</PlayerProvider>
+      </UserLibraryProvider>
+    </LibraryDataProvider>
   );
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
-export function useLibrary() {
-  const ctx = useContext(LibraryContext);
+export function useLibraryData() {
+  const ctx = useContext(LibraryDataContext);
   if (!ctx) {
-    throw new Error('useLibrary must be used within a LibraryProvider');
+    throw new Error('useLibraryData must be used within a LibraryProvider');
   }
   return ctx;
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function useUserLibrary() {
+  const ctx = useContext(UserLibraryContext);
+  if (!ctx) {
+    throw new Error('useUserLibrary must be used within a LibraryProvider');
+  }
+  return ctx;
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function usePlayerState() {
+  const ctx = useContext(PlayerStateContext);
+  if (!ctx) {
+    throw new Error('usePlayerState must be used within a LibraryProvider');
+  }
+  return ctx;
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function usePlayerActions() {
+  const ctx = useContext(PlayerActionsContext);
+  if (!ctx) {
+    throw new Error('usePlayerActions must be used within a LibraryProvider');
+  }
+  return ctx;
+}
+
+// Backwards-compatible combined hook
+// eslint-disable-next-line react-refresh/only-export-components
+export function useLibrary() {
+  const data = useLibraryData();
+  const user = useUserLibrary();
+  const playerState = usePlayerState();
+  const playerActions = usePlayerActions();
+
+  return useMemo(
+    () => ({ ...data, ...user, ...playerState, ...playerActions }),
+    [data, user, playerState, playerActions],
+  );
 }

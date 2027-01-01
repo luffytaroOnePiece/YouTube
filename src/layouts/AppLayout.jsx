@@ -1,32 +1,30 @@
-import React, { useState, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useDeferredValue, lazy, Suspense } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams, useMatch } from 'react-router-dom';
-import { useLibrary } from '../context/LibraryContext';
+import {
+  useLibraryData,
+  useUserLibrary,
+  usePlayerState,
+  usePlayerActions,
+} from '../context/LibraryContext';
 import { filterVideosBySearch, stripSearchPrefixes } from '../utils/videoFilters';
 
 const Player = lazy(() => import('../components/Player'));
 const AdvancedSearchPanel = lazy(() => import('../components/AdvancedSearchPanel'));
 
 export default function AppLayout() {
+  const { allVideos, availableResolutions } = useLibraryData();
+  const { tags, ratings, availableRatings } = useUserLibrary();
+  const { selectedVideo, isMiniPlayer, queue, autoplay, showAdvancedSearch } = usePlayerState();
   const {
-    allVideos,
-    availableResolutions,
-    availableRatings,
-    tags,
-    ratings,
-    selectedVideo,
-    isMiniPlayer,
     setIsMiniPlayer,
-    queue,
-    autoplay,
     handleVideoSelect,
     handleClosePlayer,
     handleAdvance,
     handleQueueReorder,
     handleQueueRemove,
     handleToggleAutoplay,
-    showAdvancedSearch,
     setShowAdvancedSearch,
-  } = useLibrary();
+  } = usePlayerActions();
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -55,10 +53,12 @@ export default function AppLayout() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+
   const searchResults = useMemo(() => {
-    if (!searchQuery.trim()) return [];
-    return filterVideosBySearch(allVideos, searchQuery, ratings);
-  }, [allVideos, searchQuery, ratings]);
+    if (!deferredSearchQuery.trim()) return [];
+    return filterVideosBySearch(allVideos, deferredSearchQuery, ratings);
+  }, [allVideos, deferredSearchQuery, ratings]);
 
   const isInSearchableRoute =
     location.pathname.startsWith('/videos') ||
@@ -181,11 +181,21 @@ export default function AppLayout() {
                     setSearchHighlight((prev) =>
                       prev > 0 ? prev - 1 : suggestions.length - 1,
                     );
-                  } else if (e.key === 'Enter' && searchHighlight >= 0) {
+                  } else if (e.key === 'Enter') {
                     e.preventDefault();
-                    const selected = suggestions[searchHighlight];
-                    if (selected) {
-                      handleVideoSelect(selected);
+                    if (searchHighlight >= 0) {
+                      const selected = suggestions[searchHighlight];
+                      if (selected) {
+                        handleVideoSelect(selected);
+                        setIsSearchFocused(false);
+                        document.getElementById('search-input')?.blur();
+                      }
+                    } else if (searchQuery.trim()) {
+                      if (!isInSearchableRoute) {
+                        const next = new URLSearchParams();
+                        next.set('search', searchQuery);
+                        navigate(`/videos?${next.toString()}`);
+                      }
                       setIsSearchFocused(false);
                       document.getElementById('search-input')?.blur();
                     }
@@ -325,10 +335,24 @@ export default function AppLayout() {
                         })}
                       </div>
                       {searchResults.length > 6 && (
-                        <div className="search-dropdown__footer">
+                        <button
+                          type="button"
+                          className="search-dropdown__footer"
+                          style={{ width: '100%', background: 'transparent', border: 'none', cursor: 'pointer' }}
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            if (!isInSearchableRoute) {
+                              const next = new URLSearchParams();
+                              next.set('search', searchQuery);
+                              navigate(`/videos?${next.toString()}`);
+                            }
+                            setIsSearchFocused(false);
+                            document.getElementById('search-input')?.blur();
+                          }}
+                        >
                           <span>Show all {searchResults.length} results</span>
                           <kbd className="search-dropdown__footer-kbd">↵</kbd>
-                        </div>
+                        </button>
                       )}
                     </>
                   ) : (

@@ -1,6 +1,7 @@
 import React, { useEffect, useCallback, useState, useMemo, lazy, Suspense } from 'react';
 import { getImages, getImageUrl, getCredits } from '../../services/tmdbApi';
 import MovieCard from './MovieCard';
+import '../../styles/movies/Movies.css';
 
 const PersonDetail = lazy(() => import('./PersonDetail'));
 
@@ -38,10 +39,16 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
     return () => { document.body.style.overflow = prev; };
   }, []);
 
-  // ESC to close
+  // ESC to close (unless full-screen player or lightbox is open on top)
   const handleKeyDown = useCallback((e) => {
-    if (e.key === 'Escape') onClose();
-  }, [onClose]);
+    if (e.key !== 'Escape') return;
+    if (document.querySelector('.player-overlay:not(.mini)')) return;
+    if (fullscreenImage) {
+      setFullscreenImage(null);
+      return;
+    }
+    onClose();
+  }, [onClose, fullscreenImage]);
 
   useEffect(() => {
     document.addEventListener('keydown', handleKeyDown);

@@ -1,13 +1,14 @@
 import React, { useMemo, useCallback, lazy, Suspense } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { useLibrary } from '../context/LibraryContext';
+import { useLibraryData, usePlayerActions } from '../context/LibraryContext';
 import { getSingerSlug, matchesSingerSlug } from '../utils/slugs';
 
 const SingerDetail = lazy(() => import('../components/singers/SingerDetail'));
 
 export default function SingerDetailRoute() {
   const { singerId } = useParams();
-  const { allSingers, handleVideoSelect } = useLibrary();
+  const { allSingers } = useLibraryData();
+  const { handleVideoSelect } = usePlayerActions();
   const navigate = useNavigate();
   const location = useLocation();
 

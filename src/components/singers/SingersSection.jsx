@@ -3,6 +3,7 @@ import SingerCard from './SingerCard';
 import VideoGrid from '../VideoGrid';
 import Dropdown from '../Dropdown';
 import rawSingersData from '../../data/singers.json';
+import '../../styles/singers/Singers.css';
 
 const SingerDetail = lazy(() => import('./SingerDetail'));
 

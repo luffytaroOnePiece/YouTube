@@ -1,8 +1,8 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useDeferredValue } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import FilterBar from '../components/FilterBar';
 import VideoGrid from '../components/VideoGrid';
-import { useLibrary } from '../context/LibraryContext';
+import { useLibraryData, useUserLibrary, usePlayerActions } from '../context/LibraryContext';
 import { useVideoFilters, INITIAL_VIDEO_FILTERS } from '../hooks/useVideoFilters';
 import { filterVideosBySearch } from '../utils/videoFilters';
 
@@ -24,14 +24,16 @@ export default function VideosPage({ mode = 'all' }) {
     availableResolutions,
     videoCounts,
     isLocal,
+  } = useLibraryData();
+  const {
     favorites,
     handleToggleFav,
     tags,
     handleToggleTag,
     ratings,
     handleSetRating,
-    handleVideoSelect,
-  } = useLibrary();
+  } = useUserLibrary();
+  const { handleVideoSelect } = usePlayerActions();
 
   const navigate = useNavigate();
   const { tagName } = useParams();
@@ -47,6 +49,7 @@ export default function VideosPage({ mode = 'all' }) {
     search: searchQuery,
     sort: activeSort,
   } = filters;
+  const deferredSearchQuery = useDeferredValue(searchQuery);
 
   const [gridColumns, setGridColumns] = useState(3);
   const [shuffleActive, setShuffleActive] = useState(false);
@@ -62,14 +65,19 @@ export default function VideosPage({ mode = 'all' }) {
     return groupMeta[activeGroup]?.catMeta?.[activeCategory]?.playlists || [];
   }, [activeGroup, activeCategory, groupMeta]);
 
+  const favoritesSet = useMemo(() => new Set(favorites), [favorites]);
+
   const filteredVideos = useMemo(() => {
     let videos;
 
     if (activeTag) {
       const tagIds = tags[activeTag];
-      videos = Array.isArray(tagIds)
-        ? allVideos.filter((v) => tagIds.includes(v.youtubeLinkID))
-        : [];
+      if (Array.isArray(tagIds) && tagIds.length > 0) {
+        const tagIdSet = new Set(tagIds);
+        videos = allVideos.filter((v) => tagIdSet.has(v.youtubeLinkID));
+      } else {
+        videos = [];
+      }
     } else if (activeGroup === 'All' || !videosData.groups[activeGroup]) {
       videos = allVideos;
     } else {
@@ -94,10 +102,10 @@ export default function VideosPage({ mode = 'all' }) {
     }
 
     if (isFavoritesMode) {
-      videos = videos.filter((v) => favorites.includes(v.youtubeLinkID));
+      videos = videos.filter((v) => favoritesSet.has(v.youtubeLinkID));
     }
 
-    videos = filterVideosBySearch(videos, searchQuery, ratings);
+    videos = filterVideosBySearch(videos, deferredSearchQuery, ratings);
 
     if (activeResolution !== 'All') {
       videos = videos.filter((v) => v.resolution === activeResolution);
@@ -113,18 +121,25 @@ export default function VideosPage({ mode = 'all' }) {
       return shuffled;
     }
 
-    const sorted = [...videos];
     if (activeSort === 'Highest Rated') {
+      const sorted = [...videos];
       sorted.sort((a, b) => (ratings[b.youtubeLinkID] || 0) - (ratings[a.youtubeLinkID] || 0));
-    } else if (activeSort === 'Lowest Rated') {
+      return sorted;
+    }
+    if (activeSort === 'Lowest Rated') {
+      const sorted = [...videos];
       sorted.sort((a, b) => (ratings[a.youtubeLinkID] || 0) - (ratings[b.youtubeLinkID] || 0));
-    } else if (activeSort === 'Newest First') {
-      sorted.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
-    } else if (activeSort === 'Oldest First') {
-      sorted.sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0));
+      return sorted;
+    }
+    if (activeSort === 'Newest First' || activeSort === 'Oldest First') {
+      const dir = activeSort === 'Newest First' ? -1 : 1;
+      return videos
+        .map((v) => ({ v, ts: v.date ? Date.parse(v.date) || 0 : 0 }))
+        .sort((a, b) => (a.ts - b.ts) * dir)
+        .map((item) => item.v);
     }
 
-    return sorted;
+    return [...videos];
   }, [
     activeTag,
     tags,
@@ -134,12 +149,12 @@ export default function VideosPage({ mode = 'all' }) {
     activePlaylist,
     activeResolution,
     activeSort,
-    searchQuery,
+    deferredSearchQuery,
     allVideos,
     shuffleActive,
     shuffleSeed,
     isFavoritesMode,
-    favorites,
+    favoritesSet,
     ratings,
   ]);
 

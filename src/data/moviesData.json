@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T06:20:39.610Z",
+  "lastUpdated": "2027-01-01T06:20:54.301Z",
   "movies": {
     "148284": {
       "tmdbId": 148284,
@@ -2351,6 +2351,133 @@
         }
       ]
     },
+    "77715-badrinath": {
+      "tmdbId": 77715,
+      "title": "Badrinath",
+      "originalTitle": "బద్రీనాధ్",
+      "language": "Telugu",
+      "year": 2011,
+      "releaseDate": "2011-06-10",
+      "overview": "Trained by a religious martial arts guru, Badri becomes the protector of Badrinath temple and tries to revive Alakananda's faith in God, unaware of the fact that she has fallen for him.",
+      "genres": [
+        "Romance",
+        "Action",
+        "Drama"
+      ],
+      "runtime": 140,
+      "voteAverage": 3.851,
+      "voteCount": 37,
+      "posterPath": "/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
+      "backdropPath": "/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
+      "youtubePlaylistId": "PLTx4ms3U2FW8",
+      "videos": [
+        {
+          "youtubeLinkID": "o3MdVawcf6g",
+          "title": "Ambadari 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/o3MdVawcf6g/maxresdefault.jpg",
+          "duration": "4:11",
+          "durationSec": 251,
+          "date": "2026-11-23T02:49:57-08:00",
+          "resolution": "8K",
+          "viewCount": 345951
+        },
+        {
+          "youtubeLinkID": "0kSHLMEQm_w",
+          "title": "Chiranjeeva 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | MM Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/0kSHLMEQm_w/maxresdefault.jpg",
+          "duration": "3:24",
+          "durationSec": 204,
+          "date": "2026-12-09T18:30:38-08:00",
+          "resolution": "8K",
+          "viewCount": 211779
+        },
+        {
+          "youtubeLinkID": "bHWE5RrYdrI",
+          "title": "Nadh Nadh Full Video Song | Badrinath | Allu Arjun | Tamannaah | V.V.Vinayak | M.M.Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/bHWE5RrYdrI/maxresdefault.jpg",
+          "duration": "4:55",
+          "durationSec": 295,
+          "date": "2025-03-19T02:30:05-07:00",
+          "resolution": "4K",
+          "viewCount": 7550001
+        },
+        {
+          "youtubeLinkID": "LCX-WVUjR2M",
+          "title": "Nachavura 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/LCX-WVUjR2M/maxresdefault.jpg",
+          "duration": "3:57",
+          "durationSec": 237,
+          "date": "2026-11-28T06:30:39-08:00",
+          "resolution": "8K",
+          "viewCount": 131919
+        }
+      ]
+    },
+    "811941-devara-part-1": {
+      "tmdbId": 811941,
+      "title": "Devara: Part 1",
+      "originalTitle": "Devara: Part 1",
+      "language": "Telugu",
+      "year": 2024,
+      "releaseDate": "2024-09-26",
+      "overview": "Devara, a fearless man from a coastal region, embarks on a perilous journey into the treacherous world of the sea to safeguard the lives of his people. Unbeknownst to him, his brother Bhaira is plotting a conspiracy against him. As events unfold, Devara passes on his legacy to his mild-mannered and timid son, Varada.",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "runtime": 175,
+      "voteAverage": 6.847,
+      "voteCount": 225,
+      "posterPath": "/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
+      "backdropPath": "/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
+      "youtubePlaylistId": "PLE3PpP0ju53w",
+      "videos": [
+        {
+          "youtubeLinkID": "_0ak7rWPlmU",
+          "title": "Chuttamalle [8K] Video - Devara Part 1 | NTR | Janhvi Kapoor | Anirudh | Shilpa Rao | Koratala Siva",
+          "thumbnail": "https://img.youtube.com/vi/_0ak7rWPlmU/maxresdefault.jpg",
+          "duration": "3:37",
+          "durationSec": 217,
+          "date": "2025-06-12T03:45:06-07:00",
+          "resolution": "8K",
+          "viewCount": 15968283
+        },
+        {
+          "youtubeLinkID": "iST7U0l4BJE",
+          "title": "Ayudha Pooja 8K Video | Devara | NTR | Saif Ali Khan | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/iST7U0l4BJE/maxresdefault.jpg",
+          "duration": "3:06",
+          "durationSec": 186,
+          "date": "2026-03-20T04:30:44-07:00",
+          "resolution": "8K",
+          "viewCount": 687001
+        },
+        {
+          "youtubeLinkID": "2So45J1dAu4",
+          "title": "Full Video: Daavudi [8K] - దావూదీ | Devara | NTR | Janhvi K | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/2So45J1dAu4/maxresdefault.jpg",
+          "duration": "3:06",
+          "durationSec": 186,
+          "date": "2025-06-25T05:30:06-07:00",
+          "resolution": "8K",
+          "viewCount": 4702149
+        },
+        {
+          "youtubeLinkID": "g44VQxMcFH4",
+          "title": "Full Video: Fear Song | Devara | NTR | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/g44VQxMcFH4/maxresdefault.jpg",
+          "duration": "2:46",
+          "durationSec": 166,
+          "date": "2024-10-29T06:29:07-07:00",
+          "resolution": "4K",
+          "viewCount": 34919799
+        }
+      ]
+    },
     "781732-animal": {
       "tmdbId": 781732,
       "title": "Animal",
@@ -2432,69 +2559,6 @@
           "date": "2025-12-24T05:27:07-08:00",
           "resolution": "8K",
           "viewCount": 90633
-        }
-      ]
-    },
-    "811941-devara-part-1": {
-      "tmdbId": 811941,
-      "title": "Devara: Part 1",
-      "originalTitle": "Devara: Part 1",
-      "language": "Telugu",
-      "year": 2024,
-      "releaseDate": "2024-09-26",
-      "overview": "Devara, a fearless man from a coastal region, embarks on a perilous journey into the treacherous world of the sea to safeguard the lives of his people. Unbeknownst to him, his brother Bhaira is plotting a conspiracy against him. As events unfold, Devara passes on his legacy to his mild-mannered and timid son, Varada.",
-      "genres": [
-        "Action",
-        "Drama"
-      ],
-      "runtime": 175,
-      "voteAverage": 6.847,
-      "voteCount": 225,
-      "posterPath": "/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
-      "backdropPath": "/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
-      "youtubePlaylistId": "PLE3PpP0ju53w",
-      "videos": [
-        {
-          "youtubeLinkID": "_0ak7rWPlmU",
-          "title": "Chuttamalle [8K] Video - Devara Part 1 | NTR | Janhvi Kapoor | Anirudh | Shilpa Rao | Koratala Siva",
-          "thumbnail": "https://img.youtube.com/vi/_0ak7rWPlmU/maxresdefault.jpg",
-          "duration": "3:37",
-          "durationSec": 217,
-          "date": "2025-06-12T03:45:06-07:00",
-          "resolution": "8K",
-          "viewCount": 15968283
-        },
-        {
-          "youtubeLinkID": "iST7U0l4BJE",
-          "title": "Ayudha Pooja 8K Video | Devara | NTR | Saif Ali Khan | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/iST7U0l4BJE/maxresdefault.jpg",
-          "duration": "3:06",
-          "durationSec": 186,
-          "date": "2026-03-20T04:30:44-07:00",
-          "resolution": "8K",
-          "viewCount": 687001
-        },
-        {
-          "youtubeLinkID": "2So45J1dAu4",
-          "title": "Full Video: Daavudi [8K] - దావూదీ | Devara | NTR | Janhvi K | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/2So45J1dAu4/maxresdefault.jpg",
-          "duration": "3:06",
-          "durationSec": 186,
-          "date": "2025-06-25T05:30:06-07:00",
-          "resolution": "8K",
-          "viewCount": 4702149
-        },
-        {
-          "youtubeLinkID": "g44VQxMcFH4",
-          "title": "Full Video: Fear Song | Devara | NTR | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/g44VQxMcFH4/maxresdefault.jpg",
-          "duration": "2:46",
-          "durationSec": 166,
-          "date": "2024-10-29T06:29:07-07:00",
-          "resolution": "4K",
-          "viewCount": 34919799
         }
       ]
     },
@@ -2622,70 +2686,6 @@
           "date": "2025-09-05T07:07:48-07:00",
           "resolution": "4K",
           "viewCount": 9327181
-        }
-      ]
-    },
-    "77715-badrinath": {
-      "tmdbId": 77715,
-      "title": "Badrinath",
-      "originalTitle": "బద్రీనాధ్",
-      "language": "Telugu",
-      "year": 2011,
-      "releaseDate": "2011-06-10",
-      "overview": "Trained by a religious martial arts guru, Badri becomes the protector of Badrinath temple and tries to revive Alakananda's faith in God, unaware of the fact that she has fallen for him.",
-      "genres": [
-        "Romance",
-        "Action",
-        "Drama"
-      ],
-      "runtime": 140,
-      "voteAverage": 3.851,
-      "voteCount": 37,
-      "posterPath": "/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
-      "backdropPath": "/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/w1280/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
-      "youtubePlaylistId": "PLTx4ms3U2FW8",
-      "videos": [
-        {
-          "youtubeLinkID": "o3MdVawcf6g",
-          "title": "Ambadari 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/o3MdVawcf6g/maxresdefault.jpg",
-          "duration": "4:11",
-          "durationSec": 251,
-          "date": "2026-11-23T02:49:57-08:00",
-          "resolution": "8K",
-          "viewCount": 345951
-        },
-        {
-          "youtubeLinkID": "0kSHLMEQm_w",
-          "title": "Chiranjeeva 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | MM Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/0kSHLMEQm_w/maxresdefault.jpg",
-          "duration": "3:24",
-          "durationSec": 204,
-          "date": "2026-12-09T18:30:38-08:00",
-          "resolution": "8K",
-          "viewCount": 211779
-        },
-        {
-          "youtubeLinkID": "bHWE5RrYdrI",
-          "title": "Nadh Nadh Full Video Song | Badrinath | Allu Arjun | Tamannaah | V.V.Vinayak | M.M.Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/bHWE5RrYdrI/maxresdefault.jpg",
-          "duration": "4:55",
-          "durationSec": 295,
-          "date": "2025-03-19T02:30:05-07:00",
-          "resolution": "4K",
-          "viewCount": 7550001
-        },
-        {
-          "youtubeLinkID": "LCX-WVUjR2M",
-          "title": "Nachavura 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/LCX-WVUjR2M/maxresdefault.jpg",
-          "duration": "3:57",
-          "durationSec": 237,
-          "date": "2026-11-28T06:30:39-08:00",
-          "resolution": "8K",
-          "viewCount": 131919
         }
       ]
     },

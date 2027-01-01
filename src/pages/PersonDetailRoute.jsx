@@ -1,12 +1,12 @@
 import React, { useCallback, lazy, Suspense } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { useLibrary } from '../context/LibraryContext';
+import { useLibraryData } from '../context/LibraryContext';
 
 const PersonDetail = lazy(() => import('../components/movies/PersonDetail'));
 
 export default function PersonDetailRoute() {
   const { movieId, personId } = useParams();
-  const { allMovies } = useLibrary();
+  const { allMovies } = useLibraryData();
   const navigate = useNavigate();
   const location = useLocation();
 

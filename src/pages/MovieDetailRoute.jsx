@@ -1,12 +1,13 @@
 import React, { useMemo, useCallback, lazy, Suspense } from 'react';
 import { Link, Outlet, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { useLibrary } from '../context/LibraryContext';
+import { useLibraryData, usePlayerActions } from '../context/LibraryContext';
 
 const MovieDetail = lazy(() => import('../components/movies/MovieDetail'));
 
 export default function MovieDetailRoute() {
   const { movieId } = useParams();
-  const { allMovies, handleVideoSelect } = useLibrary();
+  const { allMovies } = useLibraryData();
+  const { handleVideoSelect } = usePlayerActions();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -50,10 +51,9 @@ export default function MovieDetailRoute() {
       });
       const enrichedVideo = enrich(video);
       const enrichedAlbum = (movie.videos || []).map(enrich);
-      navigate(backTo);
       handleVideoSelect(enrichedVideo, enrichedAlbum);
     },
-    [movie, navigate, backTo, handleVideoSelect],
+    [movie, handleVideoSelect],
   );
 
   if (!movie) {

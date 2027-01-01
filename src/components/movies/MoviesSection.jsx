@@ -2,6 +2,7 @@ import React, { useState, useMemo, useCallback, lazy, Suspense } from 'react';
 import MovieCard from './MovieCard';
 import VideoGrid from '../VideoGrid';
 import Dropdown from '../Dropdown';
+import '../../styles/movies/Movies.css';
 
 const MovieDetail = lazy(() => import('./MovieDetail'));
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback, memo } from 'react';
 import { getPersonDetails, getImageUrl } from '../../services/tmdbApi';
+import '../../styles/singers/Singers.css';
 
 const FALLBACK_POSTER = 'data:image/svg+xml,' + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="450" viewBox="0 0 300 450">

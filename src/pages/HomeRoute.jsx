@@ -1,24 +1,21 @@
 import React, { useCallback } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import HomePage from '../components/home/HomePage';
-import { useLibrary } from '../context/LibraryContext';
+import { useLibraryData, useUserLibrary, usePlayerActions } from '../context/LibraryContext';
 import { FILTER_PARAM_KEYS, buildFilterSearchString } from '../hooks/useVideoFilters';
 import { getSingerSlug } from '../utils/slugs';
 
 export default function HomeRoute() {
+  const { allVideos, moviesData, singersData, isLocal } = useLibraryData();
   const {
-    allVideos,
-    moviesData,
-    singersData,
     favorites,
     ratings,
     tags,
-    isLocal,
-    handleVideoSelect,
     handleToggleFav,
     handleToggleTag,
     handleSetRating,
-  } = useLibrary();
+  } = useUserLibrary();
+  const { handleVideoSelect } = usePlayerActions();
 
   const navigate = useNavigate();
   const location = useLocation();

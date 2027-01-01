@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { getPersonDetails, getPersonImages, getExternalIds, getPersonCredits, getImageUrl } from '../../services/tmdbApi';
+import '../../styles/movies/Movies.css';
 
 export default function PersonDetail({ personId, onClose, moviesData }) {
   const [person, setPerson] = useState(null);

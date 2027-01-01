@@ -11,7 +11,7 @@
   --bg-card: #181818;
   --bg-card-hover: #212121;
   --bg-elevated: #1e1e1e;
-  --bg-modal: rgba(0, 0, 0, 0.85);
+  --bg-modal: rgba(0, 0, 0, 0.55);
 
   /* Text */
   --text-primary: #f1f1f1;
@@ -2624,7 +2624,7 @@ body::-webkit-scrollbar {
 .player-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 1500;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2854,7 +2854,7 @@ body::-webkit-scrollbar {
   -webkit-backdrop-filter: none;
   pointer-events: none;
   padding: 0;
-  z-index: 1000;
+  z-index: 1500;
   animation: none;
 }
 
@@ -4041,4 +4041,37 @@ a.browse-section__back {
 .adv-search-panel__chip--month {
   padding: 5px 12px;
   font-size: 0.75rem;
+}
+
+/* ── Shared Lazy Route Loader ──────────────────────────────── */
+.movie-detail__loader, .movie-detail__empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px;
+  font-size: 0.9rem;
+}
+
+/* ── Progressive Video Grid Footer ─────────────────────────── */
+.video-grid__load-more {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 12px;
+}
+
+.video-grid__load-more-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.video-grid__load-more-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
 }

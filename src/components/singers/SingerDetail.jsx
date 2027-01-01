@@ -1,4 +1,5 @@
 import React, { useEffect, useCallback, useState, useMemo, useRef } from 'react';
+import '../../styles/singers/Singers.css';
 import { buildAppUrl, getSingerSlug } from '../../utils/slugs';
 
 function formatCompactNumber(count) {

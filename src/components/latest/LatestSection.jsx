@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import Dropdown from '../Dropdown';
 import LatestVideoCard from './LatestVideoCard';
+import '../../styles/latest/Latest.css';
 import {
   formatViews,
   formatRelativeDate,

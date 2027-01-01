@@ -13,6 +13,7 @@ export default function ScriptsPage({ onClose, onVideoSelect }) {
   const [showDuplicates, setShowDuplicates] = useState(false);
   const pollRef = useRef(null);
   const logsEndRef = useRef(null);
+  const playlistsLoadedRef = useRef(false);
 
   // Check server status
   const checkServer = useCallback(async () => {
@@ -38,12 +39,38 @@ export default function ScriptsPage({ onClose, onVideoSelect }) {
   }, []);
 
   useEffect(() => {
-    checkServer().then((online) => {
-      if (online) loadPlaylists();
-    });
-    const interval = setInterval(checkServer, 5000);
-    return () => clearInterval(interval);
-  }, [checkServer, loadPlaylists]);
+    let active = true;
+    const poll = async () => {
+      if (document.visibilityState === 'hidden') return;
+      const online = await checkServer();
+      if (active && online && !playlistsLoadedRef.current) {
+        playlistsLoadedRef.current = true;
+        loadPlaylists();
+      }
+    };
+
+    poll();
+
+    const intervalMs = serverOnline ? 5000 : 15000;
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        checkServer();
+      }
+    }, intervalMs);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        checkServer();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      active = false;
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [checkServer, loadPlaylists, serverOnline]);
 
   // Scroll logs to bottom
   useEffect(() => {
@@ -81,7 +108,7 @@ export default function ScriptsPage({ onClose, onVideoSelect }) {
 
       // Poll every 1s
       pollRef.current = setInterval(() => pollJob(data.jobId), 1000);
-    } catch (err) {
+    } catch {
       setError('Failed to start job. Is the API server running?');
     }
   }, [pollJob]);

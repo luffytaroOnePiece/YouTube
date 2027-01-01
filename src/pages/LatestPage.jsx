@@ -1,11 +1,12 @@
 import React, { lazy, Suspense } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { useLibrary } from '../context/LibraryContext';
+import { useLibraryData, usePlayerActions } from '../context/LibraryContext';
 
 const LatestSection = lazy(() => import('../components/latest/LatestSection'));
 
 export default function LatestPage() {
-  const { allVideos, allMovies, allSingers, isLocal, handleVideoSelect } = useLibrary();
+  const { allVideos, allMovies, allSingers, isLocal } = useLibraryData();
+  const { handleVideoSelect } = usePlayerActions();
   const [searchParams] = useSearchParams();
   const searchQuery = searchParams.get('search') || '';
 

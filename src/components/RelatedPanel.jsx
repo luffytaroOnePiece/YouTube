@@ -4,20 +4,20 @@ export default function RelatedPanel({ currentVideo, allVideos, onVideoSelect })
   const relatedVideos = useMemo(() => {
     if (!currentVideo || !allVideos) return [];
 
-    const pool = allVideos.filter(v => v.youtubeLinkID !== currentVideo.youtubeLinkID && v.group === currentVideo.group);
-    const currentMs = currentVideo.date ? new Date(currentVideo.date).getTime() : 0;
+    const currentMs = currentVideo.date ? Date.parse(currentVideo.date) || 0 : 0;
 
     // Prioritize same type (e.g. Romance, Mass) across ALL categories
-    pool.sort((a, b) => {
-      const aType = a.type === currentVideo.type ? 0 : 1;
-      const bType = b.type === currentVideo.type ? 0 : 1;
-      if (aType !== bType) return aType - bType;
-      const aMs = a.date ? new Date(a.date).getTime() : 0;
-      const bMs = b.date ? new Date(b.date).getTime() : 0;
-      return Math.abs(aMs - currentMs) - Math.abs(bMs - currentMs);
-    });
+    const scored = allVideos
+      .filter((v) => v.youtubeLinkID !== currentVideo.youtubeLinkID && v.group === currentVideo.group)
+      .map((v) => ({
+        video: v,
+        typeRank: v.type === currentVideo.type ? 0 : 1,
+        dateDiff: Math.abs((v.date ? Date.parse(v.date) || 0 : 0) - currentMs),
+      }));
 
-    return pool.slice(0, 12);
+    scored.sort((a, b) => a.typeRank - b.typeRank || a.dateDiff - b.dateDiff);
+
+    return scored.slice(0, 12).map((item) => item.video);
   }, [currentVideo, allVideos]);
 
   return (

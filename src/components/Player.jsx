@@ -87,6 +87,12 @@ export default function Player({
     };
   }, []);
 
+  const cancelCountdown = useCallback(() => {
+    if (countdownRef.current) clearInterval(countdownRef.current);
+    countdownRef.current = null;
+    setUpNextCountdown(null);
+  }, []);
+
   // Close on ESC (only when not in fullscreen — browser handles ESC for fullscreen)
   const handleKeyDown = useCallback(
     (e) => {
@@ -102,19 +108,18 @@ export default function Player({
         }
       }
     },
-    [onClose, upNextCountdown]
+    [onClose, upNextCountdown, cancelCountdown]
   );
 
   useEffect(() => {
     document.addEventListener('keydown', handleKeyDown);
+    const prevOverflow = document.body.style.overflow;
     if (!isMiniPlayer) {
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
     }
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
     };
   }, [handleKeyDown, isMiniPlayer]);
 
@@ -123,12 +128,6 @@ export default function Player({
     return () => {
       if (countdownRef.current) clearInterval(countdownRef.current);
     };
-  }, []);
-
-  const cancelCountdown = useCallback(() => {
-    if (countdownRef.current) clearInterval(countdownRef.current);
-    countdownRef.current = null;
-    setUpNextCountdown(null);
   }, []);
 
   const handleVideoEnd = useCallback(() => {
@@ -163,7 +162,7 @@ export default function Player({
       if (levels && levels.length > 0) {
         player.setPlaybackQuality(levels[0]); // highest available
       }
-    } catch (e) { /* ignore */ }
+    } catch { /* ignore */ }
 
     if (wasFullscreenRef.current) {
       // Small delay to let the iframe settle before requesting fullscreen

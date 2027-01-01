@@ -1,11 +1,12 @@
 import React, { useCallback, lazy, Suspense } from 'react';
 import { Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { useLibrary } from '../context/LibraryContext';
+import { useLibraryData, usePlayerActions } from '../context/LibraryContext';
 
 const MoviesSection = lazy(() => import('../components/movies/MoviesSection'));
 
 export default function MoviesPage() {
-  const { moviesData, handleVideoSelect } = useLibrary();
+  const { moviesData } = useLibraryData();
+  const { handleVideoSelect } = usePlayerActions();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();

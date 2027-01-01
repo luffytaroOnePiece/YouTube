@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { useLibrary } from '../context/LibraryContext';
+import { useLibraryData, usePlayerActions } from '../context/LibraryContext';
 import HomeRoute from './HomeRoute';
 
 export default function WatchRoute() {
   const { videoId } = useParams();
-  const { findVideoById, handleVideoSelect } = useLibrary();
+  const { findVideoById } = useLibraryData();
+  const { handleVideoSelect } = usePlayerActions();
   const openedIdRef = useRef(null);
 
   const match = useMemo(() => findVideoById(videoId), [findVideoById, videoId]);

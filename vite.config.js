@@ -8,5 +8,23 @@ export default defineConfig({
   server: {
     host: '127.0.0.1',
     port: 5173
-  }
+  },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'catalog-data',
+              test: /src\/data\/(moviesData|singersData|singers)\.json/,
+            },
+            {
+              name: 'vendor',
+              test: /node_modules\/(react|react-dom|react-router|react-router-dom)\//,
+            },
+          ],
+        },
+      },
+    },
+  },
 })
