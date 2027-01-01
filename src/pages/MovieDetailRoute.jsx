@@ -1,13 +1,15 @@
 import React, { useMemo, useCallback, lazy, Suspense } from 'react';
 import { Link, Outlet, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useLibraryData, usePlayerActions } from '../context/LibraryContext';
+import { useMovie8kUpgrades } from '../hooks/useMovie8kUpgrades';
 
 const MovieDetail = lazy(() => import('../components/movies/MovieDetail'));
 
 export default function MovieDetailRoute() {
   const { movieId } = useParams();
-  const { allMovies } = useLibraryData();
+  const { allMovies, isLocal } = useLibraryData();
   const { handleVideoSelect } = usePlayerActions();
+  const { upgrades, dismissMatch } = useMovie8kUpgrades(allMovies, isLocal);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -16,6 +18,11 @@ export default function MovieDetailRoute() {
   const movie = useMemo(
     () => allMovies.find((m) => String(m.tmdbId) === String(movieId)) || null,
     [allMovies, movieId],
+  );
+
+  const movieUpgrades = useMemo(
+    () => (movie ? upgrades.byMovieId[movie.tmdbId] || [] : []),
+    [movie, upgrades.byMovieId],
   );
 
   const handleClose = useCallback(() => {
@@ -89,6 +96,9 @@ export default function MovieDetailRoute() {
           onVideoSelect={handleMovieVideoSelect}
           onMovieClick={handleMovieClick}
           onPersonSelect={handlePersonSelect}
+          movieUpgrades={movieUpgrades}
+          upgradesBySongId={upgrades.bySongId}
+          onDismissUpgrade={dismissMatch}
         />
       </Suspense>
       <Outlet />

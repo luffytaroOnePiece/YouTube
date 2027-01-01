@@ -8,7 +8,7 @@ const FALLBACK_POSTER = 'data:image/svg+xml,' + encodeURIComponent(`
   <text x="150" y="260" text-anchor="middle" fill="#555" font-family="sans-serif" font-size="12">No Poster</text>
 </svg>`);
 
-function MovieCard({ movie, onClick, index }) {
+function MovieCard({ movie, onClick, index, upgradeCount = 0 }) {
   const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
 
@@ -59,6 +59,16 @@ function MovieCard({ movie, onClick, index }) {
       {/* Language badge */}
       {movie.language && (
         <span className="movie-card__lang-badge">{movie.language}</span>
+      )}
+
+      {/* 8K Upgrade available badge */}
+      {upgradeCount > 0 && (
+        <span
+          className="movie-card__upgrade-badge"
+          title={`${upgradeCount} 8K upgrade${upgradeCount === 1 ? '' : 's'} available from saved channels`}
+        >
+          ↑ {upgradeCount} 8K
+        </span>
       )}
 
       {/* Rating badge */}

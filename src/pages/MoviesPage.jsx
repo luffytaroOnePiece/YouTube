@@ -5,7 +5,7 @@ import { useLibraryData, usePlayerActions } from '../context/LibraryContext';
 const MoviesSection = lazy(() => import('../components/movies/MoviesSection'));
 
 export default function MoviesPage() {
-  const { moviesData } = useLibraryData();
+  const { moviesData, isLocal } = useLibraryData();
   const { handleVideoSelect } = usePlayerActions();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -30,6 +30,7 @@ export default function MoviesPage() {
           onVideoSelect={handleVideoSelect}
           onOpenMovie={handleOpenMovie}
           searchQuery={searchQuery}
+          isLocal={isLocal}
         />
       </Suspense>
       <Outlet />

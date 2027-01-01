@@ -24,13 +24,37 @@ function formatRuntime(minutes) {
   return m > 0 ? `${h}h ${m}m` : `${h}h`;
 }
 
-export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSelect, onMovieClick, onPersonSelect }) {
+export default function MovieDetail({
+  movie,
+  allMovies = [],
+  onClose,
+  onVideoSelect,
+  onMovieClick,
+  onPersonSelect,
+  movieUpgrades = [],
+  upgradesBySongId = {},
+  onDismissUpgrade,
+}) {
   const [activeTab, setActiveTab] = useState('videos');
   const [galleryImages, setGalleryImages] = useState(undefined);
   const [galleryView, setGalleryView] = useState('horizontal'); // 'horizontal' or 'vertical'
   const [fullscreenImage, setFullscreenImage] = useState(null);
   const [castData, setCastData] = useState(undefined);
   const [selectedPersonId, setSelectedPersonId] = useState(null);
+  const [copiedUpgradeId, setCopiedUpgradeId] = useState('');
+
+  const handleCopyUpgrade = useCallback((e, videoId) => {
+    e.stopPropagation();
+    const url = `https://www.youtube.com/watch?v=${videoId}`;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    setCopiedUpgradeId(videoId);
+    setTimeout(() => setCopiedUpgradeId((prev) => (prev === videoId ? '' : prev)), 1800);
+  }, []);
+
+  const handlePlayUpgrade = useCallback((e, match) => {
+    e.stopPropagation();
+    onVideoSelect(match.candidateVideo);
+  }, [onVideoSelect]);
 
   // Lock body scroll
   useEffect(() => {
@@ -274,45 +298,153 @@ export default function MovieDetail({ movie, allMovies = [], onClose, onVideoSel
             <div className="movie-detail__videos-header">
               <span className="movie-detail__videos-title">Videos</span>
               <span className="movie-detail__videos-count">{videos.length}</span>
+              {movieUpgrades.length > 0 && (
+                <span className="movie-detail__upgrade-count">
+                  ↑ {movieUpgrades.length} 8K available
+                </span>
+              )}
               <div className="movie-detail__videos-line" />
             </div>
-            <div className="movie-detail__video-grid">
-              {videos.map((video) => (
-                <div
-                  key={video.youtubeLinkID}
-                  className="movie-detail__video-card"
-                  onClick={() => onVideoSelect(video)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onVideoSelect(video);
-                    }
-                  }}
-                >
-                  <div className="movie-detail__video-thumb-wrap">
-                    <img
-                      className="movie-detail__video-thumb"
-                      src={video.thumbnail ? video.thumbnail.replace('/maxresdefault.jpg', '/hqdefault.jpg') : `https://img.youtube.com/vi/${video.youtubeLinkID}/hqdefault.jpg`}
-                      alt={video.title}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="movie-detail__video-play">
-                      <div className="movie-detail__video-play-icon">
-                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-                      </div>
-                    </div>
-                    {video.duration && (
-                      <span className="movie-detail__video-duration">{video.duration}</span>
-                    )}
-                  </div>
-                  <div className="movie-detail__video-info">
-                    <h4 className="movie-detail__video-title">{video.title}</h4>
-                  </div>
+
+            {movieUpgrades.length > 0 && (
+              <div className="movie-detail__upgrade-banner">
+                <div className="movie-detail__upgrade-banner-title">
+                  8K upgrades detected from your saved channels
                 </div>
-              ))}
+                <div className="movie-detail__upgrade-banner-list">
+                  {movieUpgrades.map((match) => {
+                    const cand = match.candidateVideo;
+                    const ytUrl = `https://www.youtube.com/watch?v=${cand.youtubeLinkID}`;
+                    return (
+                      <div key={match.key} className="movie-detail__upgrade-row">
+                        <div className="movie-detail__upgrade-row-info">
+                          <span className="movies-upgrade-item__res">
+                            {match.originalVideo.resolution || 'SD'} → <strong>8K</strong>
+                          </span>
+                          <span className="movie-detail__upgrade-row-title" title={cand.title}>
+                            {cand.title}
+                          </span>
+                          {cand.channelTitle && (
+                            <span className="movie-detail__upgrade-row-meta">
+                              {cand.channelTitle}
+                              {match.reasons.length > 0 ? ` · ${match.reasons.join(' · ')}` : ''}
+                            </span>
+                          )}
+                        </div>
+                        <div className="movie-detail__upgrade-row-actions">
+                          <button
+                            type="button"
+                            className="movies-upgrade-btn movies-upgrade-btn--primary"
+                            onClick={(e) => handlePlayUpgrade(e, match)}
+                          >
+                            ▶ Play 8K
+                          </button>
+                          <button
+                            type="button"
+                            className="movies-upgrade-btn"
+                            onClick={(e) => handleCopyUpgrade(e, cand.youtubeLinkID)}
+                          >
+                            {copiedUpgradeId === cand.youtubeLinkID ? '✓ Copied' : 'Copy'}
+                          </button>
+                          <a
+                            href={ytUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="movies-upgrade-btn"
+                            onClick={(e) => e.stopPropagation()}
+                            title="Open on YouTube"
+                          >
+                            ↗
+                          </a>
+                          {onDismissUpgrade && (
+                            <button
+                              type="button"
+                              className="movies-upgrade-btn movies-upgrade-btn--ghost"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onDismissUpgrade(match.key);
+                              }}
+                              title="Dismiss"
+                            >
+                              ✕
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div className="movie-detail__video-grid">
+              {videos.map((video) => {
+                const upgrade = upgradesBySongId[video.youtubeLinkID];
+                return (
+                  <div
+                    key={video.youtubeLinkID}
+                    className={`movie-detail__video-card ${upgrade ? 'movie-detail__video-card--has-upgrade' : ''}`}
+                    onClick={() => onVideoSelect(video)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onVideoSelect(video);
+                      }
+                    }}
+                  >
+                    <div className="movie-detail__video-thumb-wrap">
+                      <img
+                        className="movie-detail__video-thumb"
+                        src={video.thumbnail ? video.thumbnail.replace('/maxresdefault.jpg', '/hqdefault.jpg') : `https://img.youtube.com/vi/${video.youtubeLinkID}/hqdefault.jpg`}
+                        alt={video.title}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="movie-detail__video-play">
+                        <div className="movie-detail__video-play-icon">
+                          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                        </div>
+                      </div>
+                      {video.resolution && (
+                        <span className={`movie-detail__video-res ${video.resolution === '8K' ? 'movie-detail__video-res--8k' : ''}`}>
+                          {video.resolution}
+                        </span>
+                      )}
+                      {upgrade && (
+                        <span className="movie-detail__video-upgrade-badge" title={upgrade.candidateVideo.title}>
+                          ↑ 8K Ready
+                        </span>
+                      )}
+                      {video.duration && (
+                        <span className="movie-detail__video-duration">{video.duration}</span>
+                      )}
+                    </div>
+                    <div className="movie-detail__video-info">
+                      <h4 className="movie-detail__video-title">{video.title}</h4>
+                      {upgrade && (
+                        <div className="movie-detail__video-upgrade-actions">
+                          <button
+                            type="button"
+                            className="movie-detail__mini-btn movie-detail__mini-btn--primary"
+                            onClick={(e) => handlePlayUpgrade(e, upgrade)}
+                          >
+                            ▶ Play 8K
+                          </button>
+                          <button
+                            type="button"
+                            className="movie-detail__mini-btn"
+                            onClick={(e) => handleCopyUpgrade(e, upgrade.candidateVideo.youtubeLinkID)}
+                          >
+                            {copiedUpgradeId === upgrade.candidateVideo.youtubeLinkID ? '✓' : 'Copy'}
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
