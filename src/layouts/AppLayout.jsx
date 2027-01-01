@@ -66,7 +66,8 @@ export default function AppLayout() {
     location.pathname.startsWith('/tags') ||
     location.pathname.startsWith('/movies') ||
     location.pathname.startsWith('/singers') ||
-    location.pathname.startsWith('/latest');
+    location.pathname.startsWith('/latest') ||
+    location.pathname.startsWith('/suggestions');
 
   const updateSearch = useCallback(
     (nextValue) => {
@@ -455,6 +456,28 @@ export default function AppLayout() {
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                 </svg>
                 <span>Latest</span>
+              </NavLink>
+
+              <NavLink
+                to="/suggestions"
+                className={({ isActive }) =>
+                  `header__analytics-btn${isActive ? ' header__analytics-btn--active' : ''}`
+                }
+                title="Smart Movie Suggestions (TMDB + 8K/4K)"
+              >
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z" />
+                </svg>
+                <span>Suggest</span>
               </NavLink>
 
               <button

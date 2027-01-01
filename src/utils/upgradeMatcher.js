@@ -118,6 +118,8 @@ const CLEAN_PREFIX_RE = /^(?:full\s+video|official\s+video|video\s+song|full\s+s
 export function normalizeText(str) {
   if (!str) return '';
   return String(str)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/&/g, ' and ')
     .replace(/['’`]/g, '')

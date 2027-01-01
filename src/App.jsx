@@ -10,6 +10,7 @@ import PersonDetailRoute from './pages/PersonDetailRoute';
 import SingersPage from './pages/SingersPage';
 import SingerDetailRoute from './pages/SingerDetailRoute';
 import LatestPage from './pages/LatestPage';
+import SuggestionsPage from './pages/SuggestionsPage';
 import ScriptsRoute from './pages/ScriptsRoute';
 import WatchRoute from './pages/WatchRoute';
 import NotFoundPage from './pages/NotFoundPage';
@@ -38,6 +39,7 @@ function App() {
               <Route path=":singerId" element={<SingerDetailRoute />} />
             </Route>
             <Route path="latest" element={<LatestPage />} />
+            <Route path="suggestions" element={<SuggestionsPage />} />
             <Route path="scripts" element={<ScriptsRoute />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
