@@ -9,11 +9,7 @@
       "year": 2010,
       "releaseDate": "2010-10-01",
       "overview": "Dr. Vaseegaran creates Chitti, a powerful robot in his own image, but it is rejected by the scientific body AIRD due to its lack of human behaviour and emotions. After a lightning strike triggers emotions in Chitti, he begins to develop human-like feelings. However, Chitti falls in love with Dr. Vaseegaran's fiancée, Sana, and turns against his creator, leading to dangerous consequences.",
-      "genres": [
-        "Action",
-        "Science Fiction",
-        "Adventure"
-      ],
+      "genres": ["Action", "Science Fiction", "Adventure"],
       "runtime": 176,
       "voteAverage": 6.581,
       "voteCount": 265,
@@ -73,10 +69,7 @@
       "year": 2014,
       "releaseDate": "2014-01-12",
       "overview": "Satya is given a different face after he suffers burn-related injuries. After being released from the hospital, he deals with the murderer of his lover Deepti. But his new face has given him new foes.",
-      "genres": [
-        "Action",
-        "Thriller"
-      ],
+      "genres": ["Action", "Thriller"],
       "runtime": 166,
       "voteAverage": 6,
       "voteCount": 80,
@@ -156,10 +149,7 @@
       "year": 2014,
       "releaseDate": "2014-04-11",
       "overview": "Ram and Lakshman, aka Lucky, are brothers who are polar opposites in nature. Their mother wishes to see them united.",
-      "genres": [
-        "Comedy",
-        "Action"
-      ],
+      "genres": ["Comedy", "Action"],
       "runtime": 162,
       "voteAverage": 6.826,
       "voteCount": 69,
@@ -239,11 +229,7 @@
       "year": 2016,
       "releaseDate": "2016-10-07",
       "overview": "A committed police officer is on a very dangerous mission to destroy the most corrupt person in the country, Siddharth Abhimanyu.",
-      "genres": [
-        "Crime",
-        "Thriller",
-        "Action"
-      ],
+      "genres": ["Crime", "Thriller", "Action"],
       "runtime": 165,
       "voteAverage": 6.702,
       "voteCount": 42,
@@ -303,11 +289,7 @@
       "year": 2022,
       "releaseDate": "2022-09-08",
       "overview": "The story of Shiva – a young man on the brink of an epic love, with a girl named Isha. But their world is turned upside down when Shiva learns that he has a mysterious connection to the Brahmāstra... and a great power within him that he doesn’t understand just yet - the power of Fire.",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
+      "genres": ["Action", "Adventure", "Fantasy"],
       "runtime": 168,
       "voteAverage": 6.259,
       "voteCount": 203,
@@ -349,71 +331,6 @@
         }
       ]
     },
-    "599925": {
-      "tmdbId": 599925,
-      "title": "Shershaah",
-      "originalTitle": "शेरशाह",
-      "language": "Hindi",
-      "year": 2021,
-      "releaseDate": "2021-08-12",
-      "overview": "Inspired by the life of Captain Vikram Batra (PVC), the film celebrates his bravery, valiant spirit and honors his invaluable sacrifice during the Kargil War of 1999, at the age of 24.",
-      "genres": [
-        "Action",
-        "Drama",
-        "Thriller",
-        "War"
-      ],
-      "runtime": 135,
-      "voteAverage": 7.277,
-      "voteCount": 130,
-      "posterPath": "/zGvFnwoXJKrYnKhoVPytqkqCJ8V.jpg",
-      "backdropPath": "/AguDwIJdqUFEUXlmXyixotE0WnT.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/zGvFnwoXJKrYnKhoVPytqkqCJ8V.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/AguDwIJdqUFEUXlmXyixotE0WnT.jpg",
-      "youtubePlaylistId": "PLNbR7PPS-z2U",
-      "videos": [
-        {
-          "youtubeLinkID": "8zIi3Jq4kuc",
-          "title": "Ranjha 8K/4K Music Video | Kiara Advani | Sidharth Malhotra | Shershaah songs | B Praak | Jasleen R",
-          "thumbnail": "https://img.youtube.com/vi/8zIi3Jq4kuc/maxresdefault.jpg",
-          "duration": "3:41",
-          "durationSec": 221,
-          "date": "2024-10-18T04:40:48-07:00",
-          "resolution": "8K",
-          "viewCount": 3725136
-        },
-        {
-          "youtubeLinkID": "oDkZEay6H6k",
-          "title": "Raataan Lambiyan🌙 - Shershaah|Sidharth-Kiara|Tanishk B| Jubin Nautiyal |Asees|4K ✨",
-          "thumbnail": "https://img.youtube.com/vi/oDkZEay6H6k/maxresdefault.jpg",
-          "duration": "3:51",
-          "durationSec": 231,
-          "date": "2024-03-15T00:36:38-07:00",
-          "resolution": "4K",
-          "viewCount": 7263150
-        },
-        {
-          "youtubeLinkID": "ZoGYpAID4TY",
-          "title": "Mann Bharryaa 2.0 - 4K Music Video | Shershaah | Sidharth Malhotra | Kiara Advani | B Praak | Jaani",
-          "thumbnail": "https://img.youtube.com/vi/ZoGYpAID4TY/maxresdefault.jpg",
-          "duration": "3:44",
-          "durationSec": 224,
-          "date": "2024-07-17T04:33:46-07:00",
-          "resolution": "4K",
-          "viewCount": 26432350
-        },
-        {
-          "youtubeLinkID": "kjuA629s0J0",
-          "title": "Kabhii Tumhhe - 4K Video | Sidharth Malhotra, Kiara Advani | Darshan Raval | Javed-Mohsin |Shershaah",
-          "thumbnail": "https://img.youtube.com/vi/kjuA629s0J0/maxresdefault.jpg",
-          "duration": "2:23",
-          "durationSec": 143,
-          "date": "2024-08-02T06:00:49-07:00",
-          "resolution": "4K",
-          "viewCount": 486819
-        }
-      ]
-    },
     "628241": {
       "tmdbId": 628241,
       "title": "Ala Vaikunthapurramuloo",
@@ -422,12 +339,7 @@
       "year": 2020,
       "releaseDate": "2020-01-12",
       "overview": "After growing up enduring criticism from his father, a young man finds his world shaken upon learning he was switched at birth with a millionaire's son.",
-      "genres": [
-        "Action",
-        "Family",
-        "Comedy",
-        "Drama"
-      ],
+      "genres": ["Action", "Family", "Comedy", "Drama"],
       "runtime": 165,
       "voteAverage": 6.616,
       "voteCount": 125,
@@ -497,10 +409,7 @@
       "year": 2022,
       "releaseDate": "2022-01-21",
       "overview": "Arun and Darshana are first-year engineering students and they fall in love soon after their college begins. And just as how things work generally in teenage, the road ahead isn't too easy for them. Life offers many twists and turns that they least expect.",
-      "genres": [
-        "Romance",
-        "Drama"
-      ],
+      "genres": ["Romance", "Drama"],
       "runtime": 172,
       "voteAverage": 7.185,
       "voteCount": 65,
@@ -590,13 +499,7 @@
       "year": 2020,
       "releaseDate": "2020-02-06",
       "overview": "Advait visits Goa where he meets Sara, a free-spirited girl who lives life unshackled. Opposites attract and all goes well until life turns upside down. Years later, Advait is on a killing spree with cops Aghase and Michael in his way.",
-      "genres": [
-        "Romance",
-        "Action",
-        "Adventure",
-        "Crime",
-        "Thriller"
-      ],
+      "genres": ["Romance", "Action", "Adventure", "Crime", "Thriller"],
       "runtime": 135,
       "voteAverage": 6.918,
       "voteCount": 73,
@@ -646,11 +549,7 @@
       "year": 2022,
       "releaseDate": "2022-06-02",
       "overview": "Amar is assigned to investigate a case of serial killings. When Amar investigates the case, he realizes it is not what it seems to be and following down this path will lead to nothing but war between everyone involved.",
-      "genres": [
-        "Action",
-        "Crime",
-        "Thriller"
-      ],
+      "genres": ["Action", "Crime", "Thriller"],
       "runtime": 174,
       "voteAverage": 7.6,
       "voteCount": 193,
@@ -700,11 +599,7 @@
       "year": 2022,
       "releaseDate": "2022-05-11",
       "overview": "After being conned by the woman he loves, a finance agent arrives in India from the USA to retrieve his money from her father, a powerful MP and industrialist.",
-      "genres": [
-        "Action",
-        "Comedy",
-        "Drama"
-      ],
+      "genres": ["Action", "Comedy", "Drama"],
       "runtime": 162,
       "voteAverage": 5.1,
       "voteCount": 28,
@@ -754,12 +649,7 @@
       "year": 2023,
       "releaseDate": "2023-07-08",
       "overview": "Gym-freak brat Rocky falls in love with Rani, who comes from a well-educated Bengali family. Being from polar opposite worlds, the two decide to switch their families to adjust to each other's cultures and backgrounds and to know if their marriage will survive. Rocky and Rani are trapped in a world where they are united by love but divided by families and the ultimate question is will they fit in?",
-      "genres": [
-        "Comedy",
-        "Drama",
-        "Family",
-        "Romance"
-      ],
+      "genres": ["Comedy", "Drama", "Family", "Romance"],
       "runtime": 178,
       "voteAverage": 6.182,
       "voteCount": 96,
@@ -849,11 +739,7 @@
       "year": 2022,
       "releaseDate": "2022-09-30",
       "overview": "Shiva, a tribal vagabond lives with his mother in hamlet, stays away from the traditional Daivaradhane and Bhoota Kola legacy due to an unforgettable childhood incident. He is happy loafing around with his friends and doing petty jobs for his landlord. When Forest officer Murali enters the scene, it gives a fresh dimension to the man-vs-nature fight. Can Shiva save the forest from Murali? Or is Murali just a dummy bait cast by bigger fish?",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Thriller"
-      ],
+      "genres": ["Action", "Adventure", "Thriller"],
       "runtime": 147,
       "voteAverage": 7.2,
       "voteCount": 154,
@@ -943,11 +829,7 @@
       "year": 2022,
       "releaseDate": "2022-08-05",
       "overview": "Afreen, a rebellious Pakistani student sets ablaze the car of an Indian in London. Angered Afreen returns to Pakistan to ask for money from her grandfather that she has to pay in a month's time as damages. However, she gets to know that he is no more and the only thing he has left for her is a letter-delivering task, written by Ram to Sita. As Afreen sets out to find Ram, there begins her journey of discovering the secret behind the 20-year-old letter.",
-      "genres": [
-        "History",
-        "Romance",
-        "Drama"
-      ],
+      "genres": ["History", "Romance", "Drama"],
       "runtime": 158,
       "voteAverage": 7.829,
       "voteCount": 117,
@@ -1007,13 +889,7 @@
       "year": 2023,
       "releaseDate": "2023-08-10",
       "overview": "Muthuvel Pandian, a retired, stern yet compassionate jailer lives a peaceful life with his family, but trouble knocks his door when his cop son’s tryst with an antique mafia gang goes awry and forces Muthu to step back into a dark world he had voluntarily took a break from.",
-      "genres": [
-        "Action",
-        "Crime",
-        "Thriller",
-        "Comedy",
-        "Adventure"
-      ],
+      "genres": ["Action", "Crime", "Thriller", "Comedy", "Adventure"],
       "runtime": 165,
       "voteAverage": 6.56,
       "voteCount": 133,
@@ -1063,11 +939,7 @@
       "year": 2023,
       "releaseDate": "2023-09-18",
       "overview": "Parthiban, a cafe owner, lives with his family in Himachal Pradesh. Things take an absurd turn for him when he gets in the way of a drug cartel.",
-      "genres": [
-        "Action",
-        "Crime",
-        "Thriller"
-      ],
+      "genres": ["Action", "Crime", "Thriller"],
       "runtime": 163,
       "voteAverage": 6.8,
       "voteCount": 154,
@@ -1107,11 +979,7 @@
       "year": 2026,
       "releaseDate": "2026-01-08",
       "overview": "Seeking his lost grandfather, a young man enters a haunted mansion and awakens a family curse powerful enough to upend both his life and reality.",
-      "genres": [
-        "Fantasy",
-        "Horror",
-        "Comedy"
-      ],
+      "genres": ["Fantasy", "Horror", "Comedy"],
       "runtime": 186,
       "voteAverage": 4.7,
       "voteCount": 40,
@@ -1181,10 +1049,7 @@
       "year": 2026,
       "releaseDate": "2026-06-03",
       "overview": "In a village that doesn't officially exist, a laborer's unmatched athletic talent becomes his weapon to fight for his people's right to be recognized.",
-      "genres": [
-        "Action",
-        "Drama"
-      ],
+      "genres": ["Action", "Drama"],
       "runtime": 189,
       "voteAverage": 5.8,
       "voteCount": 69,
@@ -1244,10 +1109,7 @@
       "year": 2025,
       "releaseDate": "2025-09-24",
       "overview": "Trained to fight in Japan, a man's peaceful life in exile abruptly ends when trouble pulls him back to Mumbai to help those he swore to protect.",
-      "genres": [
-        "Action",
-        "Thriller"
-      ],
+      "genres": ["Action", "Thriller"],
       "runtime": 155,
       "voteAverage": 6,
       "voteCount": 37,
@@ -1337,10 +1199,7 @@
       "year": 2026,
       "releaseDate": "2026-07-02",
       "overview": "When Sita, a highly trained assassin raised in isolation as a super-soldier by a rogue commander, discovers the dark truth about her family and her stolen childhood, she teams up with her long lost sister to take down her creator and his illicit military program.",
-      "genres": [
-        "Action",
-        "Thriller"
-      ],
+      "genres": ["Action", "Thriller"],
       "runtime": 141,
       "voteAverage": 4.8,
       "voteCount": 22,
@@ -1400,11 +1259,7 @@
       "year": 2025,
       "releaseDate": "2025-08-13",
       "overview": "Deva, once living a quiet life, is shaken when his close friend dies under suspicious circumstances. Determined to uncover the truth, he infiltrates a powerful gang operating in the shadows. As he investigates, Deva becomes entangled in a dangerous web of crime, betrayal, and secrets from his own past, forcing him to confront powerful enemies while protecting the ones he loves.",
-      "genres": [
-        "Action",
-        "Thriller",
-        "Crime"
-      ],
+      "genres": ["Action", "Thriller", "Crime"],
       "runtime": 170,
       "voteAverage": 6.153,
       "voteCount": 101,
@@ -1456,49 +1311,6 @@
         }
       ]
     },
-    "1187058": {
-      "tmdbId": 1187058,
-      "title": "Munjya",
-      "originalTitle": "मुंज्या",
-      "language": "Hindi",
-      "year": 2024,
-      "releaseDate": "2024-06-07",
-      "overview": "A young man's visit to his native village unveils a family secret and a vengeful spirit, Munjya, who wants to get married. Now the young man must fight to protect himself and his love from Munjya's clutches leading to a humorously chaotic and terrifying adventure.",
-      "genres": [
-        "Comedy",
-        "Horror"
-      ],
-      "runtime": 121,
-      "voteAverage": 6.163,
-      "voteCount": 43,
-      "posterPath": "/ylYdXu0SM79Qs7vOz6q7mBxanVD.jpg",
-      "backdropPath": "/4Yr1efAiQ55YdV9R7N4WOntpmZ5.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/ylYdXu0SM79Qs7vOz6q7mBxanVD.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/4Yr1efAiQ55YdV9R7N4WOntpmZ5.jpg",
-      "youtubePlaylistId": "PLPO9YUx7R-XA",
-      "videos": [
-        {
-          "youtubeLinkID": "-YGehldC-PA",
-          "title": "Taras - 8K Video | Munjya | Sharvari & Abhay | Sachin-Jigar, Jasmine Sandlas | Amitabh Bhattacharya",
-          "thumbnail": "https://img.youtube.com/vi/-YGehldC-PA/maxresdefault.jpg",
-          "duration": "2:47",
-          "durationSec": 167,
-          "date": "2026-05-14T19:30:01-07:00",
-          "resolution": "8K",
-          "viewCount": 6586099
-        },
-        {
-          "youtubeLinkID": "6d5SS0gS5bU",
-          "title": "Tainu Khabar Nahi - Arijit Singh | Munjya | Sharvari, Abhay Verma| Sachin-Jigar,Amitabh Bhattacharya",
-          "thumbnail": "https://img.youtube.com/vi/6d5SS0gS5bU/maxresdefault.jpg",
-          "duration": "2:39",
-          "durationSec": 159,
-          "date": "2024-06-01T07:30:27-07:00",
-          "resolution": "4K",
-          "viewCount": 204813080
-        }
-      ]
-    },
     "1226354": {
       "tmdbId": 1226354,
       "title": "Param Sundari",
@@ -1507,11 +1319,7 @@
       "year": 2025,
       "releaseDate": "2025-08-29",
       "overview": "In Kerala's picturesque backwaters, a North Indian and South Indian find unexpected love. Their cultural differences spark a hilarious and chaotic romance, full of twists and turns.",
-      "genres": [
-        "Romance",
-        "Drama",
-        "Comedy"
-      ],
+      "genres": ["Romance", "Drama", "Comedy"],
       "runtime": 136,
       "voteAverage": 5.522,
       "voteCount": 23,
@@ -1571,11 +1379,7 @@
       "year": 2024,
       "releaseDate": "2024-08-15",
       "overview": "Just four days before wedding, a fiercely honest Income Tax officer Bachchan’s life takes a dramatic turn when he is reinstated from suspension and tasked with raiding the home of the powerful and ruthless politician Mutyam Jaggaiah.",
-      "genres": [
-        "Action",
-        "Drama",
-        "Romance"
-      ],
+      "genres": ["Action", "Drama", "Romance"],
       "runtime": 160,
       "voteAverage": 3,
       "voteCount": 7,
@@ -1635,11 +1439,7 @@
       "year": 2025,
       "releaseDate": "2025-12-05",
       "overview": "In the early 2000s, an undercover operative infiltrates Karachi's underworld, breaking into its inner circle to dismantle a violent nexus from within.",
-      "genres": [
-        "Action",
-        "Crime",
-        "Thriller"
-      ],
+      "genres": ["Action", "Crime", "Thriller"],
       "runtime": 214,
       "voteAverage": 7.3,
       "voteCount": 353,
@@ -1749,10 +1549,7 @@
       "year": 2026,
       "releaseDate": "2026-09-23",
       "overview": "In 1980s Secunderabad, a marginalized tribe battles discrimination and fights for citizenship under an unexpected leader's guidance, challenging systemic oppression.",
-      "genres": [
-        "Action",
-        "Drama"
-      ],
+      "genres": ["Action", "Drama"],
       "runtime": 170,
       "voteAverage": 4.6,
       "voteCount": 22,
@@ -1802,11 +1599,7 @@
       "year": 2026,
       "releaseDate": "2026-09-25",
       "overview": "A rational urban man defies his ancestral forbidden forest and awakens a divine goddess, only to realise that not only do some powers exist beyond logic but he must rise as the village’s only saviour to protect his people from annihilation.",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Thriller"
-      ],
+      "genres": ["Action", "Adventure", "Thriller"],
       "runtime": 136,
       "voteAverage": 7.909,
       "voteCount": 22,
@@ -1866,12 +1659,7 @@
       "year": 2026,
       "releaseDate": "2026-10-16",
       "overview": "",
-      "genres": [
-        "History",
-        "Action",
-        "Drama",
-        "War"
-      ],
+      "genres": ["History", "Action", "Drama", "War"],
       "runtime": 0,
       "voteAverage": 0,
       "voteCount": 0,
@@ -1901,10 +1689,7 @@
       "year": 2026,
       "releaseDate": "2026-06-19",
       "overview": "A vacation in Sicily forces longtime partners Diya and Kunal to question their love and commitment after they reunite with Diya's old friend Ally.",
-      "genres": [
-        "Romance",
-        "Comedy"
-      ],
+      "genres": ["Romance", "Comedy"],
       "runtime": 150,
       "voteAverage": 5.515,
       "voteCount": 34,
@@ -1974,12 +1759,7 @@
       "year": 2025,
       "releaseDate": "2025-11-26",
       "overview": "A heartfelt tribute to fan culture, the story follows Sagar, an ardent fan whose life, relationships, and identity revolve around his admiration for his cinematic idol, 'Andhra King' Surya Kumar.",
-      "genres": [
-        "Action",
-        "Drama",
-        "Romance",
-        "Family"
-      ],
+      "genres": ["Action", "Drama", "Romance", "Family"],
       "runtime": 166,
       "voteAverage": 5.8,
       "voteCount": 10,
@@ -2019,10 +1799,7 @@
       "year": 2026,
       "releaseDate": "2026-08-14",
       "overview": "Sanjay Vishwanath is an acclaimed professional handgunner in his 40s with a major stake in fame and wealth. When he comes across a woman named Maddy in her 20s, their dynamic poses many issues that they must come to terms with.",
-      "genres": [
-        "Drama",
-        "Romance"
-      ],
+      "genres": ["Drama", "Romance"],
       "runtime": 161,
       "voteAverage": 7.3,
       "voteCount": 15,
@@ -2062,11 +1839,7 @@
       "year": 2026,
       "releaseDate": "2026-07-10",
       "overview": "In a village trapped by generations of bloodshed, a determined young man dares to challenge the traditions fueling an endless cycle of violence.",
-      "genres": [
-        "Action",
-        "Drama",
-        "Romance"
-      ],
+      "genres": ["Action", "Drama", "Romance"],
       "runtime": 156,
       "voteAverage": 5.727,
       "voteCount": 11,
@@ -2126,11 +1899,7 @@
       "year": 2026,
       "releaseDate": "2026-01-11",
       "overview": "National security officer Vara Prasad, protecting his estranged wife and kids from a vengeful ex-cop, sees it as a chance to rebuild their relationship after six years apart.",
-      "genres": [
-        "Action",
-        "Comedy",
-        "Mystery"
-      ],
+      "genres": ["Action", "Comedy", "Mystery"],
       "runtime": 162,
       "voteAverage": 6.2,
       "voteCount": 22,
@@ -2170,11 +1939,7 @@
       "year": 2026,
       "releaseDate": "2026-01-13",
       "overview": "What begins as a casual fling between a married man, Ram a.k.a Satya and Manasa in the middle of an international business trip, balloons into an out-of-the-blue mess when the latter lands in Hyderabad, disrupting Ram’s otherwise stable marriage with Balamani.",
-      "genres": [
-        "Family",
-        "Drama",
-        "Comedy"
-      ],
+      "genres": ["Family", "Drama", "Comedy"],
       "runtime": 142,
       "voteAverage": 3.889,
       "voteCount": 9,
@@ -2224,11 +1989,7 @@
       "year": 2026,
       "releaseDate": "2026-03-18",
       "overview": "As rival gangs, corrupt officials and a ruthless Major Iqbal close in, Hamza's mission for his country spirals into a bloody personal war where the line between patriot and monster disappears in the streets of Lyari.",
-      "genres": [
-        "Action",
-        "Crime",
-        "Thriller"
-      ],
+      "genres": ["Action", "Crime", "Thriller"],
       "runtime": 229,
       "voteAverage": 7.3,
       "voteCount": 159,
@@ -2368,11 +2129,7 @@
       "year": 2011,
       "releaseDate": "2011-06-10",
       "overview": "Trained by a religious martial arts guru, Badri becomes the protector of Badrinath temple and tries to revive Alakananda's faith in God, unaware of the fact that she has fallen for him.",
-      "genres": [
-        "Romance",
-        "Action",
-        "Drama"
-      ],
+      "genres": ["Romance", "Action", "Drama"],
       "runtime": 140,
       "voteAverage": 3.851,
       "voteCount": 37,
@@ -2432,11 +2189,7 @@
       "year": 2025,
       "releaseDate": "2025-08-28",
       "overview": "The story follows Chandra, a mysterious, goth-influenced woman who has just moved to Bangalore and begins working night shifts at a café. Across the road from her apartment live Sunny and Venu, two aimless bachelors. Sunny becomes infatuated with Chandra, observing her odd routines, strange visitors, and reclusive nature. Their dynamic changes when Sunny gets a glimpse of Chandra in her act.",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
+      "genres": ["Action", "Adventure", "Fantasy"],
       "runtime": 151,
       "voteAverage": 7.291,
       "voteCount": 67,
@@ -2506,10 +2259,7 @@
       "year": 2024,
       "releaseDate": "2024-08-15",
       "overview": "Following the events of 'Stree', the town of Chanderi is being haunted again. This time, women are mysteriously abducted by a terrifying headless entity. Once again, it's up to Vicky and friends to save their town and loved ones.",
-      "genres": [
-        "Horror",
-        "Comedy"
-      ],
+      "genres": ["Horror", "Comedy"],
       "runtime": 143,
       "voteAverage": 6.7,
       "voteCount": 102,
@@ -2559,11 +2309,7 @@
       "year": 2023,
       "releaseDate": "2023-12-01",
       "overview": "The hardened son of a powerful industrialist returns home after years abroad and vows to take bloody revenge on those threatening his father's life.",
-      "genres": [
-        "Action",
-        "Crime",
-        "Drama"
-      ],
+      "genres": ["Action", "Crime", "Drama"],
       "runtime": 201,
       "voteAverage": 6.156,
       "voteCount": 208,
@@ -2643,10 +2389,7 @@
       "year": 2024,
       "releaseDate": "2024-09-26",
       "overview": "Devara, a fearless man from a coastal region, embarks on a perilous journey into the treacherous world of the sea to safeguard the lives of his people. Unbeknownst to him, his brother Bhaira is plotting a conspiracy against him. As events unfold, Devara passes on his legacy to his mild-mannered and timid son, Varada.",
-      "genres": [
-        "Action",
-        "Drama"
-      ],
+      "genres": ["Action", "Drama"],
       "runtime": 175,
       "voteAverage": 6.847,
       "voteCount": 225,
@@ -2706,10 +2449,7 @@
       "year": 2018,
       "releaseDate": "2018-02-09",
       "overview": "Aaditya  is an impulsive individual who takes decisions spontaneously and is unafraid to speak his mind. The love of his life Varsha is his extreme opposite — she chooses not to let her emotions control her actions or words. Will these two differing individuals ever make their relationship work?",
-      "genres": [
-        "Comedy",
-        "Romance"
-      ],
+      "genres": ["Comedy", "Romance"],
       "runtime": 146,
       "voteAverage": 7.018,
       "voteCount": 28,
