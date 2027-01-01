@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T06:46:37.329Z",
+  "lastUpdated": "2027-01-01T14:00:29.532Z",
   "movies": {
     "148284": {
       "tmdbId": 148284,
@@ -228,6 +228,59 @@
           "date": "2018-04-20T04:30:01-07:00",
           "resolution": "4K",
           "viewCount": 1223520
+        }
+      ]
+    },
+    "292139": {
+      "tmdbId": 292139,
+      "title": "Power",
+      "originalTitle": "పవర్",
+      "language": "Telugu",
+      "year": 2014,
+      "releaseDate": "2014-09-12",
+      "overview": "Ravi Teja plays a young man desperate to become a police officer, who becomes embroiled in a plot to pose as his lookalike in order to re-capture an infamous thug from rogue cops. The film revolves around two similar looking people, Baldev Sahay - a corrupt ACP in Kolkata and Tirupathi - a person aspiring to become a police officer in Hyderabad. The home minister of Kolkata recruits Tirupathi to play as Baldev to catch a gangster rescued by Baldev. Rest of the story is all about why Baldev became a corrupt cop and how Tirupathi executed the unfinished mission of Baldev.",
+      "genres": [
+        "Action",
+        "Comedy"
+      ],
+      "runtime": 147,
+      "voteAverage": 5.577,
+      "voteCount": 26,
+      "posterPath": "/ss0DcmUNQ6XaBwPfxJA7lktKhCi.jpg",
+      "backdropPath": "/gmaF8Z8A2K3FQJ0ZDBisUEjftJk.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ss0DcmUNQ6XaBwPfxJA7lktKhCi.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/gmaF8Z8A2K3FQJ0ZDBisUEjftJk.jpg",
+      "youtubePlaylistId": "PLVzOIqhi0FP0",
+      "videos": [
+        {
+          "youtubeLinkID": "7X3lMc7WUy4",
+          "title": "Nuvvu Nenu Janta - 8K Video Song | Power | Ravi Teja | Hansika | Regina Cassandra | Thaman S",
+          "thumbnail": "https://img.youtube.com/vi/7X3lMc7WUy4/maxresdefault.jpg",
+          "duration": "3:37",
+          "durationSec": 217,
+          "date": "2026-01-20T20:30:09-08:00",
+          "resolution": "8K",
+          "viewCount": 2645633
+        },
+        {
+          "youtubeLinkID": "KvqGVzobpxI",
+          "title": "Notanki Notanki - 8K Video Song | Power | Raviteja | Hansika | Regina | Thaman S",
+          "thumbnail": "https://img.youtube.com/vi/KvqGVzobpxI/maxresdefault.jpg",
+          "duration": "4:04",
+          "durationSec": 244,
+          "date": "2026-01-24T05:47:07-08:00",
+          "resolution": "8K",
+          "viewCount": 1462182
+        },
+        {
+          "youtubeLinkID": "hxZ7DyopX-o",
+          "title": "Champesinde - 8K Video Song | Power | Ravi Teja | Regina Cassandra | Thaman S",
+          "thumbnail": "https://img.youtube.com/vi/hxZ7DyopX-o/maxresdefault.jpg",
+          "duration": "3:20",
+          "durationSec": 200,
+          "date": "2026-06-05T01:30:31-07:00",
+          "resolution": "8K",
+          "viewCount": 20923
         }
       ]
     },
@@ -2360,217 +2413,6 @@
         }
       ]
     },
-    "811941-devara-part-1": {
-      "tmdbId": 811941,
-      "title": "Devara: Part 1",
-      "originalTitle": "Devara: Part 1",
-      "language": "Telugu",
-      "year": 2024,
-      "releaseDate": "2024-09-26",
-      "overview": "Devara, a fearless man from a coastal region, embarks on a perilous journey into the treacherous world of the sea to safeguard the lives of his people. Unbeknownst to him, his brother Bhaira is plotting a conspiracy against him. As events unfold, Devara passes on his legacy to his mild-mannered and timid son, Varada.",
-      "genres": [
-        "Action",
-        "Drama"
-      ],
-      "runtime": 175,
-      "voteAverage": 6.847,
-      "voteCount": 225,
-      "posterPath": "/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
-      "backdropPath": "/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
-      "youtubePlaylistId": "PLE3PpP0ju53w",
-      "videos": [
-        {
-          "youtubeLinkID": "_0ak7rWPlmU",
-          "title": "Chuttamalle [8K] Video - Devara Part 1 | NTR | Janhvi Kapoor | Anirudh | Shilpa Rao | Koratala Siva",
-          "thumbnail": "https://img.youtube.com/vi/_0ak7rWPlmU/maxresdefault.jpg",
-          "duration": "3:37",
-          "durationSec": 217,
-          "date": "2025-06-12T03:45:06-07:00",
-          "resolution": "8K",
-          "viewCount": 15968283
-        },
-        {
-          "youtubeLinkID": "iST7U0l4BJE",
-          "title": "Ayudha Pooja 8K Video | Devara | NTR | Saif Ali Khan | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/iST7U0l4BJE/maxresdefault.jpg",
-          "duration": "3:06",
-          "durationSec": 186,
-          "date": "2026-03-20T04:30:44-07:00",
-          "resolution": "8K",
-          "viewCount": 687001
-        },
-        {
-          "youtubeLinkID": "2So45J1dAu4",
-          "title": "Full Video: Daavudi [8K] - దావూదీ | Devara | NTR | Janhvi K | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/2So45J1dAu4/maxresdefault.jpg",
-          "duration": "3:06",
-          "durationSec": 186,
-          "date": "2025-06-25T05:30:06-07:00",
-          "resolution": "8K",
-          "viewCount": 4702149
-        },
-        {
-          "youtubeLinkID": "g44VQxMcFH4",
-          "title": "Full Video: Fear Song | Devara | NTR | Koratala Siva | Anirudh Ravichander",
-          "thumbnail": "https://img.youtube.com/vi/g44VQxMcFH4/maxresdefault.jpg",
-          "duration": "2:46",
-          "durationSec": 166,
-          "date": "2024-10-29T06:29:07-07:00",
-          "resolution": "4K",
-          "viewCount": 34919799
-        }
-      ]
-    },
-    "77715-badrinath": {
-      "tmdbId": 77715,
-      "title": "Badrinath",
-      "originalTitle": "బద్రీనాధ్",
-      "language": "Telugu",
-      "year": 2011,
-      "releaseDate": "2011-06-10",
-      "overview": "Trained by a religious martial arts guru, Badri becomes the protector of Badrinath temple and tries to revive Alakananda's faith in God, unaware of the fact that she has fallen for him.",
-      "genres": [
-        "Romance",
-        "Action",
-        "Drama"
-      ],
-      "runtime": 140,
-      "voteAverage": 3.851,
-      "voteCount": 37,
-      "posterPath": "/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
-      "backdropPath": "/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/w1280/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
-      "youtubePlaylistId": "PLTx4ms3U2FW8",
-      "videos": [
-        {
-          "youtubeLinkID": "o3MdVawcf6g",
-          "title": "Ambadari 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/o3MdVawcf6g/maxresdefault.jpg",
-          "duration": "4:11",
-          "durationSec": 251,
-          "date": "2026-11-23T02:49:57-08:00",
-          "resolution": "8K",
-          "viewCount": 345951
-        },
-        {
-          "youtubeLinkID": "0kSHLMEQm_w",
-          "title": "Chiranjeeva 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | MM Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/0kSHLMEQm_w/maxresdefault.jpg",
-          "duration": "3:24",
-          "durationSec": 204,
-          "date": "2026-12-09T18:30:38-08:00",
-          "resolution": "8K",
-          "viewCount": 211779
-        },
-        {
-          "youtubeLinkID": "bHWE5RrYdrI",
-          "title": "Nadh Nadh Full Video Song | Badrinath | Allu Arjun | Tamannaah | V.V.Vinayak | M.M.Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/bHWE5RrYdrI/maxresdefault.jpg",
-          "duration": "4:55",
-          "durationSec": 295,
-          "date": "2025-03-19T02:30:05-07:00",
-          "resolution": "4K",
-          "viewCount": 7550001
-        },
-        {
-          "youtubeLinkID": "LCX-WVUjR2M",
-          "title": "Nachavura 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/LCX-WVUjR2M/maxresdefault.jpg",
-          "duration": "3:57",
-          "durationSec": 237,
-          "date": "2026-11-28T06:30:39-08:00",
-          "resolution": "8K",
-          "viewCount": 131919
-        }
-      ]
-    },
-    "781732-animal": {
-      "tmdbId": 781732,
-      "title": "Animal",
-      "originalTitle": "Animal",
-      "language": "Hindi",
-      "year": 2023,
-      "releaseDate": "2023-12-01",
-      "overview": "The hardened son of a powerful industrialist returns home after years abroad and vows to take bloody revenge on those threatening his father's life.",
-      "genres": [
-        "Action",
-        "Crime",
-        "Drama"
-      ],
-      "runtime": 201,
-      "voteAverage": 6.156,
-      "voteCount": 208,
-      "posterPath": "/hr9rjR3J0xBBKmlJ4n3gHId9ccx.jpg",
-      "backdropPath": "/lprsAHkwMxk2iC6VZxNmV0H7g1t.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/hr9rjR3J0xBBKmlJ4n3gHId9ccx.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/lprsAHkwMxk2iC6VZxNmV0H7g1t.jpg",
-      "youtubePlaylistId": "PLA_2cKlGawhc",
-      "videos": [
-        {
-          "youtubeLinkID": "p93O-umBg98",
-          "title": "Animal: Pehle Bhi Main 8K Video Song | Ranbir Kapoor,Tripti Dimri | Sandeep V | Vishal M | Bhushan K",
-          "thumbnail": "https://img.youtube.com/vi/p93O-umBg98/maxresdefault.jpg",
-          "duration": "4:09",
-          "durationSec": 249,
-          "date": "2025-06-18T05:02:00-07:00",
-          "resolution": "8K",
-          "viewCount": 2885296
-        },
-        {
-          "youtubeLinkID": "8A1XPxaeoZA",
-          "title": "ANIMAL: Saari Duniya Jalaa Denge (Film Version) 8K |Ranbir K,Bobby D,Sandeep,B Praak,Jaani,Bhushan K",
-          "thumbnail": "https://img.youtube.com/vi/8A1XPxaeoZA/maxresdefault.jpg",
-          "duration": "5:46",
-          "durationSec": 346,
-          "date": "2026-08-19T22:30:21-07:00",
-          "resolution": "8K",
-          "viewCount": 2066694
-        },
-        {
-          "youtubeLinkID": "XvRsfPO63jQ",
-          "title": "ANIMAL: Hua Main 8K Full Video | Ranbir Kapoor | Rashmika M | Sandeep V | Raghav,Manoj M | Bhushan K",
-          "thumbnail": "https://img.youtube.com/vi/XvRsfPO63jQ/maxresdefault.jpg",
-          "duration": "4:35",
-          "durationSec": 275,
-          "date": "2025-10-11T04:30:34-07:00",
-          "resolution": "8K",
-          "viewCount": 969301
-        },
-        {
-          "youtubeLinkID": "9W6CSt6-PIU",
-          "title": "Animal: Satranga [8K] - Video | Ranbir K,Rashmika|Sandeep|Arijit,Shreyas,Siddharth-Garima|Bhushan K",
-          "thumbnail": "https://img.youtube.com/vi/9W6CSt6-PIU/maxresdefault.jpg",
-          "duration": "4:31",
-          "durationSec": 271,
-          "date": "2025-06-17T22:30:05-07:00",
-          "resolution": "8K",
-          "viewCount": 1270892
-        },
-        {
-          "youtubeLinkID": "KsEMAXNXnO4",
-          "title": "ANIMAL: ABRAR’S ENTRY - JAMAL KUDU 8K🔥 | Bobby Deol | Ranbir Kapoor | Sandeep Vanga | Bhushan Kumar",
-          "thumbnail": "https://img.youtube.com/vi/KsEMAXNXnO4/maxresdefault.jpg",
-          "duration": "2:13",
-          "durationSec": 133,
-          "date": "2025-10-03T22:30:09-07:00",
-          "resolution": "8K",
-          "viewCount": 1727064
-        },
-        {
-          "youtubeLinkID": "0YxadsmzcEI",
-          "title": "ANIMAL: Kashmir 8K Full Video | Ranbir Kapoor | Rashmika M | Sandeep V | Shreya G,Manan B |Bhushan K",
-          "thumbnail": "https://img.youtube.com/vi/0YxadsmzcEI/maxresdefault.jpg",
-          "duration": "3:37",
-          "durationSec": 217,
-          "date": "2025-12-24T05:27:07-08:00",
-          "resolution": "8K",
-          "viewCount": 90633
-        }
-      ]
-    },
     "1112426-2": {
       "tmdbId": 1112426,
       "title": "Stree 2",
@@ -2698,6 +2540,153 @@
         }
       ]
     },
+    "811941-devara-part-1": {
+      "tmdbId": 811941,
+      "title": "Devara: Part 1",
+      "originalTitle": "Devara: Part 1",
+      "language": "Telugu",
+      "year": 2024,
+      "releaseDate": "2024-09-26",
+      "overview": "Devara, a fearless man from a coastal region, embarks on a perilous journey into the treacherous world of the sea to safeguard the lives of his people. Unbeknownst to him, his brother Bhaira is plotting a conspiracy against him. As events unfold, Devara passes on his legacy to his mild-mannered and timid son, Varada.",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "runtime": 175,
+      "voteAverage": 6.847,
+      "voteCount": 225,
+      "posterPath": "/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
+      "backdropPath": "/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lQfuaXjANoTsdx5iS0gCXlK9D2L.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/hAQnXxOwCjgYcKRgTdYPRC8neqL.jpg",
+      "youtubePlaylistId": "PLE3PpP0ju53w",
+      "videos": [
+        {
+          "youtubeLinkID": "_0ak7rWPlmU",
+          "title": "Chuttamalle [8K] Video - Devara Part 1 | NTR | Janhvi Kapoor | Anirudh | Shilpa Rao | Koratala Siva",
+          "thumbnail": "https://img.youtube.com/vi/_0ak7rWPlmU/maxresdefault.jpg",
+          "duration": "3:37",
+          "durationSec": 217,
+          "date": "2025-06-12T03:45:06-07:00",
+          "resolution": "8K",
+          "viewCount": 15968283
+        },
+        {
+          "youtubeLinkID": "iST7U0l4BJE",
+          "title": "Ayudha Pooja 8K Video | Devara | NTR | Saif Ali Khan | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/iST7U0l4BJE/maxresdefault.jpg",
+          "duration": "3:06",
+          "durationSec": 186,
+          "date": "2026-03-20T04:30:44-07:00",
+          "resolution": "8K",
+          "viewCount": 687001
+        },
+        {
+          "youtubeLinkID": "2So45J1dAu4",
+          "title": "Full Video: Daavudi [8K] - దావూదీ | Devara | NTR | Janhvi K | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/2So45J1dAu4/maxresdefault.jpg",
+          "duration": "3:06",
+          "durationSec": 186,
+          "date": "2025-06-25T05:30:06-07:00",
+          "resolution": "8K",
+          "viewCount": 4702149
+        },
+        {
+          "youtubeLinkID": "g44VQxMcFH4",
+          "title": "Full Video: Fear Song | Devara | NTR | Koratala Siva | Anirudh Ravichander",
+          "thumbnail": "https://img.youtube.com/vi/g44VQxMcFH4/maxresdefault.jpg",
+          "duration": "2:46",
+          "durationSec": 166,
+          "date": "2024-10-29T06:29:07-07:00",
+          "resolution": "4K",
+          "viewCount": 34919799
+        }
+      ]
+    },
+    "781732-animal": {
+      "tmdbId": 781732,
+      "title": "Animal",
+      "originalTitle": "Animal",
+      "language": "Hindi",
+      "year": 2023,
+      "releaseDate": "2023-12-01",
+      "overview": "The hardened son of a powerful industrialist returns home after years abroad and vows to take bloody revenge on those threatening his father's life.",
+      "genres": [
+        "Action",
+        "Crime",
+        "Drama"
+      ],
+      "runtime": 201,
+      "voteAverage": 6.156,
+      "voteCount": 208,
+      "posterPath": "/hr9rjR3J0xBBKmlJ4n3gHId9ccx.jpg",
+      "backdropPath": "/lprsAHkwMxk2iC6VZxNmV0H7g1t.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/hr9rjR3J0xBBKmlJ4n3gHId9ccx.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/lprsAHkwMxk2iC6VZxNmV0H7g1t.jpg",
+      "youtubePlaylistId": "PLA_2cKlGawhc",
+      "videos": [
+        {
+          "youtubeLinkID": "p93O-umBg98",
+          "title": "Animal: Pehle Bhi Main 8K Video Song | Ranbir Kapoor,Tripti Dimri | Sandeep V | Vishal M | Bhushan K",
+          "thumbnail": "https://img.youtube.com/vi/p93O-umBg98/maxresdefault.jpg",
+          "duration": "4:09",
+          "durationSec": 249,
+          "date": "2025-06-18T05:02:00-07:00",
+          "resolution": "8K",
+          "viewCount": 2885296
+        },
+        {
+          "youtubeLinkID": "8A1XPxaeoZA",
+          "title": "ANIMAL: Saari Duniya Jalaa Denge (Film Version) 8K |Ranbir K,Bobby D,Sandeep,B Praak,Jaani,Bhushan K",
+          "thumbnail": "https://img.youtube.com/vi/8A1XPxaeoZA/maxresdefault.jpg",
+          "duration": "5:46",
+          "durationSec": 346,
+          "date": "2026-08-19T22:30:21-07:00",
+          "resolution": "8K",
+          "viewCount": 2066694
+        },
+        {
+          "youtubeLinkID": "XvRsfPO63jQ",
+          "title": "ANIMAL: Hua Main 8K Full Video | Ranbir Kapoor | Rashmika M | Sandeep V | Raghav,Manoj M | Bhushan K",
+          "thumbnail": "https://img.youtube.com/vi/XvRsfPO63jQ/maxresdefault.jpg",
+          "duration": "4:35",
+          "durationSec": 275,
+          "date": "2025-10-11T04:30:34-07:00",
+          "resolution": "8K",
+          "viewCount": 969301
+        },
+        {
+          "youtubeLinkID": "9W6CSt6-PIU",
+          "title": "Animal: Satranga [8K] - Video | Ranbir K,Rashmika|Sandeep|Arijit,Shreyas,Siddharth-Garima|Bhushan K",
+          "thumbnail": "https://img.youtube.com/vi/9W6CSt6-PIU/maxresdefault.jpg",
+          "duration": "4:31",
+          "durationSec": 271,
+          "date": "2025-06-17T22:30:05-07:00",
+          "resolution": "8K",
+          "viewCount": 1270892
+        },
+        {
+          "youtubeLinkID": "KsEMAXNXnO4",
+          "title": "ANIMAL: ABRAR’S ENTRY - JAMAL KUDU 8K🔥 | Bobby Deol | Ranbir Kapoor | Sandeep Vanga | Bhushan Kumar",
+          "thumbnail": "https://img.youtube.com/vi/KsEMAXNXnO4/maxresdefault.jpg",
+          "duration": "2:13",
+          "durationSec": 133,
+          "date": "2025-10-03T22:30:09-07:00",
+          "resolution": "8K",
+          "viewCount": 1727064
+        },
+        {
+          "youtubeLinkID": "0YxadsmzcEI",
+          "title": "ANIMAL: Kashmir 8K Full Video | Ranbir Kapoor | Rashmika M | Sandeep V | Shreya G,Manan B |Bhushan K",
+          "thumbnail": "https://img.youtube.com/vi/0YxadsmzcEI/maxresdefault.jpg",
+          "duration": "3:37",
+          "durationSec": 217,
+          "date": "2025-12-24T05:27:07-08:00",
+          "resolution": "8K",
+          "viewCount": 90633
+        }
+      ]
+    },
     "500527-tholi-prema": {
       "tmdbId": 500527,
       "title": "Tholi Prema",
@@ -2758,6 +2747,70 @@
           "date": "2026-11-21T18:50:04-08:00",
           "resolution": "8K",
           "viewCount": 115975
+        }
+      ]
+    },
+    "77715-badrinath": {
+      "tmdbId": 77715,
+      "title": "Badrinath",
+      "originalTitle": "బద్రీనాధ్",
+      "language": "Telugu",
+      "year": 2011,
+      "releaseDate": "2011-06-10",
+      "overview": "Trained by a religious martial arts guru, Badri becomes the protector of Badrinath temple and tries to revive Alakananda's faith in God, unaware of the fact that she has fallen for him.",
+      "genres": [
+        "Romance",
+        "Action",
+        "Drama"
+      ],
+      "runtime": 140,
+      "voteAverage": 3.851,
+      "voteCount": 37,
+      "posterPath": "/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
+      "backdropPath": "/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
+      "youtubePlaylistId": "PLTx4ms3U2FW8",
+      "videos": [
+        {
+          "youtubeLinkID": "o3MdVawcf6g",
+          "title": "Ambadari 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/o3MdVawcf6g/maxresdefault.jpg",
+          "duration": "4:11",
+          "durationSec": 251,
+          "date": "2026-11-23T02:49:57-08:00",
+          "resolution": "8K",
+          "viewCount": 345951
+        },
+        {
+          "youtubeLinkID": "0kSHLMEQm_w",
+          "title": "Chiranjeeva 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | MM Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/0kSHLMEQm_w/maxresdefault.jpg",
+          "duration": "3:24",
+          "durationSec": 204,
+          "date": "2026-12-09T18:30:38-08:00",
+          "resolution": "8K",
+          "viewCount": 211779
+        },
+        {
+          "youtubeLinkID": "bHWE5RrYdrI",
+          "title": "Nadh Nadh Full Video Song | Badrinath | Allu Arjun | Tamannaah | V.V.Vinayak | M.M.Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/bHWE5RrYdrI/maxresdefault.jpg",
+          "duration": "4:55",
+          "durationSec": 295,
+          "date": "2025-03-19T02:30:05-07:00",
+          "resolution": "4K",
+          "viewCount": 7550001
+        },
+        {
+          "youtubeLinkID": "LCX-WVUjR2M",
+          "title": "Nachavura 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/LCX-WVUjR2M/maxresdefault.jpg",
+          "duration": "3:57",
+          "durationSec": 237,
+          "date": "2026-11-28T06:30:39-08:00",
+          "resolution": "8K",
+          "viewCount": 131919
         }
       ]
     }
