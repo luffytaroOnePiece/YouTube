@@ -46,9 +46,11 @@ export default function SingerDetail({ singer, allSingers = [], onClose, onVideo
     };
   }, []);
 
-  // ESC to close
+  // ESC to close (unless full-screen player is open on top)
   const handleKeyDown = useCallback((e) => {
-    if (e.key === 'Escape') onClose();
+    if (e.key !== 'Escape') return;
+    if (document.querySelector('.player-overlay:not(.mini)')) return;
+    onClose();
   }, [onClose]);
 
   useEffect(() => {

@@ -34,10 +34,9 @@ export default function SingerDetailRoute() {
 
   const handleSingerVideoSelect = useCallback(
     (video, album) => {
-      navigate(backTo);
       handleVideoSelect(video, album);
     },
-    [navigate, backTo, handleVideoSelect],
+    [handleVideoSelect],
   );
 
   if (!singer) {

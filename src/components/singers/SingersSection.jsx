@@ -418,7 +418,6 @@ export default function SingersSection({ singersData, onVideoSelect, onOpenSinge
   }, []);
 
   const handleVideoSelect = useCallback((video, album) => {
-    setSelectedSinger(null);
     onVideoSelect(video, album);
   }, [onVideoSelect]);
 
