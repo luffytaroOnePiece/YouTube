@@ -213,6 +213,11 @@ async function fetchMovies() {
       // Check if we have cached TMDB data and playlist videos
       const cached = existingMovies[tmdbId];
       if (cached && cached.posterPath && cached.videos && cached.videos.length > 0) {
+        if (!entry.YoutubePlaylistId) {
+          console.log(`  💾 CUSTOM ALBUM — ${entry.title} (Preserving ${cached.videos.length} curated videos)`);
+          movies[tmdbId] = { ...cached, language: entry.language || cached.language };
+          return;
+        }
         // Fetch current playlist count to see if we need to refetch
         const currentCount = await fetchPlaylistCount(entry.YoutubePlaylistId);
         

@@ -59,11 +59,11 @@ const ACTOR_ONLY_NAMES = new Set([
 
 // Channel display name -> likely Indian language codes
 const CHANNEL_LANGUAGE_HINTS = [
-  { re: /aditya\s*music|t[- ]?series\s*telugu|lahari\s*music\s*telugu|junglee\s*music\s*telugu|mango\s*music|sithara|geetha\s*arts|sri\s*balaji/i, langs: ['te'] },
-  { re: /think\s*music|saregama\s*tamil|divo\s*music|sun\s*tv|sun\s*pictures|sony\s*music\s*south/i, langs: ['ta', 'te', 'ml', 'kn'] },
-  { re: /saregama\s*south|lahari\s*music\s*india|anand\s*audio/i, langs: ['te', 'ta', 'kn', 'ml'] },
+  { re: /aditya\s*music|t[- ]?series\s*telugu|saregama\s*telugu|lahari\s*music\s*telugu|junglee\s*music\s*telugu|mango\s*music|sithara|geetha\s*arts|sri\s*balaji/i, langs: ['te'] },
+  { re: /t[- ]?series\s*tamil|think\s*music|saregama\s*tamil|divo\s*music|sun\s*tv|sun\s*pictures|sony\s*music\s*south/i, langs: ['ta', 'te', 'ml', 'kn'] },
+  { re: /zee\s*music\s*south|saregama\s*south|lahari\s*music\s*india|anand\s*audio/i, langs: ['te', 'ta', 'kn', 'ml'] },
   { re: /muzik247|manorama\s*music|satyam\s*audios|goodwill/i, langs: ['ml'] },
-  { re: /zee\s*music|t[- ]?series(?!\s*telugu|\s*tamil|\s*malayalam|\s*kannada)|saregama\s*music|sony\s*music\s*india|umusic|universal\s*music|yrf|tips\s*official/i, langs: ['hi'] },
+  { re: /zee\s*music(?!\s*south)|t[- ]?series(?!\s*telugu|\s*tamil|\s*malayalam|\s*kannada|\s*south)|saregama\s*music|sony\s*music\s*india|umusic|universal\s*music|yrf|tips\s*official/i, langs: ['hi'] },
 ];
 
 const LANG_LABEL_WORDS = {
@@ -102,12 +102,30 @@ function collapseSpaces(str) {
 }
 
 /**
+ * Normalize common Romanized Indic vowel-doubling spelling differences:
+ * e.g. "aadarsha kutumbam" <-> "adarsha kutumbam", "baahubali" <-> "bahubali".
+ * Only used for long / multi-word movie titles so short ambiguous words stay strict.
+ */
+function simplifyIndicRoman(str) {
+  return String(str || '')
+    .replace(/aa+/g, 'a')
+    .replace(/ee+/g, 'i')
+    .replace(/oo+/g, 'u')
+    .replace(/ii+/g, 'i')
+    .replace(/uu+/g, 'u')
+    .replace(/([a-z])\1+/g, '$1');
+}
+
+const PREFIX_STOPWORDS = new Set(['the', 'a', 'an', 'of', 'in', 'on', 'to', 'for', 'and', 'my', 'mr', 'mrs', 'dr', 'they', 'we', 'i', 'you', 'no']);
+
+/**
  * Strip subtitle/part clutter to get a distinctive core title for matching:
  * e.g. "Brahmāstra Part One: Shiva" -> "brahmastra"
  *      "Lokah Chapter 1: Chandra"   -> "lokah"
  *      "Pushpa 2: The Rule"         -> "pushpa 2"
+ *      "Aadarsha Kutumbam House No 47" -> "aadarsha kutumbam"
  */
-function extractCoreTitle(rawTitle) {
+export function extractCoreTitle(rawTitle) {
   let t = String(rawTitle || '').trim();
   if (!t) return '';
   // Drop subtitles after colon when left side is distinctive
@@ -115,42 +133,104 @@ function extractCoreTitle(rawTitle) {
     const left = t.split(':')[0].trim();
     if (normalizeText(left).length >= 5) t = left;
   }
-  // Drop "Part One / Part 1 / Chapter 1 / Vol 1 / The Rule"
+  // Drop "Part One / Part 1 / Chapter 1 / Vol 1 / House No 47 / No. 47"
   t = t
     .replace(/\b(?:part|chapter|vol(?:ume)?)\s+(?:\d+|one|two|three|four|i{1,3}|iv)\b.*$/i, '')
+    .replace(/\b(?:house\s+no\.?|h\.?\s*no\.?|flat\s+no\.?)\s*\d+.*$/i, '')
     .replace(/\s*\([^)]*\)\s*/g, ' ')
     .trim();
   const norm = normalizeText(t);
   return norm.length >= 4 ? norm : '';
 }
 
-function getTitleVariants(movie) {
-  const variants = new Map(); // norm -> { norm, isCore, isSingle, collapsed }
+/**
+ * Extract a shorter distinctive title for YouTube search queries so long
+ * multi-word titles (like "Aadarsha Kutumbam House No 47") still catch songs
+ * that omit the subtitle/house number or spell it slightly differently.
+ */
+export function extractDistinctiveSearchTitle(rawTitle) {
+  const raw = String(rawTitle || '').trim();
+  if (!raw) return '';
+  const core = extractCoreTitle(raw);
+  const words = (core || normalizeText(raw)).split(' ').filter(Boolean);
+  if (words.length >= 4) {
+    const prefix2 = words.slice(0, 2);
+    if (
+      prefix2.every((w) => !PREFIX_STOPWORDS.has(w)) &&
+      prefix2.join(' ').length >= 10
+    ) {
+      return prefix2.join(' ');
+    }
+    const prefix3 = words.slice(0, 3);
+    if (prefix3.join(' ').length >= 10) {
+      return prefix3.join(' ');
+    }
+  }
+  return core && core.length >= 5 ? core : raw;
+}
+
+function getTitleVariants(movie, { allowAmbiguousExact = false } = {}) {
+  const variants = new Map(); // norm -> { norm, isCore, isSingle, isAmbiguous, collapsed, indic }
   const add = (raw, isCore = false) => {
     const clean = normalizeText(raw);
-    if (!clean || clean.length < 3) return;
+    if (!clean || clean.length < 2) return;
     const isSingle = !clean.includes(' ');
-    if (isSingle && (clean.length < 4 || AMBIGUOUS_SINGLE_WORDS.has(clean))) return;
+    const isAmbiguous = isSingle && (clean.length < 6 || AMBIGUOUS_SINGLE_WORDS.has(clean));
+    if (isSingle && (clean.length < 4 || AMBIGUOUS_SINGLE_WORDS.has(clean)) && !allowAmbiguousExact) {
+      return;
+    }
+    if (isSingle && clean.length < 3) return;
+    const allowIndic = !isAmbiguous && (!isSingle || clean.length >= 7);
     if (!variants.has(clean)) {
       variants.set(clean, {
         norm: clean,
         isCore,
         isSingle,
+        isAmbiguous,
         collapsed: collapseSpaces(clean),
+        indic: allowIndic ? simplifyIndicRoman(clean) : '',
       });
     }
     // Also add variant without leading "the " (e.g. "The Rajasaab" -> "rajasaab")
     if (clean.startsWith('the ')) {
       const noThe = clean.slice(4).trim();
-      if (noThe.length >= 4 && (!AMBIGUOUS_SINGLE_WORDS.has(noThe) || noThe.includes(' '))) {
+      const noTheSingle = !noThe.includes(' ');
+      const noTheAmbig = noTheSingle && (noThe.length < 6 || AMBIGUOUS_SINGLE_WORDS.has(noThe));
+      if (
+        noThe.length >= 3 &&
+        (allowAmbiguousExact || (!noTheAmbig && noThe.length >= 4) || !noTheSingle)
+      ) {
         if (!variants.has(noThe)) {
           variants.set(noThe, {
             norm: noThe,
             isCore: true,
-            isSingle: !noThe.includes(' '),
+            isSingle: noTheSingle,
+            isAmbiguous: noTheAmbig,
             collapsed: collapseSpaces(noThe),
+            indic: !noTheAmbig && (!noTheSingle || noThe.length >= 7) ? simplifyIndicRoman(noThe) : '',
           });
         }
+      }
+    }
+    // For long multi-word titles (4+ words), also add the distinctive 2-word prefix
+    // (e.g. "Aadarsha Kutumbam House No 47" -> "aadarsha kutumbam")
+    const words = clean.split(' ');
+    if (words.length >= 4) {
+      const p2 = words.slice(0, 2);
+      const p2Str = p2.join(' ');
+      if (
+        p2Str.length >= 10 &&
+        p2.every((w) => !PREFIX_STOPWORDS.has(w) && !AMBIGUOUS_SINGLE_WORDS.has(w)) &&
+        !variants.has(p2Str)
+      ) {
+        variants.set(p2Str, {
+          norm: p2Str,
+          isCore: true,
+          isSingle: false,
+          isAmbiguous: false,
+          collapsed: collapseSpaces(p2Str),
+          indic: simplifyIndicRoman(p2Str),
+        });
       }
     }
   };
@@ -169,6 +249,15 @@ function getTitleVariants(movie) {
   }
 
   return Array.from(variants.values());
+}
+
+function getDashPartsNorm(rawTitle = '') {
+  const firstSeg = String(rawTitle || '').split('|')[0] || '';
+  const parts = firstSeg.split(/\s+[-–—:]\s+/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length < 2) return [];
+  return parts
+    .map((p) => normalizeText(cleanMovieSegment(p)))
+    .filter(Boolean);
 }
 
 /**
@@ -300,9 +389,29 @@ export function extractMovieNameFromVideoTitle(title = '') {
 /**
  * Evaluate how strongly a single YouTube video matches a movie's title variants.
  */
-function scoreVideoAgainstMovie(cand, movie) {
+function hasLanguageConflict(cand, targetLangCode) {
+  if (!targetLangCode) return false;
+  if (cand.titleLang && cand.titleLang !== targetLangCode) return true;
+  if (!cand.titleLang && cand.channelLangs.length > 0 && !cand.channelLangs.includes(targetLangCode)) {
+    return true;
+  }
+  return false;
+}
+
+function scoreVideoAgainstMovie(cand, movie, { strictLanguage = false } = {}) {
   const variants = movie._variants || getTitleVariants(movie);
   if (variants.length === 0) return null;
+
+  // Hard reject explicit language conflicts in strict album-builder mode
+  if (strictLanguage && hasLanguageConflict(cand, movie.languageCode)) {
+    return null;
+  }
+
+  // Hard reject uploads published long before the movie's release year
+  // (allow up to 2 years early because Indian movies often drop singles/promos ahead of release)
+  if (movie.year && cand.pubYear && cand.pubYear < movie.year - 2) {
+    if (strictLanguage) return null;
+  }
 
   let bestScore = 0;
   let bestReason = '';
@@ -311,30 +420,71 @@ function scoreVideoAgainstMovie(cand, movie) {
   for (const variant of variants) {
     const paddedNorm = ` ${cand.norm} `;
     const paddedCollapsed = ` ${cand.collapsed} `;
+    const candIndic = cand.indic || simplifyIndicRoman(cand.norm);
+    const paddedIndic = ` ${candIndic} `;
     const phraseHit = paddedNorm.includes(` ${variant.norm} `);
+    const indicHit =
+      !phraseHit &&
+      Boolean(variant.indic) &&
+      variant.indic.length >= 7 &&
+      paddedIndic.includes(` ${variant.indic} `);
     const collapsedHit =
       variant.collapsed.length >= 6 &&
       !phraseHit &&
-      cand.collapsed.includes(variant.collapsed);
+      !indicHit &&
+      (cand.collapsed.includes(variant.collapsed) ||
+        (Boolean(variant.indic) &&
+          collapseSpaces(candIndic).includes(collapseSpaces(variant.indic))));
 
-    if (!phraseHit && !collapsedHit) continue;
+    if (!phraseHit && !indicHit && !collapsedHit) continue;
 
     // Check if the variant matches a dedicated `|` segment (highest precision!)
     const isExactSegment = cand.cleanedSegmentsNorm.some(
-      (seg) => seg === variant.norm || (variant.collapsed.length >= 6 && collapseSpaces(seg) === variant.collapsed),
+      (seg) =>
+        seg === variant.norm ||
+        (Boolean(variant.indic) && simplifyIndicRoman(seg) === variant.indic) ||
+        (variant.collapsed.length >= 6 && collapseSpaces(seg) === variant.collapsed),
     );
+    const isDashExact =
+      !isExactSegment &&
+      (cand.dashPartsNorm || []).some(
+        (part) =>
+          part === variant.norm ||
+          (Boolean(variant.indic) && simplifyIndicRoman(part) === variant.indic),
+      );
+
     const isInShortSegment =
       !isExactSegment &&
+      !isDashExact &&
+      !variant.isSingle &&
       cand.cleanedSegmentsNorm.some((seg) => {
         const words = seg.split(' ');
-        return words.length <= 3 && ` ${seg} `.includes(` ${variant.norm} `);
+        return (
+          words.length <= 5 &&
+          (` ${seg} `.includes(` ${variant.norm} `) ||
+            (Boolean(variant.indic) &&
+              ` ${simplifyIndicRoman(seg)} `.includes(` ${variant.indic} `)))
+        );
       });
 
-    // Guard against weak single-word hits outside dedicated segments
-    if (variant.isSingle && !isExactSegment && !isInShortSegment) {
+    // Ambiguous / short single-word titles (e.g. "King", "War", "Alpha", "Love", "RRR")
+    // MUST match a dedicated `|` segment or exact dash title — NEVER a substring of
+    // another movie name like "Andhra King Taluka" or "The Lion King"!
+    if (variant.isAmbiguous && !isExactSegment && !isDashExact) {
+      continue;
+    }
+
+    // Even longer single-word titles must match an exact segment, dash title, or sit
+    // carefully without colliding inside another movie's title segment
+    if (variant.isSingle && !isExactSegment && !isDashExact) {
       if (variant.norm.length < 6) continue;
-      // Even 6+ char single words must sit in a movie-like slot or near the song word
       if (!paddedCollapsed.includes(variant.collapsed) && !cand.hasSongWord) continue;
+      // Reject when another `|` segment contains extra words around the single word
+      // (likely a different movie title, e.g. "Super <Title> Express")
+      const inLongerMovieSeg = cand.cleanedSegmentsNorm.some(
+        (seg) => seg !== variant.norm && seg.split(' ').length >= 2 && seg.split(' ').length <= 4 && ` ${seg} `.includes(` ${variant.norm} `),
+      );
+      if (inLongerMovieSeg && !isExactSegment) continue;
     }
 
     let score = variant.isCore ? 38 : 50;
@@ -344,9 +494,16 @@ function scoreVideoAgainstMovie(cand, movie) {
       score += 34;
       reason = 'Exact segment';
       exactSeg = true;
+    } else if (isDashExact) {
+      score += 28;
+      reason = 'Exact title';
+      exactSeg = true;
     } else if (isInShortSegment) {
       score += 20;
-      reason = 'Movie slot';
+      reason = indicHit ? 'Spelling match' : 'Movie slot';
+    } else if (indicHit) {
+      score += 18;
+      reason = 'Spelling match';
     } else if (collapsedHit) {
       score += 12;
       reason = 'Compact match';
@@ -360,20 +517,19 @@ function scoreVideoAgainstMovie(cand, movie) {
         score += 16;
       } else if (cand.titleLang && cand.titleLang !== movie.languageCode) {
         // Explicit conflicting language tag in video title (e.g. "(Hindi)" on a Tamil movie)
-        score -= 26;
+        score -= 36;
       } else if (cand.channelLangs.length > 0) {
         if (cand.channelLangs.includes(movie.languageCode)) {
           score += 12;
-        } else if (!cand.channelLangs.includes('hi') || movie.languageCode !== 'te') {
-          score -= 10;
+        } else {
+          score -= 28;
         }
       }
     }
 
-    // Release year sanity check: reject uploads published >18 months BEFORE an upcoming/new movie?
-    // (No — teasers don't exist, and remasters happen AFTER release; only guard if a 2026 movie matches a 2015 upload)
+    // Release year sanity check
     if (movie.year && cand.pubYear) {
-      if (cand.pubYear < movie.year - 1) {
+      if (cand.pubYear < movie.year - 2) {
         score -= 40;
       }
     }
@@ -630,6 +786,7 @@ export function buildMovieSuggestions({
       norm,
       collapsed: collapseSpaces(norm),
       cleanedSegmentsNorm,
+      dashPartsNorm: getDashPartsNorm(v.title),
       hasSongWord: SONG_INDICATOR_RE.test(v.title || ''),
       channelLangs: inferLanguagesFromChannel(v.channelTitle || ''),
       titleLang: inferLanguageFromTitle(v.title || ''),
@@ -773,4 +930,210 @@ export function buildMovieConfigSnippet(movie) {
     null,
     2,
   );
+}
+
+const LANG_CODE_FROM_NAME = {
+  telugu: 'te',
+  hindi: 'hi',
+  tamil: 'ta',
+  malayalam: 'ml',
+  kannada: 'kn',
+};
+
+/**
+ * Score & deduplicate 8K/4K song candidates from listed channels for an explicitly
+ * searched movie album. Strictly enforces exact-segment matching for ambiguous/short
+ * single-word titles (e.g. "King" will NOT match "Andhra King Taluka") and language
+ * consistency so wrong-movie / wrong-language uploads never pollute an album.
+ */
+export function matchAlbumVideosForMovie({
+  movie,
+  movieQuery = '',
+  preferredLanguage = '',
+  channelVideos = [],
+  youtubeVideos = [],
+  libraryVideos = [],
+  libraryIdSet = new Set(),
+  allowedChannelIds = null,
+  allowPendingResolution = false,
+} = {}) {
+  const langNameKey = String(preferredLanguage || movie?.language || '').toLowerCase().trim();
+  const resolvedLangCode =
+    movie?.languageCode ||
+    LANG_CODE_FROM_NAME[langNameKey] ||
+    (INDIAN_LANG_CODES.has(langNameKey) ? langNameKey : '');
+
+  const effectiveMovie = movie
+    ? { ...movie, languageCode: resolvedLangCode }
+    : {
+        title: String(movieQuery || '').trim(),
+        originalTitle: '',
+        languageCode: resolvedLangCode,
+        year: null,
+      };
+
+  // Allow short/ambiguous titles (like "King", "RRR", "War") ONLY with exact segment/dash match
+  const variants = getTitleVariants(effectiveMovie, { allowAmbiguousExact: true });
+  const rawQueryNorm = normalizeText(movieQuery);
+  if (rawQueryNorm && rawQueryNorm.length >= 3 && !variants.some((v) => v.norm === rawQueryNorm)) {
+    const isSingle = !rawQueryNorm.includes(' ');
+    const isAmbiguous = isSingle && (rawQueryNorm.length < 6 || AMBIGUOUS_SINGLE_WORDS.has(rawQueryNorm));
+    variants.push({
+      norm: rawQueryNorm,
+      isCore: false,
+      isSingle,
+      isAmbiguous,
+      collapsed: collapseSpaces(rawQueryNorm),
+      indic: !isAmbiguous && (!isSingle || rawQueryNorm.length >= 7) ? simplifyIndicRoman(rawQueryNorm) : '',
+    });
+  }
+
+  const movieWithVariants = { ...effectiveMovie, _variants: variants };
+  const merged = new Map();
+  const restrictChannels = allowedChannelIds instanceof Set && allowedChannelIds.size > 0;
+
+  const upsert = (video, sourceLabel) => {
+    const id = video?.youtubeLinkID;
+    if (!id) return;
+    if (!allowPendingResolution && video.resolution !== '8K' && video.resolution !== '4K') return;
+    if (restrictChannels && (!video.channelId || !allowedChannelIds.has(video.channelId))) {
+      return;
+    }
+
+    const existing = merged.get(id);
+    if (existing) {
+      const nextSources = new Set(existing.sources);
+      nextSources.add(sourceLabel);
+      existing.sources = Array.from(nextSources);
+      if (!existing.duration && video.duration) existing.duration = video.duration;
+      if (!existing.durationSec && video.durationSec) existing.durationSec = video.durationSec;
+      if (!existing.viewCount && video.viewCount) existing.viewCount = video.viewCount;
+      if (!existing.channelTitle && video.channelTitle) existing.channelTitle = video.channelTitle;
+      if (!existing.date && video.date) existing.date = video.date;
+      return;
+    }
+
+    merged.set(id, {
+      ...video,
+      sources: [sourceLabel],
+      inLibrary: libraryIdSet.has(id) || sourceLabel === 'library',
+    });
+  };
+
+  for (const v of youtubeVideos || []) upsert(v, 'youtube');
+  for (const v of channelVideos || []) upsert(v, 'channel');
+  for (const v of libraryVideos || []) upsert(v, 'library');
+
+  const results = [];
+
+  for (const video of merged.values()) {
+    const title = String(video.title || '');
+    const norm = normalizeText(title);
+    if (!norm) continue;
+
+    const isNonSong = NON_SONG_RE.test(title);
+    const hasLongDuration = (video.durationSec || 0) > 900;
+    const rawSegments = title.split('|');
+    const cleanedSegmentsNorm = rawSegments
+      .map((s) => normalizeText(cleanMovieSegment(s)))
+      .filter(Boolean);
+
+    const cand = {
+      video,
+      norm,
+      collapsed: collapseSpaces(norm),
+      indic: simplifyIndicRoman(norm),
+      cleanedSegmentsNorm,
+      dashPartsNorm: getDashPartsNorm(title),
+      hasSongWord: SONG_INDICATOR_RE.test(title),
+      channelLangs: inferLanguagesFromChannel(video.channelTitle || ''),
+      titleLang: inferLanguageFromTitle(title),
+      pubYear: video.date ? new Date(video.date).getUTCFullYear() : null,
+      inLibrary: video.inLibrary,
+    };
+
+    const strictHit = scoreVideoAgainstMovie(cand, movieWithVariants, {
+      strictLanguage: Boolean(resolvedLangCode),
+    });
+    if (!strictHit) continue;
+
+    let matchScore = strictHit.score;
+    if (video.resolution === '8K') matchScore += 6;
+    else if (video.resolution === '4K') matchScore += 3;
+
+    results.push({
+      ...video,
+      matchScore,
+      matchReason: strictHit.reason,
+      isStrongMatch: strictHit.exactSeg || strictHit.score >= 70,
+      isNonSong: isNonSong || hasLongDuration,
+      source: video.sources.includes('channel')
+        ? video.sources.includes('youtube')
+          ? 'both'
+          : 'channel'
+        : video.sources.includes('library')
+          ? 'library'
+          : 'youtube',
+    });
+  }
+
+  results.sort((a, b) => {
+    if (a.isNonSong !== b.isNonSong) return a.isNonSong ? 1 : -1;
+    if (a.isStrongMatch !== b.isStrongMatch) return a.isStrongMatch ? -1 : 1;
+    const rank = (r) => (r === '8K' ? 0 : r === '4K' ? 1 : 2);
+    if (rank(a.resolution) !== rank(b.resolution)) return rank(a.resolution) - rank(b.resolution);
+    if ((b.matchScore || 0) !== (a.matchScore || 0)) return (b.matchScore || 0) - (a.matchScore || 0);
+    return (Number(b.viewCount) || 0) - (Number(a.viewCount) || 0);
+  });
+
+  return results;
+}
+
+/**
+ * Build a `moviesData.json`-compatible album payload from a selected movie + videos.
+ */
+export function buildMovieAlbumPayload(movie, videos = [], fallbackTitle = '') {
+  const title = movie?.title || String(fallbackTitle || '').trim() || 'Untitled Movie';
+  const slugKey = normalizeText(title).replace(/\s+/g, '-') || `custom-${Date.now()}`;
+  const tmdbId = movie?.tmdbId ? Number(movie.tmdbId) : null;
+  const key = tmdbId ? String(tmdbId) : `custom-${slugKey}`;
+
+  const cleanVideos = (videos || []).map((v) => ({
+    youtubeLinkID: v.youtubeLinkID,
+    title: v.title || 'Untitled',
+    thumbnail:
+      v.thumbnail || `https://img.youtube.com/vi/${v.youtubeLinkID}/maxresdefault.jpg`,
+    duration: v.duration || '',
+    durationSec: Number(v.durationSec || 0),
+    date: v.date || '',
+    resolution: v.resolution || '',
+    viewCount: Number(v.viewCount || 0),
+  }));
+
+  return {
+    key,
+    movie: {
+      tmdbId: tmdbId || key,
+      title,
+      originalTitle: movie?.originalTitle || title,
+      language: movie?.language || '',
+      year: movie?.year || null,
+      releaseDate: movie?.releaseDate || '',
+      overview: movie?.overview || '',
+      genres: Array.isArray(movie?.genres) ? movie.genres : [],
+      runtime: Number(movie?.runtime || 0),
+      voteAverage: Number(movie?.voteAverage || 0),
+      voteCount: Number(movie?.voteCount || 0),
+      posterPath: movie?.posterPath || '',
+      backdropPath: movie?.backdropPath || '',
+      posterUrl: movie?.posterPath
+        ? `https://image.tmdb.org/t/p/w500${movie.posterPath}`
+        : movie?.posterUrl || null,
+      backdropUrl: movie?.backdropPath
+        ? `https://image.tmdb.org/t/p/w1280${movie.backdropPath}`
+        : movie?.backdropUrl || null,
+      youtubePlaylistId: '',
+      videos: cleanVideos,
+    },
+  };
 }

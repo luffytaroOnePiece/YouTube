@@ -247,6 +247,59 @@ app.post('/api/channels', (req, res) => {
   }
 });
 
+// POST /api/movies/album — save a custom-built 8K/4K movie album to movies.json & moviesData.json
+app.post('/api/movies/album', (req, res) => {
+  try {
+    const { key, movie } = req.body || {};
+    const movieKey = String(key || movie?.tmdbId || '').trim();
+    if (!movieKey || !movie || !movie.title || !Array.isArray(movie.videos)) {
+      return res.status(400).json({ error: 'Provide { key, movie: { title, videos[] } }' });
+    }
+
+    const moviesConfigFile = path.join(__dirname, '../src/data/movies.json');
+    const moviesDataFile = path.join(__dirname, '../src/data/moviesData.json');
+
+    let moviesConfig = {};
+    if (fs.existsSync(moviesConfigFile)) {
+      moviesConfig = JSON.parse(fs.readFileSync(moviesConfigFile, 'utf-8'));
+    }
+
+    let moviesData = { lastUpdated: new Date().toISOString(), movies: {} };
+    if (fs.existsSync(moviesDataFile)) {
+      moviesData = JSON.parse(fs.readFileSync(moviesDataFile, 'utf-8'));
+      if (!moviesData.movies || typeof moviesData.movies !== 'object') {
+        moviesData.movies = {};
+      }
+    }
+
+    const existingConfig = moviesConfig[movieKey] || {};
+    moviesConfig[movieKey] = {
+      title: movie.title,
+      YoutubePlaylistId: existingConfig.YoutubePlaylistId || movie.youtubePlaylistId || '',
+      language: movie.language || existingConfig.language || 'Telugu',
+    };
+
+    const existingMovie = moviesData.movies[movieKey] || {};
+    moviesData.movies[movieKey] = {
+      ...existingMovie,
+      ...movie,
+      youtubePlaylistId: existingMovie.youtubePlaylistId || movie.youtubePlaylistId || '',
+    };
+    moviesData.lastUpdated = new Date().toISOString();
+
+    fs.writeFileSync(moviesConfigFile, JSON.stringify(moviesConfig, null, 2), 'utf-8');
+    fs.writeFileSync(moviesDataFile, JSON.stringify(moviesData, null, 2), 'utf-8');
+
+    res.json({
+      ok: true,
+      key: movieKey,
+      videoCount: movie.videos.length,
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`\n🚀 YouTube Library API running at http://localhost:${PORT}`);
@@ -259,5 +312,6 @@ app.listen(PORT, () => {
   console.log(`   POST /api/tags       — Create/toggle tags`);
   console.log(`   POST /api/tags/delete — Delete a tag`);
   console.log(`   POST /api/ratings    — Set rating for a video`);
-  console.log(`   GET/POST /api/channels — Manage tracked channels\n`);
+  console.log(`   GET/POST /api/channels — Manage tracked channels`);
+  console.log(`   POST /api/movies/album — Save built 8K/4K movie album\n`);
 });

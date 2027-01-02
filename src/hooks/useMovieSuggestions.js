@@ -437,6 +437,7 @@ export function useMovieSuggestions({
     scanMeta,
     hasApiKey: hasYoutubeApiKey(),
     hasTmdb: hasTmdbToken(),
+    channelVideos: channelScan?.videos || [],
     scanChannels,
     dismissMovie,
     resetDismissed,

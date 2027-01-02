@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T14:00:29.532Z",
+  "lastUpdated": "2027-01-02T09:47:26.042Z",
   "movies": {
     "148284": {
       "tmdbId": 148284,
@@ -1680,6 +1680,70 @@
         }
       ]
     },
+    "1234139": {
+      "tmdbId": 1234139,
+      "title": "Jailer 2",
+      "originalTitle": "ஜெயிலர் 2",
+      "language": "Tamil",
+      "year": 2026,
+      "releaseDate": "2026-10-14",
+      "overview": "When a dangerous syndicate threatens his family, retired jailer Tiger Muthuvel Pandian goes undercover as a driver to battle enemies from the shadows.",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Drama"
+      ],
+      "runtime": 165,
+      "voteAverage": 7.5,
+      "voteCount": 56,
+      "posterPath": "/upwdEyhhYZ7pT2hD535fr2MGfpx.jpg",
+      "backdropPath": "/uxGoKyTnXylK5M4z1hyyaWbmBV7.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/upwdEyhhYZ7pT2hD535fr2MGfpx.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/uxGoKyTnXylK5M4z1hyyaWbmBV7.jpg",
+      "youtubePlaylistId": "PLMJBTXLWNUuo",
+      "videos": [
+        {
+          "youtubeLinkID": "BDLqVhpPYTw",
+          "title": "Ala Bolelo - Video Song | Jailer 2 | Superstar Rajinikanth | Sun Pictures | Nelson | Anirudh",
+          "thumbnail": "https://img.youtube.com/vi/BDLqVhpPYTw/maxresdefault.jpg",
+          "duration": "4:01",
+          "durationSec": 241,
+          "date": "2026-11-08T04:30:02-08:00",
+          "resolution": "4K",
+          "viewCount": 89176733
+        },
+        {
+          "youtubeLinkID": "POgI73j8W48",
+          "title": "Bindaas Video Song | Jailer 2 | Superstar Rajinikanth | Sun Pictures| Anirudh | Nelson| Nora Fatehi",
+          "thumbnail": "https://img.youtube.com/vi/POgI73j8W48/maxresdefault.jpg",
+          "duration": "4:11",
+          "durationSec": 251,
+          "date": "2026-11-14T04:30:38-08:00",
+          "resolution": "4K",
+          "viewCount": 57007871
+        },
+        {
+          "youtubeLinkID": "AK6vHyZThFA",
+          "title": "Netru Ponavai - Video Song | Jailer 2 | Superstar Rajinikanth | Sun Pictures | Anirudh | Nelson",
+          "thumbnail": "https://img.youtube.com/vi/AK6vHyZThFA/maxresdefault.jpg",
+          "duration": "4:25",
+          "durationSec": 265,
+          "date": "2026-12-18T04:30:25-08:00",
+          "resolution": "4K",
+          "viewCount": 1924758
+        },
+        {
+          "youtubeLinkID": "-UMl51a2ZRk",
+          "title": "One Name - Video Song | Jailer 2 | Superstar Rajinikanth | Sun Pictures | Nelson | Anirudh",
+          "thumbnail": "https://img.youtube.com/vi/-UMl51a2ZRk/maxresdefault.jpg",
+          "duration": "3:24",
+          "durationSec": 204,
+          "date": "2027-01-01T04:54:24-08:00",
+          "resolution": "4K",
+          "viewCount": 807308
+        }
+      ]
+    },
     "1291608": {
       "tmdbId": 1291608,
       "title": "Dhurandhar",
@@ -2413,133 +2477,6 @@
         }
       ]
     },
-    "1112426-2": {
-      "tmdbId": 1112426,
-      "title": "Stree 2",
-      "originalTitle": "स्त्री 2: सरकटे का आतंक",
-      "language": "Hindi",
-      "year": 2024,
-      "releaseDate": "2024-08-15",
-      "overview": "Following the events of 'Stree', the town of Chanderi is being haunted again. This time, women are mysteriously abducted by a terrifying headless entity. Once again, it's up to Vicky and friends to save their town and loved ones.",
-      "genres": [
-        "Horror",
-        "Comedy"
-      ],
-      "runtime": 143,
-      "voteAverage": 6.7,
-      "voteCount": 102,
-      "posterPath": "/nfnhwfUEFuSOxxf4jDdBlY6Lccw.jpg",
-      "backdropPath": "/fVV0A67kDjTTQ4CvUn8LoletRmI.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/nfnhwfUEFuSOxxf4jDdBlY6Lccw.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/fVV0A67kDjTTQ4CvUn8LoletRmI.jpg",
-      "youtubePlaylistId": "PLRnfSOtSyGI4",
-      "videos": [
-        {
-          "youtubeLinkID": "0nrvPVnTWlc",
-          "title": "Aayi Nai - 8K Video | Stree 2 | Shraddha Kapoor, Rajkummar, Sachin-Jigar, Pawan Singh, Simran, Divya",
-          "thumbnail": "https://img.youtube.com/vi/0nrvPVnTWlc/maxresdefault.jpg",
-          "duration": "3:08",
-          "durationSec": 188,
-          "date": "2025-05-30T04:30:01-07:00",
-          "resolution": "8K",
-          "viewCount": 33538316
-        },
-        {
-          "youtubeLinkID": "ri1Ar5nEq4s",
-          "title": "Aaj Ki Raat - 8K Video | Stree 2 | Tamannaah Bhatia, Rajkummar Rao, Sachin-Jigar, Madhubanti B,Divya",
-          "thumbnail": "https://img.youtube.com/vi/ri1Ar5nEq4s/maxresdefault.jpg",
-          "duration": "4:38",
-          "durationSec": 278,
-          "date": "2025-05-18T22:56:10-07:00",
-          "resolution": "8K",
-          "viewCount": 242079306
-        },
-        {
-          "youtubeLinkID": "FTI96c3mGG0",
-          "title": "Khoobsurat - 8K Video | Stree 2 | Varun Dhawan, Shraddha Kapoor, Rajkummar Rao, Sachin-Jigar, Vishal",
-          "thumbnail": "https://img.youtube.com/vi/FTI96c3mGG0/maxresdefault.jpg",
-          "duration": "3:53",
-          "durationSec": 233,
-          "date": "2025-06-16T02:30:07-07:00",
-          "resolution": "8K",
-          "viewCount": 8412235
-        }
-      ]
-    },
-    "1290190-chapter-1": {
-      "tmdbId": 1290190,
-      "title": "Lokah Chapter 1: Chandra",
-      "originalTitle": "ലോകഃ Chapter 1: ചന്ദ്ര",
-      "language": "Malayalam",
-      "year": 2025,
-      "releaseDate": "2025-08-28",
-      "overview": "The story follows Chandra, a mysterious, goth-influenced woman who has just moved to Bangalore and begins working night shifts at a café. Across the road from her apartment live Sunny and Venu, two aimless bachelors. Sunny becomes infatuated with Chandra, observing her odd routines, strange visitors, and reclusive nature. Their dynamic changes when Sunny gets a glimpse of Chandra in her act.",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Fantasy"
-      ],
-      "runtime": 151,
-      "voteAverage": 7.291,
-      "voteCount": 67,
-      "posterPath": "/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
-      "backdropPath": "/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/original/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
-      "youtubePlaylistId": "PLTn8b0kpAgS0",
-      "videos": [
-        {
-          "youtubeLinkID": "dR9B_gPxjkk",
-          "title": "Kiliye Kiliye - Video Song | Lokah Chapter 1: Chandra | Kalyani Priyadarshan | Naslen | Dominic Arun",
-          "thumbnail": "https://img.youtube.com/vi/dR9B_gPxjkk/maxresdefault.jpg",
-          "duration": "2:05",
-          "durationSec": 125,
-          "date": "2025-11-04T02:58:07-08:00",
-          "resolution": "4K",
-          "viewCount": 67273432
-        },
-        {
-          "youtubeLinkID": "DXm6diugHCc",
-          "title": "Queen of the Night | Lokah Movie Song | Kalyani | Naslen | Jakes Bejoy | Dominic Arun | Nimish Ravi",
-          "thumbnail": "https://img.youtube.com/vi/DXm6diugHCc/maxresdefault.jpg",
-          "duration": "3:22",
-          "durationSec": 202,
-          "date": "2025-09-17T06:30:06-07:00",
-          "resolution": "4K",
-          "viewCount": 7709379
-        },
-        {
-          "youtubeLinkID": "Y23dN3JZrcE",
-          "title": "Neeye Punchiri |  | Lokah | Hanan Sha | Reyan | Jakes Bejoy | Kalyani | Naslen | Dominic | Nimish ",
-          "thumbnail": "https://img.youtube.com/vi/Y23dN3JZrcE/maxresdefault.jpg",
-          "duration": "4:01",
-          "durationSec": 241,
-          "date": "2025-10-19T05:18:09-07:00",
-          "resolution": "4K",
-          "viewCount": 25940609
-        },
-        {
-          "youtubeLinkID": "bL1fxyAvPGc",
-          "title": "Paranje Paranje Song | Lokah  | Jakes Bejoy | Anuradha Sriram | Kalyani | Naslen | Dominic | Nimish",
-          "thumbnail": "https://img.youtube.com/vi/bL1fxyAvPGc/maxresdefault.jpg",
-          "duration": "3:35",
-          "durationSec": 215,
-          "date": "2025-10-05T05:35:06-07:00",
-          "resolution": "4K",
-          "viewCount": 3496039
-        },
-        {
-          "youtubeLinkID": "q025lNfr9aU",
-          "title": "Shoka Mookam | Lokah Movie Song 4K | Kalyani |  Naslen | Dominic Arun | Nimish Ravi | JK",
-          "thumbnail": "https://img.youtube.com/vi/q025lNfr9aU/maxresdefault.jpg",
-          "duration": "2:51",
-          "durationSec": 171,
-          "date": "2025-09-05T07:07:48-07:00",
-          "resolution": "4K",
-          "viewCount": 9327181
-        }
-      ]
-    },
     "811941-devara-part-1": {
       "tmdbId": 811941,
       "title": "Devara: Part 1",
@@ -2600,6 +2537,59 @@
           "date": "2024-10-29T06:29:07-07:00",
           "resolution": "4K",
           "viewCount": 34919799
+        }
+      ]
+    },
+    "1112426-2": {
+      "tmdbId": 1112426,
+      "title": "Stree 2",
+      "originalTitle": "स्त्री 2: सरकटे का आतंक",
+      "language": "Hindi",
+      "year": 2024,
+      "releaseDate": "2024-08-15",
+      "overview": "Following the events of 'Stree', the town of Chanderi is being haunted again. This time, women are mysteriously abducted by a terrifying headless entity. Once again, it's up to Vicky and friends to save their town and loved ones.",
+      "genres": [
+        "Horror",
+        "Comedy"
+      ],
+      "runtime": 143,
+      "voteAverage": 6.7,
+      "voteCount": 102,
+      "posterPath": "/nfnhwfUEFuSOxxf4jDdBlY6Lccw.jpg",
+      "backdropPath": "/fVV0A67kDjTTQ4CvUn8LoletRmI.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/nfnhwfUEFuSOxxf4jDdBlY6Lccw.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/fVV0A67kDjTTQ4CvUn8LoletRmI.jpg",
+      "youtubePlaylistId": "PLRnfSOtSyGI4",
+      "videos": [
+        {
+          "youtubeLinkID": "0nrvPVnTWlc",
+          "title": "Aayi Nai - 8K Video | Stree 2 | Shraddha Kapoor, Rajkummar, Sachin-Jigar, Pawan Singh, Simran, Divya",
+          "thumbnail": "https://img.youtube.com/vi/0nrvPVnTWlc/maxresdefault.jpg",
+          "duration": "3:08",
+          "durationSec": 188,
+          "date": "2025-05-30T04:30:01-07:00",
+          "resolution": "8K",
+          "viewCount": 33538316
+        },
+        {
+          "youtubeLinkID": "ri1Ar5nEq4s",
+          "title": "Aaj Ki Raat - 8K Video | Stree 2 | Tamannaah Bhatia, Rajkummar Rao, Sachin-Jigar, Madhubanti B,Divya",
+          "thumbnail": "https://img.youtube.com/vi/ri1Ar5nEq4s/maxresdefault.jpg",
+          "duration": "4:38",
+          "durationSec": 278,
+          "date": "2025-05-18T22:56:10-07:00",
+          "resolution": "8K",
+          "viewCount": 242079306
+        },
+        {
+          "youtubeLinkID": "FTI96c3mGG0",
+          "title": "Khoobsurat - 8K Video | Stree 2 | Varun Dhawan, Shraddha Kapoor, Rajkummar Rao, Sachin-Jigar, Vishal",
+          "thumbnail": "https://img.youtube.com/vi/FTI96c3mGG0/maxresdefault.jpg",
+          "duration": "3:53",
+          "durationSec": 233,
+          "date": "2025-06-16T02:30:07-07:00",
+          "resolution": "8K",
+          "viewCount": 8412235
         }
       ]
     },
@@ -2687,6 +2677,70 @@
         }
       ]
     },
+    "77715-badrinath": {
+      "tmdbId": 77715,
+      "title": "Badrinath",
+      "originalTitle": "బద్రీనాధ్",
+      "language": "Telugu",
+      "year": 2011,
+      "releaseDate": "2011-06-10",
+      "overview": "Trained by a religious martial arts guru, Badri becomes the protector of Badrinath temple and tries to revive Alakananda's faith in God, unaware of the fact that she has fallen for him.",
+      "genres": [
+        "Romance",
+        "Action",
+        "Drama"
+      ],
+      "runtime": 140,
+      "voteAverage": 3.851,
+      "voteCount": 37,
+      "posterPath": "/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
+      "backdropPath": "/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
+      "youtubePlaylistId": "PLTx4ms3U2FW8",
+      "videos": [
+        {
+          "youtubeLinkID": "o3MdVawcf6g",
+          "title": "Ambadari 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/o3MdVawcf6g/maxresdefault.jpg",
+          "duration": "4:11",
+          "durationSec": 251,
+          "date": "2026-11-23T02:49:57-08:00",
+          "resolution": "8K",
+          "viewCount": 345951
+        },
+        {
+          "youtubeLinkID": "0kSHLMEQm_w",
+          "title": "Chiranjeeva 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | MM Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/0kSHLMEQm_w/maxresdefault.jpg",
+          "duration": "3:24",
+          "durationSec": 204,
+          "date": "2026-12-09T18:30:38-08:00",
+          "resolution": "8K",
+          "viewCount": 211779
+        },
+        {
+          "youtubeLinkID": "bHWE5RrYdrI",
+          "title": "Nadh Nadh Full Video Song | Badrinath | Allu Arjun | Tamannaah | V.V.Vinayak | M.M.Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/bHWE5RrYdrI/maxresdefault.jpg",
+          "duration": "4:55",
+          "durationSec": 295,
+          "date": "2025-03-19T02:30:05-07:00",
+          "resolution": "4K",
+          "viewCount": 7550001
+        },
+        {
+          "youtubeLinkID": "LCX-WVUjR2M",
+          "title": "Nachavura 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
+          "thumbnail": "https://img.youtube.com/vi/LCX-WVUjR2M/maxresdefault.jpg",
+          "duration": "3:57",
+          "durationSec": 237,
+          "date": "2026-11-28T06:30:39-08:00",
+          "resolution": "8K",
+          "viewCount": 131919
+        }
+      ]
+    },
     "500527-tholi-prema": {
       "tmdbId": 500527,
       "title": "Tholi Prema",
@@ -2750,67 +2804,77 @@
         }
       ]
     },
-    "77715-badrinath": {
-      "tmdbId": 77715,
-      "title": "Badrinath",
-      "originalTitle": "బద్రీనాధ్",
-      "language": "Telugu",
-      "year": 2011,
-      "releaseDate": "2011-06-10",
-      "overview": "Trained by a religious martial arts guru, Badri becomes the protector of Badrinath temple and tries to revive Alakananda's faith in God, unaware of the fact that she has fallen for him.",
+    "1290190-chapter-1": {
+      "tmdbId": 1290190,
+      "title": "Lokah Chapter 1: Chandra",
+      "originalTitle": "ലോകഃ Chapter 1: ചന്ദ്ര",
+      "language": "Malayalam",
+      "year": 2025,
+      "releaseDate": "2025-08-28",
+      "overview": "The story follows Chandra, a mysterious, goth-influenced woman who has just moved to Bangalore and begins working night shifts at a café. Across the road from her apartment live Sunny and Venu, two aimless bachelors. Sunny becomes infatuated with Chandra, observing her odd routines, strange visitors, and reclusive nature. Their dynamic changes when Sunny gets a glimpse of Chandra in her act.",
       "genres": [
-        "Romance",
         "Action",
-        "Drama"
+        "Adventure",
+        "Fantasy"
       ],
-      "runtime": 140,
-      "voteAverage": 3.851,
-      "voteCount": 37,
-      "posterPath": "/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
-      "backdropPath": "/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/lrhPSR8ok9u6OzciZ7aCXSdg4Mt.jpg",
-      "backdropUrl": "https://image.tmdb.org/t/p/w1280/vxBMAluWjrAdETuuE0CQJm2nUgT.jpg",
-      "youtubePlaylistId": "PLTx4ms3U2FW8",
+      "runtime": 151,
+      "voteAverage": 7.291,
+      "voteCount": 67,
+      "posterPath": "/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
+      "backdropPath": "/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/original/tkRZ8BpIlvQIFBQWwEHuAlxczyb.jpg",
+      "youtubePlaylistId": "PLTn8b0kpAgS0",
       "videos": [
         {
-          "youtubeLinkID": "o3MdVawcf6g",
-          "title": "Ambadari 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/o3MdVawcf6g/maxresdefault.jpg",
-          "duration": "4:11",
-          "durationSec": 251,
-          "date": "2026-11-23T02:49:57-08:00",
-          "resolution": "8K",
-          "viewCount": 345951
-        },
-        {
-          "youtubeLinkID": "0kSHLMEQm_w",
-          "title": "Chiranjeeva 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | MM Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/0kSHLMEQm_w/maxresdefault.jpg",
-          "duration": "3:24",
-          "durationSec": 204,
-          "date": "2026-12-09T18:30:38-08:00",
-          "resolution": "8K",
-          "viewCount": 211779
-        },
-        {
-          "youtubeLinkID": "bHWE5RrYdrI",
-          "title": "Nadh Nadh Full Video Song | Badrinath | Allu Arjun | Tamannaah | V.V.Vinayak | M.M.Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/bHWE5RrYdrI/maxresdefault.jpg",
-          "duration": "4:55",
-          "durationSec": 295,
-          "date": "2025-03-19T02:30:05-07:00",
+          "youtubeLinkID": "dR9B_gPxjkk",
+          "title": "Kiliye Kiliye - Video Song | Lokah Chapter 1: Chandra | Kalyani Priyadarshan | Naslen | Dominic Arun",
+          "thumbnail": "https://img.youtube.com/vi/dR9B_gPxjkk/maxresdefault.jpg",
+          "duration": "2:05",
+          "durationSec": 125,
+          "date": "2025-11-04T02:58:07-08:00",
           "resolution": "4K",
-          "viewCount": 7550001
+          "viewCount": 67273432
         },
         {
-          "youtubeLinkID": "LCX-WVUjR2M",
-          "title": "Nachavura 8K Video Song | Badrinath Movie | Allu Arjun | Tamannaah | V. V. Vinayak | M. M. Keeravani",
-          "thumbnail": "https://img.youtube.com/vi/LCX-WVUjR2M/maxresdefault.jpg",
-          "duration": "3:57",
-          "durationSec": 237,
-          "date": "2026-11-28T06:30:39-08:00",
-          "resolution": "8K",
-          "viewCount": 131919
+          "youtubeLinkID": "DXm6diugHCc",
+          "title": "Queen of the Night | Lokah Movie Song | Kalyani | Naslen | Jakes Bejoy | Dominic Arun | Nimish Ravi",
+          "thumbnail": "https://img.youtube.com/vi/DXm6diugHCc/maxresdefault.jpg",
+          "duration": "3:22",
+          "durationSec": 202,
+          "date": "2025-09-17T06:30:06-07:00",
+          "resolution": "4K",
+          "viewCount": 7709379
+        },
+        {
+          "youtubeLinkID": "Y23dN3JZrcE",
+          "title": "Neeye Punchiri |  | Lokah | Hanan Sha | Reyan | Jakes Bejoy | Kalyani | Naslen | Dominic | Nimish ",
+          "thumbnail": "https://img.youtube.com/vi/Y23dN3JZrcE/maxresdefault.jpg",
+          "duration": "4:01",
+          "durationSec": 241,
+          "date": "2025-10-19T05:18:09-07:00",
+          "resolution": "4K",
+          "viewCount": 25940609
+        },
+        {
+          "youtubeLinkID": "bL1fxyAvPGc",
+          "title": "Paranje Paranje Song | Lokah  | Jakes Bejoy | Anuradha Sriram | Kalyani | Naslen | Dominic | Nimish",
+          "thumbnail": "https://img.youtube.com/vi/bL1fxyAvPGc/maxresdefault.jpg",
+          "duration": "3:35",
+          "durationSec": 215,
+          "date": "2025-10-05T05:35:06-07:00",
+          "resolution": "4K",
+          "viewCount": 3496039
+        },
+        {
+          "youtubeLinkID": "q025lNfr9aU",
+          "title": "Shoka Mookam | Lokah Movie Song 4K | Kalyani |  Naslen | Dominic Arun | Nimish Ravi | JK",
+          "thumbnail": "https://img.youtube.com/vi/q025lNfr9aU/maxresdefault.jpg",
+          "duration": "2:51",
+          "durationSec": 171,
+          "date": "2025-09-05T07:07:48-07:00",
+          "resolution": "4K",
+          "viewCount": 9327181
         }
       ]
     }

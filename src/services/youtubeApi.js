@@ -1,3 +1,5 @@
+import { extractDistinctiveSearchTitle } from '../utils/movieSuggestions.js';
+
 const YOUTUBE_API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY || '';
 const BASE_URL = 'https://www.googleapis.com/youtube/v3';
 
@@ -14,8 +16,11 @@ const MAX_PAGES_BY_TIMEFRAME = {
 
 const STORAGE_PREFIX = 'yt_latest_cache_v4:';
 const CHANNEL_CACHE_PREFIX = 'yt_channel_meta_v1:';
+const MOVIE_SEARCH_CACHE_PREFIX = 'yt_movie_album_search_v4:';
+const MOVIE_SEARCH_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 const memoryCache = new Map();
 const channelMemoryCache = new Map();
+const movieSearchMemoryCache = new Map();
 const inFlightRequests = new Map();
 
 export const TIMEFRAME_OPTIONS = [
@@ -136,9 +141,9 @@ function detectUltraResolution(item) {
   const title = item?.snippet?.title || '';
   const description = item?.snippet?.description || '';
   const tags = Array.isArray(item?.snippet?.tags) ? item.snippet.tags.join(' ') : '';
-  const combined = `${title} ${tags} ${description.slice(0, 600)}`;
+  const combined = `${title} ${tags} ${description.slice(0, 1500)}`;
 
-  if (EIGHT_K_REGEX.test(title) || EIGHT_K_REGEX.test(tags) || EIGHT_K_REGEX.test(description.slice(0, 250))) {
+  if (EIGHT_K_REGEX.test(title) || EIGHT_K_REGEX.test(tags) || EIGHT_K_REGEX.test(description.slice(0, 600))) {
     return '8K';
   }
   if (FOUR_K_REGEX.test(combined)) {
@@ -594,5 +599,246 @@ export async function fetchLatestFromChannels({
   })();
 
   inFlightRequests.set(cacheKey, promise);
+  return promise;
+}
+
+/**
+ * Search YouTube strictly within the user's listed channels for 8K and/or 4K song
+ * videos belonging to a specific movie.
+ * Uses `search.list` (`part=snippet`, 100 quota units per quality query) + `videos.list`
+ * (1 unit per 50 IDs). Results are cached for 7 days per movie + channel set.
+ */
+export async function searchMovieSongs4k8k({
+  movieTitle,
+  language = '',
+  quality = 'ALL', // 'ALL' | '8K' | '4K'
+  channels = [],
+  maxResults = 50,
+  forceRefresh = false,
+} = {}) {
+  if (!YOUTUBE_API_KEY) {
+    throw new Error('Missing VITE_YOUTUBE_API_KEY in .env.local.');
+  }
+  const cleanTitle = String(movieTitle || '').trim();
+  if (!cleanTitle) {
+    return {
+      videos: [],
+      totalScanned: 0,
+      excludedChannelCount: 0,
+      channelCount: 0,
+      resolvedChannelIds: [],
+      queryCount: 0,
+      fetchedAt: Date.now(),
+      fromCache: false,
+    };
+  }
+
+  const normalizedChannels = normalizeChannelList(channels);
+  if (normalizedChannels.length === 0) {
+    throw new Error('No listed channels found. Add channels in the Latest tab first.');
+  }
+
+  const normalizedQuality = quality === '8K' || quality === '4K' ? quality : 'ALL';
+  const langSuffix = language && language !== 'all' ? ` ${language}` : '';
+  const searchTerm = extractDistinctiveSearchTitle(cleanTitle) || cleanTitle;
+  const queries = [
+    // Always include a general video song query so official 4K/8K uploads that
+    // omit "4K"/"8K" from their title (e.g. "Ala Bolelo - Video Song | Jailer 2")
+    // are still discovered and can be resolution-verified.
+    `${searchTerm}${langSuffix} video song`,
+  ];
+  if (normalizedQuality === 'ALL' || normalizedQuality === '8K') {
+    queries.push(`${searchTerm}${langSuffix} 8K`);
+  }
+  if (normalizedQuality === 'ALL' || normalizedQuality === '4K') {
+    queries.push(`${searchTerm}${langSuffix} 4K`);
+  }
+
+  const cacheKey = JSON.stringify({
+    q: searchTerm.toLowerCase(),
+    lang: (language || '').toLowerCase(),
+    quality: normalizedQuality,
+    channels: normalizedChannels.map((c) => c.toLowerCase()).sort(),
+  });
+
+  if (!forceRefresh) {
+    const cached = readJsonCache(
+      MOVIE_SEARCH_CACHE_PREFIX,
+      movieSearchMemoryCache,
+      cacheKey,
+      MOVIE_SEARCH_TTL_MS,
+    );
+    if (cached) {
+      return { ...cached, fromCache: true };
+    }
+  }
+
+  if (inFlightRequests.has(`movie:${cacheKey}`)) {
+    return inFlightRequests.get(`movie:${cacheKey}`);
+  }
+
+  const promise = (async () => {
+    try {
+      // Resolve all listed channels first (7-day cached -> 0 quota after first lookup)
+      const resolvedResults = await Promise.allSettled(
+        normalizedChannels.map((entry) => resolveChannel(entry)),
+      );
+      const allowedChannelIds = new Set();
+      for (const result of resolvedResults) {
+        if (result.status === 'fulfilled' && result.value?.channelId) {
+          allowedChannelIds.add(result.value.channelId);
+        }
+      }
+
+      if (allowedChannelIds.size === 0) {
+        throw new Error('Could not resolve any of your listed channels.');
+      }
+
+      const searchResponses = await Promise.all(
+        queries.map((q) =>
+          ytGet('search', {
+            part: 'snippet',
+            type: 'video',
+            videoDefinition: 'high',
+            q,
+            maxResults: Math.min(50, Math.max(5, maxResults)),
+          }),
+        ),
+      );
+
+      const uniqueIds = [];
+      const seenAllIds = new Set();
+      const seenAllowedIds = new Set();
+      let excludedChannelCount = 0;
+
+      for (const res of searchResponses) {
+        for (const item of res?.items || []) {
+          const vid = item?.id?.videoId;
+          if (!vid || seenAllIds.has(vid)) continue;
+          seenAllIds.add(vid);
+
+          const chId = item?.snippet?.channelId || '';
+          if (!allowedChannelIds.has(chId)) {
+            excludedChannelCount += 1;
+            continue;
+          }
+
+          if (!seenAllowedIds.has(vid)) {
+            seenAllowedIds.add(vid);
+            uniqueIds.push(vid);
+          }
+        }
+      }
+
+      if (uniqueIds.length === 0) {
+        const emptyPayload = {
+          videos: [],
+          hdCandidates: [],
+          totalScanned: seenAllIds.size,
+          nonUltraCount: 0,
+          excludedChannelCount,
+          channelCount: allowedChannelIds.size,
+          resolvedChannelIds: Array.from(allowedChannelIds),
+          searchTerm,
+          queryCount: queries.length,
+          queries,
+          fetchedAt: Date.now(),
+        };
+        writeJsonCache(MOVIE_SEARCH_CACHE_PREFIX, movieSearchMemoryCache, cacheKey, emptyPayload);
+        return { ...emptyPayload, fromCache: false };
+      }
+
+      // Fetch full snippet/contentDetails/statistics ONLY for listed-channel IDs
+      const chunks = [];
+      for (let i = 0; i < uniqueIds.length; i += 50) {
+        chunks.push(uniqueIds.slice(i, i + 50));
+      }
+
+      const detailResponses = await Promise.all(
+        chunks.map((ids) =>
+          ytGet('videos', {
+            part: 'snippet,contentDetails,statistics',
+            id: ids.join(','),
+          }),
+        ),
+      );
+
+      const videos = [];
+      const hdCandidates = [];
+      let nonUltraCount = 0;
+      for (const res of detailResponses) {
+        for (const item of res?.items || []) {
+          const id = item?.id;
+          const snippet = item?.snippet;
+          if (!id || !snippet) continue;
+
+          // Double-check strict listed-channel membership
+          if (!allowedChannelIds.has(snippet.channelId)) continue;
+
+          const durationSec = parseIsoDuration(item?.contentDetails?.duration);
+          if (durationSec < 61) continue;
+          if (SHORTS_REGEX.test(snippet.title || '')) continue;
+
+          const baseVideo = {
+            youtubeLinkID: id,
+            title: snippet.title || 'Untitled',
+            thumbnail: pickBestThumbnail(snippet, id),
+            duration: formatDuration(durationSec),
+            durationSec,
+            group: 'Movies',
+            category: language || '',
+            type: cleanTitle,
+            channelId: snippet.channelId || '',
+            channelTitle: snippet.channelTitle || '',
+            date: snippet.publishedAt || '',
+            viewCount: Number(item?.statistics?.viewCount || 0),
+            likeCount: Number(item?.statistics?.likeCount || 0),
+            isLatestExternal: true,
+            source: 'youtube',
+          };
+
+          // Strictly detect explicit 8K or 4K metadata tags first
+          const resolution = detectUltraResolution(item);
+          if (!resolution) {
+            // Keep HD candidates so caller can check their real pixel height
+            // (e.g. via library cache or local yt-dlp resolution check).
+            if (item?.contentDetails?.definition === 'hd') {
+              hdCandidates.push({ ...baseVideo, resolution: 'HD' });
+            }
+            nonUltraCount += 1;
+            continue;
+          }
+          if (normalizedQuality !== 'ALL' && resolution !== normalizedQuality) continue;
+
+          videos.push({ ...baseVideo, resolution });
+        }
+      }
+
+      videos.sort((a, b) => {
+        if (a.resolution !== b.resolution) return a.resolution === '8K' ? -1 : 1;
+        return (Number(b.viewCount) || 0) - (Number(a.viewCount) || 0);
+      });
+
+      const payload = {
+        videos,
+        hdCandidates,
+        totalScanned: seenAllIds.size,
+        nonUltraCount,
+        excludedChannelCount,
+        channelCount: allowedChannelIds.size,
+        resolvedChannelIds: Array.from(allowedChannelIds),
+        searchTerm,
+        queryCount: queries.length,
+        queries,
+        fetchedAt: Date.now(),
+      };
+      writeJsonCache(MOVIE_SEARCH_CACHE_PREFIX, movieSearchMemoryCache, cacheKey, payload);
+      return { ...payload, fromCache: false };
+    } finally {
+      inFlightRequests.delete(`movie:${cacheKey}`);
+    }
+  })();
+
+  inFlightRequests.set(`movie:${cacheKey}`, promise);
   return promise;
 }

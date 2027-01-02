@@ -1,7 +1,9 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useRef } from 'react';
 import Dropdown from '../Dropdown';
+import MovieAlbumBuilder from './MovieAlbumBuilder';
 import { INDIAN_LANGUAGE_OPTIONS } from '../../services/tmdbApi';
 import { useMovieSuggestions } from '../../hooks/useMovieSuggestions';
+import { useMovieAlbumBuilder } from '../../hooks/useMovieAlbumBuilder';
 import { buildMovieConfigSnippet } from '../../utils/movieSuggestions';
 import { formatViews, formatRelativeDate, formatFullDate } from '../../utils/latestFormatters';
 import '../../styles/suggestions/Suggestions.css';
@@ -71,11 +73,29 @@ export default function SmartMoviesSection({
     scanMeta,
     hasApiKey,
     hasTmdb,
+    channelVideos,
     scanChannels,
     dismissMovie,
     resetDismissed,
     dismissedCount,
   } = useMovieSuggestions({ allVideos, allMovies, allSingers, isLocal });
+
+  const albumBuilderRef = useRef(null);
+  const albumBuilder = useMovieAlbumBuilder({
+    allVideos,
+    allMovies,
+    allSingers,
+    channelVideos,
+    isLocal,
+  });
+
+  const handleBuildFromCard = useCallback(
+    (movie) => {
+      albumBuilder.loadFromSuggestion(movie);
+      albumBuilderRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    [albumBuilder],
+  );
 
   const [languageFilter, setLanguageFilter] = useState('all');
   const [viewFilter, setViewFilter] = useState('with-songs');
@@ -251,6 +271,14 @@ export default function SmartMoviesSection({
           </button>
         </div>
       </div>
+
+      {/* Search Movie & Build 4K / 8K Album */}
+      <MovieAlbumBuilder
+        builder={albumBuilder}
+        isLocal={isLocal}
+        onVideoSelect={onVideoSelect}
+        sectionRef={albumBuilderRef}
+      />
 
       {/* Scan meta / warnings */}
       {(!hasTmdb || tmdbError) && (
@@ -487,11 +515,19 @@ export default function SmartMoviesSection({
                       )}
                       <button
                         type="button"
+                        className="suggest-btn album-btn--save-lib"
+                        onClick={() => handleBuildFromCard(movie)}
+                        title="Open in Album Builder to search YouTube for more 8K & 4K songs and save"
+                      >
+                        + Build Album
+                      </button>
+                      <button
+                        type="button"
                         className="suggest-btn"
                         onClick={() => handleCopySnippet(movie)}
                         title="Copy movies.json entry snippet"
                       >
-                        {cfgCopied ? '✓ Copied JSON' : '+ Copy JSON'}
+                        {cfgCopied ? '✓ Copied JSON' : 'Copy JSON'}
                       </button>
                       <a
                         href={tmdbUrl}
